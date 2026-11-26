@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adrian Ali Muthi - Interactive Resume RPG</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <div id="scenes-wrapper">
+            <div class="scene active" id="scene-1">
+                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-1.mp4" type="video/mp4"></video>
+            </div>
+            
+            <div class="scene" id="scene-2">
+                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-2.mp4" type="video/mp4"></video>
+            </div>
+            
+            <div class="scene" id="scene-3">
+                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-3.mp4" type="video/mp4"></video>
+            </div>
+            
+            <div class="scene" id="scene-4" style="background-image: url('assets/bg-4.png');">
+                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-4.mp4" type="video/mp4"></video>
+                <div class="obstacle platform-style" data-height="290" data-requires-jump="true" style="left: 13vw; width: 19vw;"></div>
+                <div class="obstacle platform-style" data-height="75" data-requires-jump="true" style="left: 34.5vw; width: 11.5vw;"></div>
+                <div class="obstacle platform-style" data-height="145" data-requires-jump="true" style="left: 51.5vw; width: 19vw;"></div>
+                <div class="obstacle platform-style" data-height="290" data-requires-jump="true" style="left: 71.5vw; width: 24.5vw;"></div>
+
+                <div class="door-trigger" data-target="scene-sekolah" data-spawn="100" style="left: 16vw; width: 12vw; bottom: 340px;"></div>
+                <div class="door-trigger" data-target="scene-universitas" data-spawn="100" style="left: 75.5vw; width: 15.5vw; bottom: 370px;"></div>
+            </div>
+            
+            <div class="scene" id="scene-5">
+                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-5.mp4" type="video/mp4"></video>
+                <div class="door-trigger" data-target="scene-cilpa" data-spawn="100" style="left: 63vw; width: 16vw; bottom: 85px;"></div>
+            </div>
+            
+            <div class="scene" id="scene-6">
+                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-6.mp4" type="video/mp4"></video>
+                <div class="door-trigger" data-target="scene-kun" data-spawn="100" style="left: 28vw; width: 14vw; bottom: 85px;"></div>
+            </div>
+            
+            <div class="scene" id="scene-7">
+                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-7.mp4" type="video/mp4"></video>
+                <div class="door-trigger" data-target="scene-amc" data-spawn="100" style="left: 38vw; width: 16vw; bottom: 85px;"></div>
+            </div>
+            
+            <div class="scene wide-scene" id="scene-8" style="width: 200vw;">
+                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-8.mp4" type="video/mp4"></video>
+
+                <!-- Invisible portfolio portal triggers. Visual portal/frame dibuat langsung di asset bg-8.mp4/png. -->
+                <div class="portfolio-door door-trigger" data-target="scene-port-lenos" data-spawn="12vw" data-zone-name="LENOS" style="left: 18.7vw; width: 9.5vw; bottom: 85px;"></div>
+                <div class="portfolio-door door-trigger" data-target="scene-port-aquanest" data-spawn="12vw" data-zone-name="AQUANEST" style="left: 37.3vw; width: 9.5vw; bottom: 85px;"></div>
+                <div class="portfolio-door door-trigger" data-target="scene-port-canio" data-spawn="12vw" data-zone-name="CANIO" style="left: 77.7vw; width: 9.5vw; bottom: 85px;"></div>
+                <div class="portfolio-door door-trigger" data-target="scene-port-property" data-spawn="12vw" data-zone-name="Property" style="left: 95.4vw; width: 9.5vw; bottom: 85px;"></div>
+                <div class="portfolio-door door-trigger" data-target="scene-port-batik" data-spawn="12vw" data-zone-name="Batik Putera Ningrat" style="left: 113.3vw; width: 9.5vw; bottom: 85px;"></div>
+                <div class="portfolio-door door-trigger" data-target="scene-port-dj" data-spawn="12vw" data-zone-name="DJ BoboBoyz" style="left: 153.0vw; width: 9.5vw; bottom: 85px;"></div>
+                <div class="portfolio-door door-trigger" data-target="scene-port-mandalia" data-spawn="12vw" data-zone-name="Mandalia" style="left: 169.5vw; width: 10.5vw; bottom: 85px;"></div>
+            </div>
+            
+            <div class="scene wide-scene portfolio-world portfolio-lenos" id="scene-port-lenos" style="width: 200vw; background-image: url('assets/bg-lenos.png');">
+                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="23.5vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
+            </div>
+
+            <div class="scene wide-scene portfolio-world portfolio-aquanest" id="scene-port-aquanest" style="width: 200vw; background-image: url('assets/bg-aquanest.png');">
+                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="42vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
+            </div>
+
+            <div class="scene wide-scene portfolio-world portfolio-canio" id="scene-port-canio" style="width: 200vw; background-image: url('assets/bg-canio.png');">
+                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="82.5vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
+            </div>
+
+            <div class="scene wide-scene portfolio-world portfolio-property" id="scene-port-property" style="width: 200vw; background-image: url('assets/bg-property.png');">
+                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="100vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
+            </div>
+
+            <div class="scene wide-scene portfolio-world portfolio-batik" id="scene-port-batik" style="width: 200vw; background-image: url('assets/bg-batik.png');">
+                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="118vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
+            </div>
+
+            <div class="scene wide-scene portfolio-world portfolio-dj" id="scene-port-dj" style="width: 200vw; background-image: url('assets/bg-dj.png');">
+                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="158vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
+            </div>
+
+            <div class="scene wide-scene portfolio-world portfolio-mandalia" id="scene-port-mandalia" style="width: 200vw; background-image: url('assets/bg-mandalia.png');">
+                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="174vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
+            </div>
+            
+            <div class="scene wide-scene" id="scene-sekolah" style="width: 300vw; background-image: url('assets/bg-sekolah.png');">
+                <div class="door-trigger" data-target="scene-4" data-spawn="20vw" style="left: 5vw; width: 10vw;"></div>
+                <div class="door-trigger" data-target="scene-4" data-spawn="20vw" style="left: 285vw; width: 10vw;"></div>
+            </div>
+
+            <div class="scene wide-scene" id="scene-universitas" style="width: 200vw; background-image: url('assets/bg-universitas.png');">
+                <div class="door-trigger" data-target="scene-4" data-spawn="60vw" style="left: 5vw; width: 10vw;"></div>
+                <div class="door-trigger" data-target="scene-4" data-spawn="60vw" style="left: 185vw; width: 10vw;"></div>
+            </div>
+
+            <div class="scene wide-scene" id="scene-cilpa" style="width: 200vw; background-image: url('assets/bg-cilpa1.png');">
+                <div class="door-trigger" data-target="scene-5" data-spawn="50vw" style="left: 5vw; width: 10vw;"></div>
+                <div class="door-trigger" data-target="scene-5" data-spawn="50vw" style="left: 185vw; width: 10vw;"></div>
+            </div>
+            
+            <div class="scene wide-scene" id="scene-kun" style="width: 200vw; background-image: url('assets/bg-kun1.png');">
+                <div class="door-trigger" data-target="scene-6" data-spawn="50vw" style="left: 5vw; width: 10vw;"></div>
+                <div class="door-trigger" data-target="scene-6" data-spawn="50vw" style="left: 185vw; width: 10vw;"></div>
+            </div>
+            
+            <div class="scene wide-scene" id="scene-amc" style="width: 200vw; background-image: url('assets/bg-amc1.png');">
+                <div class="door-trigger" data-target="scene-7" data-spawn="50vw" style="left: 5vw; width: 10vw;"></div>
+                <div class="door-trigger" data-target="scene-7" data-spawn="50vw" style="left: 185vw; width: 10vw;"></div>
+            </div>
+        </div>
+
+        <div id="character" class="sprite-idle"></div>
+
+        <div id="mmo-ui" aria-hidden="false">
+            <div class="mmo-zone-title" id="mmo-zone-title">
+                <span id="mmo-zone-kicker">CURRENT MAP</span>
+                <strong id="mmo-zone-name">Cyber Dorm</strong>
+            </div>
+        </div>
+
+        <div id="detail-hud" aria-hidden="true">
+            <div class="hud-frame">
+                <div class="hud-content">
+                    <div class="hud-kicker" id="hud-kicker">DETAIL</div>
+                    <h2 id="hud-title">Detail</h2>
+                    <p id="hud-desc"></p>
+                    <div id="hud-links" class="hud-links"></div>
+                    <div id="hud-stats" class="hud-stats"></div>
+                    <div id="hud-bars" class="hud-bars"></div>
+                    <div id="hud-icons" class="hud-icons"></div>
+                    <ul id="hud-list" class="hud-list"></ul>
+                    <div class="hud-footer"><span>ESC untuk tutup • ↓ / E untuk interaksi</span></div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div id="transition-overlay" class="initial-loading">
+            <video class="portal-video" autoplay loop muted playsinline>
+                <source src="assets/loading.mp4" type="video/mp4">
+            </video>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
