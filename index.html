@@ -27,6 +27,7 @@
     />
     <link rel="icon" href="/assets/scene/favicon.png" />
     <link rel="preload" as="image" href="/assets/scene/gerbang.webp" />
+    <link rel="preload" as="image" href="/assets/scene/gerbang-lit.webp" />
     <link rel="preload" as="image" href="/assets/scene/adrian-mark.png" />
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/cursor.css" />
@@ -79,7 +80,7 @@
       <!-- Parallax Gothic Castle Diorama -->
       <div class="hero-camera">
         <div class="landscape">
-          <picture>
+          <picture class="landscape-base">
             <source
               media="(max-width: 720px) and (orientation: portrait)"
               srcset="/assets/scene/gerbang-mobile.webp"
@@ -93,7 +94,21 @@
             />
           </picture>
 
-          <!-- Pixel-aligned castle towers & 14 toggleable Gothic windows -->
+          <!-- Pixel-locked physically occluded illuminated castle layer -->
+          <picture class="landscape-lit" aria-hidden="true">
+            <source
+              media="(max-width: 720px) and (orientation: portrait)"
+              srcset="/assets/scene/gerbang-lit-mobile.webp"
+            />
+            <img
+              src="/assets/scene/gerbang-lit.webp"
+              alt=""
+              width="1672"
+              height="941"
+            />
+          </picture>
+
+          <!-- Pixel-aligned castle interactive trigger + living candle flicker & atmospheric rays -->
           <div class="castle-plane">
             <button
               type="button"
@@ -102,10 +117,17 @@
               aria-pressed="false"
               aria-label="Nyalakan atau matikan lampu menara kastil"
             ></button>
-            <div class="tower-ambient-glow" aria-hidden="true"></div>
-            <div class="windows" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <div class="castle-volumetric-rays" aria-hidden="true">
+              <i class="ray-nave"></i>
+              <i class="ray-gate"></i>
+            </div>
+            <div class="castle-flicker-zones" aria-hidden="true">
+              <i class="flk-gate"></i>
+              <i class="flk-nave-l"></i>
+              <i class="flk-nave-r"></i>
+              <i class="flk-spire"></i>
+              <i class="flk-west"></i>
+              <i class="flk-east"></i>
             </div>
           </div>
         </div>

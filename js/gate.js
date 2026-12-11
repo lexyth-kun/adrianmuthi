@@ -3,7 +3,7 @@
    - Smooth mouse parallax + valley mist + drifting embers
    - 5 flying ravens: click to burst feathers & tumble/fall dead into the abyss
    - 4 blowing clouds: click to dissolve into mist & vanish
-   - Castle tower lights: click to toggle 14 mapped Gothic windows ON and OFF
+   - Castle tower lights: click to toggle physically-occluded castle lighting ON and OFF
    - Guided contextual hints + cinematic portal transition to /castle */
 (() => {
   const gate = document.querySelector(".gateway");
@@ -41,13 +41,13 @@
   });
 
   const landscape = gate.querySelector(".landscape");
-  const photo = landscape.querySelector("picture img");
+  const photo = landscape.querySelector(".landscape-base img");
+  const litLayer = landscape.querySelector(".landscape-lit");
   const mist = gate.querySelector(".valley-mist");
   const airCanvas = gate.querySelector(".air-canvas");
   const airCtx = airCanvas.getContext("2d");
   const castlePlane = gate.querySelector(".castle-plane");
   const towerTrigger = gate.querySelector(".tower-trigger");
-  const windowNodes = Array.from(castlePlane.querySelectorAll(".windows i"));
   const cloudLayer = gate.querySelector(".cloud-layer");
   const skyLife = gate.querySelector(".sky-life");
   const skyEffects = gate.querySelector(".sky-effects");
@@ -164,13 +164,21 @@
   }
 
   /* =====================================================================
-     4. INTERACTIVE CASTLE TOWER LIGHTS (Toggle ON <-> OFF)
+     4. PHOTOREALISTIC CASTLE TOWER LIGHTS (Toggle ON <-> OFF)
      ===================================================================== */
   let towersLit = false;
-  const sortedWindowsBottomUp = [...windowNodes].sort((a, b) => {
-    const topA = parseFloat(getComputedStyle(a).top) || 0;
-    const topB = parseFloat(getComputedStyle(b).top) || 0;
-    return topB - topA;
+
+  towerTrigger.addEventListener("pointerenter", () => {
+    gate.classList.add("tower-hover");
+  });
+  towerTrigger.addEventListener("pointerleave", () => {
+    gate.classList.remove("tower-hover");
+  });
+  towerTrigger.addEventListener("focus", () => {
+    gate.classList.add("tower-hover");
+  });
+  towerTrigger.addEventListener("blur", () => {
+    gate.classList.remove("tower-hover");
   });
 
   function setTowerLights(nextOn, immediate = false) {
@@ -184,37 +192,35 @@
         : `Menara <b>Padam</b>`;
     }
 
+    if (!litLayer) return;
+
     if (window.gsap && !reduced.matches && !immediate) {
-      const order = towersLit
-        ? sortedWindowsBottomUp
-        : [...sortedWindowsBottomUp].reverse();
-      gsap.killTweensOf(order);
+      gsap.killTweensOf(litLayer);
       if (towersLit) {
-        gsap.fromTo(
-          order,
-          { opacity: 0, scale: 0.72 },
-          {
-            opacity: 1,
-            scale: 1,
-            duration: 0.38,
-            stagger: 0.045,
-            ease: "power2.out",
+        // Realistic torch & chandelier ignition flicker curve
+        const tl = gsap.timeline({
+          onComplete: () => {
+            litLayer.style.removeProperty("opacity");
           },
-        );
-      } else {
-        gsap.to(order, {
-          opacity: 0,
-          scale: 0.82,
-          duration: 0.32,
-          stagger: 0.032,
-          ease: "power2.in",
         });
+        tl.to(litLayer, { opacity: 0.52, duration: 0.14, ease: "power2.out" })
+          .to(litLayer, { opacity: 0.36, duration: 0.09, ease: "power1.in" })
+          .to(litLayer, { opacity: 0.88, duration: 0.24, ease: "power2.out" })
+          .to(litLayer, { opacity: 0.76, duration: 0.11, ease: "sine.inOut" })
+          .to(litLayer, { opacity: 1, duration: 0.34, ease: "power2.out" });
+      } else {
+        // Torches dimming & extinguishing smoothly
+        const tl = gsap.timeline({
+          onComplete: () => {
+            litLayer.style.removeProperty("opacity");
+          },
+        });
+        tl.to(litLayer, { opacity: 0.48, duration: 0.16, ease: "power1.in" })
+          .to(litLayer, { opacity: 0.62, duration: 0.1, ease: "power1.out" })
+          .to(litLayer, { opacity: 0, duration: 0.44, ease: "power2.in" });
       }
     } else {
-      windowNodes.forEach((w) => {
-        w.style.opacity = towersLit ? "1" : "0";
-        w.style.transform = towersLit ? "scale(1)" : "scale(0.9)";
-      });
+      litLayer.style.removeProperty("opacity");
     }
   }
 
