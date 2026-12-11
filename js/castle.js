@@ -438,7 +438,32 @@
         .to(darkness, { opacity: 0.92, duration: 0.2 }, 0.8);
     });
 
-    // ACT 8: Study section reveals
+    // ACT 8: Web & Digital Products Atelier reveal
+    const webSection = document.querySelector("#web-projects");
+    if (webSection) {
+      ScrollTrigger.create({
+        trigger: webSection,
+        start: "top 55%",
+        end: "bottom 45%",
+        onEnter: () => setActiveSpine("web-projects", "Web & Apps (7)"),
+        onEnterBack: () => setActiveSpine("web-projects", "Web & Apps (7)"),
+      });
+
+      gsap.from("#web-projects .web-card", {
+        opacity: 0,
+        y: 34,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: "#web-projects .web-grid",
+          start: "top 84%",
+          once: true,
+        },
+      });
+    }
+
+    // ACT 9: Study section reveals
     const studySection = document.querySelector("#pengalaman");
     if (studySection) {
       ScrollTrigger.create({

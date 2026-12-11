@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>quiz.smkbinabangsa.biz.id — Quiz Arena SMK Bina Bangsa</title>
+    <meta
+      name="description"
+      content="Website kuis interaktif menyerupai Wayground untuk SMK Bina Bangsa buatan Adrian Muthi — ubin jawaban 3D skeuomorphic, streak api, power-up, dan leaderboard real-time."
+    />
+    <link rel="icon" href="/assets/scene/favicon.png" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/cursor.css" />
+    <script defer src="/js/cursor.js"></script>
+    <style>
+      :root {
+        --q-bg: #120d21;
+        --q-panel: #1d1533;
+        --q-panel-hi: #271d45;
+        --q-gold: #f5c344;
+        --q-text: #f7f4ff;
+        --q-muted: #b3a7cf;
+      }
+      body.q-body {
+        background:
+          radial-gradient(circle at 18% 12%, rgba(124, 58, 237, 0.28), transparent 40%),
+          radial-gradient(circle at 86% 85%, rgba(236, 72, 153, 0.2), transparent 40%),
+          var(--q-bg);
+        color: var(--q-text);
+        overflow-x: hidden;
+        min-height: 100svh;
+      }
+      body.is-embed .showcase-ribbon { display: none; }
+
+      .showcase-ribbon {
+        position: sticky; top: 0; z-index: 90;
+        display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        padding: 10px clamp(18px, 4vw, 48px);
+        background: rgba(14, 10, 26, 0.92); backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(245, 195, 68, 0.22);
+        font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      }
+      .showcase-ribbon a { color: var(--q-gold); }
+      .showcase-ribbon-pill {
+        padding: 4px 10px; border-radius: 999px;
+        border: 1px solid rgba(245, 195, 68, 0.42); color: var(--q-gold); font-size: 9.5px;
+      }
+
+      .q-shell {
+        max-width: 1180px; margin: 0 auto;
+        padding: 24px clamp(18px, 4vw, 42px) 56px;
+      }
+      .q-topbar {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+        padding: 14px 20px; border-radius: 18px;
+        background: linear-gradient(180deg, #271e42, #1b1431);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      }
+      .q-brand { display: flex; align-items: center; gap: 12px; }
+      .q-logo-key {
+        width: 38px; height: 38px; border-radius: 11px;
+        background: linear-gradient(180deg, #f9cf58, #d49419);
+        box-shadow: 0 4px 0 #8a5c07, inset 0 1px 0 rgba(255,255,255,0.65);
+        color: #1c1304; font-weight: 700; display: grid; place-items: center; font-size: 17px;
+      }
+      .q-hud-pills { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .q-meter {
+        padding: 7px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+        background: rgba(11, 8, 22, 0.6); border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+      }
+      .q-meter b { color: var(--q-gold); }
+
+      .q-arena {
+        margin-top: 24px; display: grid; grid-template-columns: 1.45fr 0.72fr; gap: 22px; align-items: start;
+      }
+
+      /* Skeuomorphic Raised Stage Panel */
+      .q-stage {
+        border-radius: 24px; padding: clamp(22px, 3.2vw, 34px);
+        background: linear-gradient(180deg, #241b3f, #18112d);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      }
+      .q-timer-track {
+        height: 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.45);
+        overflow: hidden; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65); margin-bottom: 22px;
+      }
+      .q-timer-fill {
+        height: 100%; width: 100%; border-radius: 999px;
+        background: linear-gradient(90deg, #34d399, #f5c344, #f43f5e);
+        transition: width 0.2s linear;
+      }
+      .q-qnum {
+        display: flex; justify-content: space-between; align-items: center;
+        font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--q-muted);
+      }
+      .q-question {
+        font-family: var(--serif); font-size: clamp(26px, 3vw, 38px); line-height: 1.18;
+        margin: 14px 0 24px; color: #fff;
+      }
+
+      /* Tactile 3D Skeuomorphic Keycap Answer Tiles (Wayground-style!) */
+      .q-options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .q-tile {
+        position: relative; text-align: left;
+        padding: 18px 18px 20px; border-radius: 16px;
+        color: #ffffff; font-size: 14.5px; font-weight: 600; line-height: 1.4;
+        display: flex; align-items: flex-start; gap: 12px;
+        transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.25s ease, filter 0.2s ease;
+      }
+      .q-tile .q-key {
+        flex: none; width: 28px; height: 28px; border-radius: 8px;
+        background: rgba(0, 0, 0, 0.24); display: grid; place-items: center;
+        font-size: 12px; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+      }
+      .q-tile[data-c="0"] {
+        background: linear-gradient(180deg, #3b82f6, #2563eb);
+        box-shadow: 0 6px 0 #163d9c, inset 0 1px 0 rgba(255,255,255,0.45);
+      }
+      .q-tile[data-c="1"] {
+        background: linear-gradient(180deg, #10b981, #059669);
+        box-shadow: 0 6px 0 #046144, inset 0 1px 0 rgba(255,255,255,0.45);
+      }
+      .q-tile[data-c="2"] {
+        background: linear-gradient(180deg, #f59e0b, #d97706);
+        box-shadow: 0 6px 0 #924b04, inset 0 1px 0 rgba(255,255,255,0.45);
+      }
+      .q-tile[data-c="3"] {
+        background: linear-gradient(180deg, #ec4899, #db2777);
+        box-shadow: 0 6px 0 #8d144a, inset 0 1px 0 rgba(255,255,255,0.45);
+      }
+      .q-tile:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-2px); }
+      .q-tile:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,0.45); }
+      .q-tile.is-eliminated { opacity: 0.2; pointer-events: none; }
+      .q-tile.is-correct { outline: 3px solid #86efac; filter: brightness(1.12); }
+      .q-tile.is-wrong { opacity: 0.4; filter: grayscale(0.6); }
+
+      /* Power-ups & Feedback Bar */
+      .q-powerups {
+        margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      }
+      .q-pwr-group { display: flex; gap: 10px; }
+      .q-pwr-btn {
+        padding: 9px 14px; border-radius: 12px; font-size: 12px; font-weight: 600;
+        background: linear-gradient(180deg, #372a5c, #241b40);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 4px 0 #130d24, inset 0 1px 0 rgba(255,255,255,0.22);
+      }
+      .q-pwr-btn.is-active { border-color: var(--q-gold); color: var(--q-gold); }
+      .q-pwr-btn:disabled { opacity: 0.35; pointer-events: none; }
+
+      .q-feedback {
+        font-size: 13px; font-weight: 600; color: #86efac; min-height: 20px;
+      }
+
+      /* Live Leaderboard Sidebar */
+      .q-board {
+        border-radius: 22px; padding: 22px;
+        background: linear-gradient(180deg, #21183a, #17102a);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+      .q-board h2 { font-size: 26px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+      .q-ranks { display: grid; gap: 9px; }
+      .q-rank-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 10px 13px; border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 13px;
+      }
+      .q-rank-row.is-me {
+        background: rgba(245, 195, 68, 0.14); border-color: rgba(245, 195, 68, 0.52);
+      }
+      .q-rank-pos {
+        width: 24px; height: 24px; border-radius: 7px; background: rgba(255,255,255,0.1);
+        display: grid; place-items: center; font-size: 11px; font-weight: 700;
+      }
+
+      .q-result { text-align: center; padding: 18px 8px; display: grid; gap: 14px; justify-items: center; }
+      .q-result h3 { font-size: clamp(34px, 4vw, 52px); color: var(--q-gold); }
+      .q-replay {
+        padding: 13px 26px; border-radius: 14px; font-weight: 700; font-size: 13px;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        background: linear-gradient(180deg, #f9cf58, #d49419); color: #1c1304;
+        box-shadow: 0 5px 0 #8a5c07;
+      }
+
+      @media (max-width: 860px) {
+        .q-arena { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 560px) {
+        .q-options { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body class="q-body" data-cursor-surface="dark">
+    <div class="showcase-ribbon">
+      <a href="/castle#web-projects">← Kembali ke Kastil Adrian Muthi</a>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span>quiz.smkbinabangsa.biz.id · Wayground-Inspired Quiz Arena</span>
+        <span class="showcase-ribbon-pill">Tactile Skeuomorphism</span>
+      </div>
+    </div>
+
+    <div class="q-shell">
+      <header class="q-topbar">
+        <div class="q-brand">
+          <div class="q-logo-key">Q</div>
+          <div>
+            <strong style="display:block;font-size:15px;">Quiz Arena · SMK Bina Bangsa</strong>
+            <small style="color:var(--q-muted);font-size:11.5px;">quiz.smkbinabangsa.biz.id — Coba mainkan langsung!</small>
+          </div>
+        </div>
+        <div class="q-hud-pills">
+          <div class="q-meter">Skor: <b id="q-score">0</b></div>
+          <div class="q-meter">Streak: <b id="q-streak">🔥 0x</b></div>
+          <a href="https://quiz.smkbinabangsa.biz.id" target="_blank" rel="noopener noreferrer" class="q-meter" style="color:var(--q-gold);">Live Site ↗</a>
+        </div>
+      </header>
+
+      <main class="q-arena">
+        <section class="q-stage" id="q-stage">
+          <div class="q-timer-track"><div class="q-timer-fill" id="q-timer"></div></div>
+          <div class="q-qnum">
+            <span id="q-progress">SOAL 1 / 5 · EVALUASI DKV</span>
+            <span id="q-mode-tag">LIVE DEMO</span>
+          </div>
+          <h1 class="q-question" id="q-question">Memuat soal...</h1>
+          <div class="q-options" id="q-options"></div>
+          <div class="q-powerups">
+            <div class="q-pwr-group">
+              <button type="button" class="q-pwr-btn" id="pwr-5050">⚡ 50 : 50</button>
+              <button type="button" class="q-pwr-btn" id="pwr-2x">★ 2× Poin</button>
+            </div>
+            <div class="q-feedback" id="q-feedback" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <aside class="q-board">
+          <h2><span>Leaderboard</span><span style="font-size:11px;font-family:var(--sans);color:var(--q-muted);letter-spacing:0.14em;">XI DKV</span></h2>
+          <div class="q-ranks" id="q-ranks"></div>
+          <p style="margin-top:16px;font-size:12px;color:var(--q-muted);line-height:1.55;">
+            Terinspirasi dari <strong>Wayground</strong>: guru dapat membuat sesi kuis live, memantau akurasi kelas, dan meningkatkan partisipasi siswa lewat power-up serta streak real-time.
+          </p>
+        </aside>
+      </main>
+    </div>
+
+    <script>
+      if (new URLSearchParams(location.search).get("embed") === "1") {
+        document.body.classList.add("is-embed");
+      }
+
+      const questions = [
+        {
+          q: "Sistem ruang warna apakah yang paling tepat digunakan saat menyiapkan file desain untuk dicetak di mesin offset?",
+          opts: ["CMYK (Cyan, Magenta, Yellow, Key)", "RGB (Red, Green, Blue)", "HSL (Hue, Saturation, Lightness)", "HEX 8-bit Web Safe"],
+          ans: 0,
+        },
+        {
+          q: "Istilah pengaturan jarak spasi khusus antara dua huruf yang bersebelahan agar terlihat seimbang disebut...",
+          opts: ["Leading", "Kerning", "Baseline", "Bleed"],
+          ans: 1,
+        },
+        {
+          q: "Dalam aturan komposisi warna 60-30-10, berapakah porsi yang disarankan untuk warna aksen (CTA / sorotan utama)?",
+          opts: ["60% dari bidang visual", "30% dari bidang visual", "10% dari bidang visual", "50% seimbang"],
+          ans: 2,
+        },
+        {
+          q: "Format grafis manakah yang tetap tajam tanpa pecah meskipun diperbesar untuk baliho ukuran besar?",
+          opts: ["JPEG 72 DPI", "PNG Bitmap", "Vektor (SVG / AI / EPS)", "GIF Terkompresi"],
+          ans: 2,
+        },
+        {
+          q: "Berapa rasio aspek standar yang ideal untuk produksi video pendek Instagram Reels & TikTok?",
+          opts: ["16 : 9 (Horizontal)", "4 : 3 (Klasik)", "1 : 1 (Persegi)", "9 : 16 (Vertikal)"],
+          ans: 3,
+        },
+      ];
+
+      const rivals = [
+        { name: "Raka Pratama", score: 2650 },
+        { name: "Nadia Putri", score: 2100 },
+        { name: "Dimas Saputra", score: 1450 },
+        { name: "Salsa Aulia", score: 900 },
+      ];
+
+      let idx = 0, score = 0, streak = 0, correctCount = 0;
+      let doubleActive = false, used5050 = false, used2x = false;
+      let locked = false, timeLeft = 100, timerId = 0;
+
+      const stage = document.getElementById("q-stage");
+      const scoreEl = document.getElementById("q-score");
+      const streakEl = document.getElementById("q-streak");
+      const ranksEl = document.getElementById("q-ranks");
+
+      function renderBoard() {
+        const all = [...rivals, { name: "Kamu (Tamu Demo)", score, me: true }].sort((a, b) => b.score - a.score);
+        ranksEl.innerHTML = all
+          .map(
+            (r, i) => `
+          <div class="q-rank-row ${r.me ? "is-me" : ""}">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="q-rank-pos">${i + 1}</span>
+              <strong>${r.name}</strong>
+            </div>
+            <span style="color:var(--q-gold);font-weight:700;">${r.score}</span>
+          </div>`,
+          )
+          .join("");
+      }
+
+      function startTimer() {
+        clearInterval(timerId);
+        timeLeft = 100;
+        const bar = document.getElementById("q-timer");
+        if (bar) bar.style.width = "100%";
+        timerId = setInterval(() => {
+          if (locked) return;
+          timeLeft = Math.max(0, timeLeft - 1.2);
+          if (bar) bar.style.width = timeLeft + "%";
+          if (timeLeft <= 0) {
+            clearInterval(timerId);
+            handleAnswer(-1);
+          }
+        }, 200);
+      }
+
+      function renderQuestion() {
+        if (idx >= questions.length) {
+          clearInterval(timerId);
+          const acc = Math.round((correctCount / questions.length) * 100);
+          stage.innerHTML = `
+            <div class="q-result">
+              <span class="eyeline gold">Sesi Kuis Selesai</span>
+              <h3>Skor Akhir: ${score}</h3>
+              <p style="color:var(--q-muted);max-width:42ch;">
+                Akurasi kamu <strong>${acc}%</strong> (${correctCount}/${questions.length} benar).
+                Begitulah pengalaman siswa SMK Bina Bangsa saat mengerjakan evaluasi di <strong>quiz.smkbinabangsa.biz.id</strong>.
+              </p>
+              <button type="button" class="q-replay" id="q-replay">Mainkan Ulang ↻</button>
+            </div>`;
+          document.getElementById("q-replay").addEventListener("click", () => location.reload());
+          renderBoard();
+          return;
+        }
+
+        locked = false;
+        doubleActive = false;
+        const cur = questions[idx];
+        document.getElementById("q-progress").textContent = `SOAL ${idx + 1} / ${questions.length} · EVALUASI DKV`;
+        document.getElementById("q-question").textContent = cur.q;
+        document.getElementById("q-feedback").textContent = "";
+        document.getElementById("pwr-5050").disabled = used5050;
+        document.getElementById("pwr-2x").disabled = used2x;
+        document.getElementById("pwr-2x").classList.remove("is-active");
+
+        const keys = ["A", "B", "C", "D"];
+        const optsEl = document.getElementById("q-options");
+        optsEl.innerHTML = cur.opts
+          .map(
+            (text, i) => `
+          <button type="button" class="q-tile" data-c="${i}" data-idx="${i}">
+            <span class="q-key">${keys[i]}</span>
+            <span>${text}</span>
+          </button>`,
+          )
+          .join("");
+
+        renderBoard();
+        startTimer();
+      }
+
+      function handleAnswer(choice) {
+        if (locked) return;
+        locked = true;
+        clearInterval(timerId);
+        const cur = questions[idx];
+        const tiles = document.querySelectorAll(".q-tile");
+        tiles.forEach((t) => {
+          const i = Number(t.dataset.idx);
+          t.disabled = true;
+          if (i === cur.ans) t.classList.add("is-correct");
+          else if (i === choice) t.classList.add("is-wrong");
+        });
+
+        const fb = document.getElementById("q-feedback");
+        if (choice === cur.ans) {
+          correctCount++;
+          streak++;
+          const base = 500 + Math.round(timeLeft * 3);
+          const earned = base * (doubleActive ? 2 : 1) + streak * 50;
+          score += earned;
+          fb.style.color = "#86efac";
+          fb.textContent = `✓ Benar! +${earned} poin${doubleActive ? " (2× Power-Up!)" : ""}`;
+        } else {
+          streak = 0;
+          fb.style.color = "#fda4af";
+          fb.textContent = choice === -1 ? "⏱ Waktu habis!" : "✕ Kurang tepat — cek jawaban yang menyala hijau.";
+        }
+
+        scoreEl.textContent = score;
+        streakEl.textContent = `🔥 ${streak}x`;
+        renderBoard();
+        setTimeout(() => {
+          idx++;
+          renderQuestion();
+        }, 1250);
+      }
+
+      document.getElementById("q-options").addEventListener("click", (e) => {
+        const tile = e.target.closest(".q-tile");
+        if (tile) handleAnswer(Number(tile.dataset.idx));
+      });
+
+      document.getElementById("pwr-5050").addEventListener("click", () => {
+        if (used5050 || locked) return;
+        used5050 = true;
+        document.getElementById("pwr-5050").disabled = true;
+        const cur = questions[idx];
+        const wrongs = [0, 1, 2, 3].filter((i) => i !== cur.ans).sort(() => Math.random() - 0.5).slice(0, 2);
+        wrongs.forEach((w) => document.querySelector(`.q-tile[data-idx="${w}"]`)?.classList.add("is-eliminated"));
+      });
+
+      document.getElementById("pwr-2x").addEventListener("click", () => {
+        if (used2x || locked) return;
+        used2x = true;
+        doubleActive = true;
+        const btn = document.getElementById("pwr-2x");
+        btn.classList.add("is-active");
+        btn.disabled = true;
+      });
+
+      renderQuestion();
+    </script>
+  </body>
+</html>

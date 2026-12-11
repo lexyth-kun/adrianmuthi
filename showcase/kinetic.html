@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KINETIC '26 — Neo-Brutalist Design Festival (Awwwards Concept)</title>
+    <meta
+      name="description"
+      content="Awwwards-class Neo-Brutalism concept landing page karya Adrian Muthi — tipografi brutal berani, bayangan keras, filter jadwal, dan generator tiket langsung."
+    />
+    <link rel="icon" href="/assets/scene/favicon.png" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/cursor.css" />
+    <script defer src="/js/cursor.js"></script>
+    <style>
+      :root {
+        --k-bg: #f4f0e6;
+        --k-ink: #0d0d0d;
+        --k-lime: #d8ff3e;
+        --k-red: #ff4d2e;
+        --k-blue: #3b5bff;
+        --k-border: 3px solid #0d0d0d;
+        --k-shadow: 7px 7px 0 #0d0d0d;
+      }
+      body.k-body {
+        background: var(--k-bg); color: var(--k-ink); color-scheme: light; overflow-x: hidden;
+      }
+      body.is-embed .showcase-ribbon { display: none; }
+
+      .showcase-ribbon {
+        position: sticky; top: 0; z-index: 95;
+        display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        padding: 10px clamp(18px, 4vw, 48px);
+        background: #0d0d0d; color: #f4f0e6;
+        font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      }
+      .showcase-ribbon a { color: var(--k-lime); }
+      .showcase-ribbon-pill {
+        padding: 4px 10px; background: var(--k-lime); color: #0d0d0d; font-weight: 700; font-size: 9.5px;
+      }
+
+      .k-header {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+        padding: 18px clamp(18px, 4vw, 56px);
+        border-bottom: var(--k-border); background: var(--k-bg);
+      }
+      .k-brand {
+        font-weight: 700; font-size: 22px; letter-spacing: -0.04em; text-transform: uppercase;
+        display: inline-flex; align-items: center; gap: 10px;
+      }
+      .k-brand span {
+        background: var(--k-lime); border: 2px solid var(--k-ink); padding: 2px 8px; font-size: 12px;
+      }
+      .k-btn {
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 12px 22px; background: var(--k-lime); color: var(--k-ink);
+        border: var(--k-border); box-shadow: 5px 5px 0 var(--k-ink);
+        font-weight: 700; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+      }
+      .k-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--k-ink); }
+      .k-btn:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--k-ink); }
+      .k-btn--red { background: var(--k-red); color: #fff; }
+      .k-btn--white { background: #fff; }
+
+      .k-hero {
+        display: grid; grid-template-columns: 1.25fr 0.75fr;
+        border-bottom: var(--k-border);
+      }
+      .k-hero-main {
+        padding: clamp(34px, 5.5vw, 72px) clamp(18px, 4vw, 56px);
+        border-right: var(--k-border);
+      }
+      .k-sticker {
+        display: inline-block; padding: 6px 14px; background: var(--k-ink); color: var(--k-lime);
+        font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+        transform: rotate(-1.5deg);
+      }
+      .k-hero h1 {
+        font-family: var(--sans); font-weight: 600;
+        font-size: clamp(50px, 7.2vw, 114px); line-height: 0.88; letter-spacing: -0.055em;
+        text-transform: uppercase; margin: 20px 0 24px;
+      }
+      .k-hero h1 mark {
+        background: var(--k-lime); color: var(--k-ink); padding: 0 10px;
+        border: var(--k-border); display: inline-block;
+      }
+      .k-hero p { max-width: 48ch; font-size: 16px; line-height: 1.6; font-weight: 500; }
+
+      .k-hero-side {
+        background: var(--k-blue); color: #fff;
+        padding: clamp(28px, 4vw, 48px);
+        display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+      }
+      .k-date-box {
+        background: #fff; color: var(--k-ink); border: var(--k-border); box-shadow: var(--k-shadow);
+        padding: 22px;
+      }
+      .k-date-box strong { display: block; font-size: 48px; line-height: 0.95; letter-spacing: -0.05em; }
+      .k-date-box span { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+      .k-ticker {
+        background: var(--k-ink); color: var(--k-lime); border-bottom: var(--k-border);
+        padding: 12px 0; overflow: hidden; white-space: nowrap;
+        font-weight: 700; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase;
+      }
+      .k-ticker-track { display: inline-block; animation: k-scroll 18s linear infinite; }
+      @keyframes k-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+      .k-wrap { max-width: 1320px; margin: 0 auto; padding: clamp(44px, 6vh, 76px) clamp(18px, 4vw, 56px); }
+      .k-sec-head {
+        display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px;
+        margin-bottom: 28px;
+      }
+      .k-sec-head h2 {
+        font-family: var(--sans); font-weight: 600; font-size: clamp(34px, 4.4vw, 60px);
+        text-transform: uppercase; letter-spacing: -0.04em;
+      }
+      .k-filter-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+      .k-filter {
+        padding: 9px 16px; border: var(--k-border); background: #fff;
+        font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em;
+        box-shadow: 4px 4px 0 var(--k-ink);
+      }
+      .k-filter.is-active { background: var(--k-lime); }
+
+      .k-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+      .k-card {
+        background: #fff; border: var(--k-border); box-shadow: var(--k-shadow);
+        padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+        transition: transform 0.14s ease, box-shadow 0.14s ease;
+      }
+      .k-card:hover { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--k-ink); }
+      .k-card-tag {
+        align-self: flex-start; padding: 4px 10px; border: 2px solid var(--k-ink);
+        font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      }
+      .k-card h3 { font-family: var(--sans); font-weight: 600; font-size: 24px; line-height: 1.1; letter-spacing: -0.03em; }
+      .k-card p { font-size: 14px; color: #363636; line-height: 1.55; }
+
+      /* Interactive Live Neo-Brutalist Pass Generator */
+      .k-ticket-zone {
+        margin-top: 52px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center;
+        background: var(--k-lime); border: var(--k-border); box-shadow: var(--k-shadow);
+        padding: clamp(24px, 4vw, 44px);
+      }
+      .k-input {
+        width: 100%; padding: 14px 16px; border: var(--k-border); background: #fff;
+        font: inherit; font-weight: 600; font-size: 15px; box-shadow: 4px 4px 0 var(--k-ink);
+        margin: 14px 0;
+      }
+      .k-pass {
+        background: #fff; border: var(--k-border); box-shadow: var(--k-shadow);
+        padding: 24px; display: grid; gap: 14px;
+      }
+      .k-pass-top {
+        display: flex; justify-content: space-between; align-items: center;
+        border-bottom: 2px dashed var(--k-ink); padding-bottom: 12px;
+        font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      }
+      .k-barcode {
+        height: 36px;
+        background: repeating-linear-gradient(90deg, #0d0d0d 0 3px, transparent 3px 6px, #0d0d0d 6px 11px, transparent 11px 13px);
+      }
+
+      .k-footer {
+        border-top: var(--k-border); padding: 26px clamp(18px, 4vw, 56px);
+        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+        font-size: 12px; font-weight: 600;
+      }
+
+      @media (max-width: 900px) {
+        .k-hero, .k-ticket-zone { grid-template-columns: 1fr; }
+        .k-hero-main { border-right: 0; border-bottom: var(--k-border); }
+        .k-cards { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body class="k-body" data-cursor-surface="light">
+    <div class="showcase-ribbon" data-cursor-surface="dark">
+      <a href="/castle#web-projects">← Kembali ke Kastil Adrian Muthi</a>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span>Awwwards Concept #02 · KINETIC '26</span>
+        <span class="showcase-ribbon-pill">NEO-BRUTALISM</span>
+      </div>
+    </div>
+
+    <header class="k-header">
+      <div class="k-brand">KINETIC <span>'26</span></div>
+      <div style="display:flex;gap:12px;">
+        <a class="k-btn k-btn--white" href="#jadwal">Jadwal</a>
+        <a class="k-btn k-btn--red" href="#tiket">Cetak Pass →</a>
+      </div>
+    </header>
+
+    <section class="k-hero">
+      <div class="k-hero-main">
+        <span class="k-sticker">JAKARTA · DESIGN &amp; MOTION SUMMIT</span>
+        <h1>RAW TYPE.<br /><mark>LOUD</mark> CRAFT.</h1>
+        <p>
+          Konsep landing page bergaya <strong>Neo-Brutalism</strong> kelas
+          Awwwards: kontras tanpa kompromi, grid arsitektural tegas, interaksi
+          mekanik instan, dan generator tiket langsung di browser.
+        </p>
+        <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;">
+          <a class="k-btn" href="#tiket">Buat Festival Pass →</a>
+          <a class="k-btn k-btn--white" href="#jadwal">Lihat Sesi</a>
+        </div>
+      </div>
+
+      <aside class="k-hero-side">
+        <div class="k-date-box">
+          <span>14 — 15 NOV 2026</span>
+          <strong>48H</strong>
+          <span>Design · WebGL · Type · Film</span>
+        </div>
+        <div style="font-size:13px;line-height:1.6;border-top:2px solid rgba(255,255,255,0.4);padding-top:14px;">
+          <strong>Awwwards Concept #02</strong> — Membuktikan fleksibilitas
+          bahasa visual Adrian Muthi dari Gothic Monokrom, Liquid Glass,
+          Claymorphism, hingga Neo-Brutalism ekstrem.
+        </div>
+      </aside>
+    </section>
+
+    <div class="k-ticker" aria-hidden="true">
+      <div class="k-ticker-track">
+        KINETIC '26 ★ NEO-BRUTALISM ★ SWISS GRIDS ★ MOTION DESIGN ★ WEBGL SHADERS ★ JAKARTA ★
+        KINETIC '26 ★ NEO-BRUTALISM ★ SWISS GRIDS ★ MOTION DESIGN ★ WEBGL SHADERS ★ JAKARTA ★
+      </div>
+    </div>
+
+    <main class="k-wrap">
+      <section id="jadwal">
+        <div class="k-sec-head">
+          <h2>Lineup Sesi</h2>
+          <div class="k-filter-bar">
+            <button type="button" class="k-filter is-active" data-day="all">Semua</button>
+            <button type="button" class="k-filter" data-day="d1">Day 01</button>
+            <button type="button" class="k-filter" data-day="d2">Day 02</button>
+            <button type="button" class="k-filter" data-day="ws">Workshop</button>
+          </div>
+        </div>
+        <div class="k-cards" id="k-cards"></div>
+      </section>
+
+      <section class="k-ticket-zone" id="tiket">
+        <div>
+          <span class="k-sticker">INTERACTIVE PASS GENERATOR</span>
+          <h2 style="font-family:var(--sans);font-weight:600;font-size:clamp(30px,3.8vw,50px);text-transform:uppercase;line-height:0.95;margin-top:14px;">
+            Cetak Tiket Anda Secara Instan.
+          </h2>
+          <input class="k-input" id="k-name-input" type="text" maxlength="28" value="ADRIAN MUTHI" placeholder="Ketik nama Anda..." aria-label="Nama untuk tiket festival" />
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="k-btn k-btn--white" data-role="ART DIRECTOR">Art Director</button>
+            <button type="button" class="k-btn k-btn--white" data-role="CREATIVE DEV">Creative Dev</button>
+            <button type="button" class="k-btn k-btn--red" data-role="VIP CLIENT">VIP Client</button>
+          </div>
+        </div>
+
+        <div class="k-pass">
+          <div class="k-pass-top">
+            <span>KINETIC '26 · ALL ACCESS</span>
+            <span id="k-pass-num">#KN-0426</span>
+          </div>
+          <div>
+            <small style="font-size:10px;font-weight:700;letter-spacing:0.14em;color:#555;">PEMEGANG PASS</small>
+            <div id="k-pass-name" style="font-size:32px;font-weight:700;letter-spacing:-0.04em;line-height:1.05;margin-top:4px;">ADRIAN MUTHI</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span id="k-pass-role" style="padding:4px 10px;background:var(--k-ink);color:var(--k-lime);font-size:11px;font-weight:700;letter-spacing:0.1em;">ART DIRECTOR</span>
+            <span style="font-size:11px;font-weight:700;">14–15 NOV · JKT</span>
+          </div>
+          <div class="k-barcode" aria-hidden="true"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="k-footer">
+      <span>KINETIC '26 — Awwwards Concept Showcase oleh Adrian Ali Muthi</span>
+      <a href="mailto:business@adrianmuthi.my.id" style="text-decoration:underline;">business@adrianmuthi.my.id ↗</a>
+    </footer>
+
+    <script>
+      if (new URLSearchParams(location.search).get("embed") === "1") {
+        document.body.classList.add("is-embed");
+      }
+
+      const sessions = [
+        { day: "d1", badge: "DAY 01 · 10:00", color: "#d8ff3e", title: "Anti-Boring Typography", desc: "Memecah aturan grid tradisional untuk membangun hierarki visual yang tak terabaikan di 2 detik pertama." },
+        { day: "d1", badge: "DAY 01 · 13:30", color: "#ff4d2e", dark: true, title: "GSAP Scroll Choreography", desc: "Menyutradarai cerita visual berbasis guliran halaman layaknya panggung film interaktif di 60fps." },
+        { day: "d2", badge: "DAY 02 · 11:00", color: "#3b5bff", dark: true, title: "WebGL2 Optical Glass", desc: "Membangun efek refraksi kaca cair, SDF metaball, dan dispersi kromatik tanpa mengorbankan performa." },
+        { day: "ws", badge: "WORKSHOP · 15:00", color: "#d8ff3e", title: "Brand Pitching That Wins", desc: "Mengemas portofolio desain grafis dan website agar meyakinkan rekruter serta klien enterprise." },
+        { day: "d2", badge: "DAY 02 · 16:00", color: "#ffffff", title: "Kinetic Reels Direction", desc: "Meramu ritme tipografi, warna, dan transisi cepat untuk kampanye video vertikal yang berkesan." },
+        { day: "ws", badge: "WORKSHOP · 17:30", color: "#ff4d2e", dark: true, title: "Zero-Build Edge Deploy", desc: "Strategi optimasi aset dan publikasi situs interaktif super cepat di Cloudflare Pages." },
+      ];
+
+      const cardsEl = document.getElementById("k-cards");
+      function render(day = "all") {
+        const list = day === "all" ? sessions : sessions.filter((s) => s.day === day);
+        cardsEl.innerHTML = list
+          .map(
+            (s) => `
+          <article class="k-card">
+            <span class="k-card-tag" style="background:${s.color};color:${s.dark ? "#fff" : "#0d0d0d"}">${s.badge}</span>
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+          </article>`,
+          )
+          .join("");
+      }
+
+      document.querySelectorAll(".k-filter").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".k-filter").forEach((x) => x.classList.remove("is-active"));
+          b.classList.add("is-active");
+          render(b.dataset.day);
+        });
+      });
+
+      const nameIn = document.getElementById("k-name-input");
+      nameIn.addEventListener("input", () => {
+        document.getElementById("k-pass-name").textContent = (nameIn.value.trim() || "GUEST PASS").toUpperCase();
+        document.getElementById("k-pass-num").textContent = "#KN-" + String(1000 + nameIn.value.length * 137).slice(-4);
+      });
+      document.querySelectorAll("[data-role]").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.getElementById("k-pass-role").textContent = b.dataset.role;
+        });
+      });
+
+      render("all");
+    </script>
+  </body>
+</html>
