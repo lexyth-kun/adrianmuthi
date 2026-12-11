@@ -1,0 +1,1070 @@
+/* Non-scrollable 1-screen Gothic Kingdom Landing Page (hhstack.com inspired) */
+
+html.gate-lock,
+body.gate-page {
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  background: #0d0e0e;
+  touch-action: none;
+}
+
+.gateway {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #141616;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Top minimal header (hhstack.com layout: centered wordmark, frosted corners) */
+.gate-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 35;
+  padding: clamp(18px, 3vh, 30px) var(--edge) 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  pointer-events: none;
+}
+
+.gate-header-left {
+  justify-self: start;
+  pointer-events: auto;
+}
+
+.gate-header-center {
+  justify-self: center;
+  text-align: center;
+  pointer-events: none;
+  padding-top: 2px;
+}
+
+.gate-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(13px, 1.05vw, 16px);
+  letter-spacing: 0.56em;
+  text-indent: 0.56em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 235, 0.94);
+  line-height: 1.2;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
+}
+
+.gate-subtitle {
+  margin-top: 5px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(12px, 0.92vw, 14px);
+  letter-spacing: 0.16em;
+  color: rgba(215, 210, 198, 0.78);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+.gate-header-right {
+  justify-self: end;
+  pointer-events: auto;
+}
+
+/* Full-bleed parallax diorama camera */
+.hero-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 72% 44%;
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.22, 0.8, 0.25, 1);
+}
+
+.landscape {
+  position: absolute;
+  inset: -3.2%;
+  width: 106.4%;
+  height: 106.4%;
+  will-change: transform;
+}
+
+.landscape picture,
+.landscape > picture > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.landscape > picture > img {
+  object-fit: cover;
+  object-position: 64% 44%;
+  filter: contrast(1.04) brightness(0.95);
+  transition: filter 0.7s ease;
+}
+
+.gateway.castle-lit .landscape > picture > img {
+  filter: contrast(1.07) brightness(0.99);
+}
+
+/* Atmospheric shade, vignette, drifting valley mist & ambient air canvas */
+.scene-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 78% 72% at 50% 48%,
+      transparent 44%,
+      rgba(8, 9, 9, 0.54) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(9, 10, 10, 0.46) 0%,
+      rgba(9, 10, 10, 0.14) 44%,
+      transparent 70%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(8, 9, 9, 0.86) 0%,
+      rgba(8, 9, 9, 0.22) 19%,
+      transparent 42%,
+      transparent 82%,
+      rgba(8, 9, 9, 0.46) 100%
+    );
+}
+
+.valley-mist {
+  position: absolute;
+  inset: 22% -8% 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 44% 26% at 38% 72%,
+      rgba(226, 224, 214, 0.13),
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 36% 22% at 68% 82%,
+      rgba(232, 228, 216, 0.09),
+      transparent 65%
+    );
+  will-change: transform;
+  animation: mist-breathe 14s ease-in-out infinite alternate;
+}
+
+@keyframes mist-breathe {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.air-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* =========================================================
+   CASTLE TOWER LIGHTS (pixel-aligned to 1672x941 gerbang.webp)
+   ========================================================= */
+.castle-plane {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.tower-trigger {
+  position: absolute;
+  left: 50.5%;
+  top: 15%;
+  width: 44%;
+  height: 45%;
+  border-radius: 36% 36% 18% 18%;
+  pointer-events: auto;
+  z-index: 6;
+  background: transparent;
+}
+
+.tower-ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.65s ease;
+  background:
+    radial-gradient(
+      ellipse 12% 16% at 74% 35%,
+      rgba(255, 206, 118, 0.28),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 7% 11% at 80% 53%,
+      rgba(255, 190, 96, 0.34),
+      transparent 74%
+    ),
+    radial-gradient(
+      ellipse 6% 10% at 60.5% 40%,
+      rgba(255, 204, 112, 0.2),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 5% 9% at 91.3% 40%,
+      rgba(255, 204, 112, 0.22),
+      transparent 72%
+    );
+  mix-blend-mode: screen;
+}
+
+.tower-trigger:is(:hover, :focus-visible) ~ .tower-ambient-glow {
+  opacity: 0.34;
+}
+
+.castle-plane.illuminated .tower-ambient-glow {
+  opacity: 1;
+  animation: tower-halo-flicker 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes tower-halo-flicker {
+  0% {
+    opacity: 0.88;
+  }
+  35% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.windows {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.tower-trigger:is(:hover, :focus-visible) ~ .windows {
+  opacity: 0.38;
+}
+
+.castle-plane.illuminated .windows {
+  opacity: 1;
+}
+
+.windows i {
+  position: absolute;
+  display: block;
+  border-radius: 50% 50% 10% 10% / 38% 38% 8% 8%;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 22%,
+      rgba(74, 54, 24, 0.56) 24% 30%
+    ),
+    radial-gradient(
+      ellipse at 50% 45%,
+      #fffef0 0%,
+      #ffdf96 48%,
+      rgba(235, 168, 66, 0.72) 100%
+    );
+  box-shadow:
+    0 0 14px 3px rgba(255, 218, 128, 0.65),
+    0 0 28px 6px rgba(255, 174, 68, 0.28);
+  opacity: 0;
+  transform: scale(0.92);
+  will-change: opacity, transform;
+}
+
+.castle-plane.illuminated .windows i {
+  animation: window-candle-flicker var(--flk, 2.8s) ease-in-out infinite
+    alternate;
+  animation-delay: var(--flk-delay, 0s);
+}
+
+@keyframes window-candle-flicker {
+  0% {
+    filter: brightness(0.9);
+  }
+  40% {
+    filter: brightness(1.1);
+  }
+  70% {
+    filter: brightness(0.95);
+  }
+  100% {
+    filter: brightness(1.16);
+  }
+}
+
+/* 14 pixel-mapped Gothic tower windows & gatehouse arches on gerbang.webp */
+.windows i:nth-child(1) {
+  left: 52.3%;
+  top: 46.2%;
+  width: 0.68%;
+  height: 2.5%;
+  --flk: 2.6s;
+  --flk-delay: -0.4s;
+}
+.windows i:nth-child(2) {
+  left: 54.6%;
+  top: 47.0%;
+  width: 0.62%;
+  height: 2.3%;
+  --flk: 3.1s;
+  --flk-delay: -1.1s;
+}
+.windows i:nth-child(3) {
+  left: 60.5%;
+  top: 37.8%;
+  width: 0.82%;
+  height: 3.0%;
+  --flk: 2.4s;
+  --flk-delay: -0.7s;
+}
+.windows i:nth-child(4) {
+  left: 60.6%;
+  top: 43.4%;
+  width: 0.76%;
+  height: 2.7%;
+  --flk: 2.9s;
+  --flk-delay: -1.8s;
+}
+.windows i:nth-child(5) {
+  left: 65.1%;
+  top: 37.2%;
+  width: 0.85%;
+  height: 2.9%;
+  --flk: 3.3s;
+  --flk-delay: -0.3s;
+}
+.windows i:nth-child(6) {
+  left: 67.2%;
+  top: 38.2%;
+  width: 0.85%;
+  height: 3.1%;
+  --flk: 2.7s;
+  --flk-delay: -1.4s;
+}
+/* Grand Cathedral Nave Rose Window */
+.windows i:nth-child(7) {
+  left: 71.85%;
+  top: 31.8%;
+  width: 2.2%;
+  height: 7.3%;
+  box-shadow:
+    0 0 22px 6px rgba(255, 224, 140, 0.72),
+    0 0 46px 12px rgba(255, 178, 72, 0.35);
+  --flk: 3.4s;
+  --flk-delay: -0.9s;
+}
+/* Central Tallest Spire Belfry */
+.windows i:nth-child(8) {
+  left: 76.0%;
+  top: 24.5%;
+  width: 0.75%;
+  height: 3.4%;
+  --flk: 2.3s;
+  --flk-delay: -0.2s;
+}
+.windows i:nth-child(9) {
+  left: 76.05%;
+  top: 29.2%;
+  width: 0.82%;
+  height: 3.3%;
+  --flk: 2.8s;
+  --flk-delay: -1.5s;
+}
+/* East Nave Lancet Arch */
+.windows i:nth-child(10) {
+  left: 78.85%;
+  top: 32.5%;
+  width: 1.65%;
+  height: 7.2%;
+  box-shadow:
+    0 0 20px 5px rgba(255, 222, 136, 0.68),
+    0 0 40px 10px rgba(255, 174, 70, 0.3);
+  --flk: 3.0s;
+  --flk-delay: -0.6s;
+}
+/* Main Bridge Gatehouse Arch Torch Glow */
+.windows i:nth-child(11) {
+  left: 79.1%;
+  top: 50.8%;
+  width: 1.72%;
+  height: 6.1%;
+  background: radial-gradient(
+    ellipse at 50% 65%,
+    #fff7d6 0%,
+    #ffbe5c 52%,
+    rgba(218, 122, 32, 0.68) 100%
+  );
+  box-shadow:
+    0 0 24px 7px rgba(255, 188, 84, 0.72),
+    0 0 54px 16px rgba(235, 132, 38, 0.34);
+  --flk: 2.1s;
+  --flk-delay: -0.5s;
+}
+/* Lower Cliff Watch Turret */
+.windows i:nth-child(12) {
+  left: 71.8%;
+  top: 47.6%;
+  width: 0.9%;
+  height: 3.0%;
+  --flk: 2.5s;
+  --flk-delay: -1.2s;
+}
+/* Far-Right Watchtower */
+.windows i:nth-child(13) {
+  left: 91.25%;
+  top: 36.2%;
+  width: 0.78%;
+  height: 3.0%;
+  --flk: 2.9s;
+  --flk-delay: -0.8s;
+}
+.windows i:nth-child(14) {
+  left: 91.35%;
+  top: 42.4%;
+  width: 0.72%;
+  height: 2.9%;
+  --flk: 2.6s;
+  --flk-delay: -1.7s;
+}
+
+/* =========================================================
+   DRIFTING CLOUDS (click to dissolve & vanish)
+   ========================================================= */
+.cloud-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.drifting-cloud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  padding: 0;
+  border-radius: 50%;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.drifting-cloud img {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+  filter: brightness(0.86) contrast(1.04);
+  transition:
+    filter 0.35s ease,
+    transform 0.45s cubic-bezier(0.22, 0.75, 0.25, 1);
+}
+
+.drifting-cloud:is(:hover, :focus-visible) img {
+  filter: brightness(1.16) contrast(1.06);
+  transform: scale(1.06, 1.1);
+}
+
+.drifting-cloud.is-vanished {
+  pointer-events: none;
+}
+
+/* =========================================================
+   FLYING RAVENS (click to shoot down -> tumble & fall dead)
+   ========================================================= */
+.sky-life,
+.sky-effects {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sky-effects {
+  z-index: 8;
+}
+
+.sky-life {
+  z-index: 9;
+}
+
+.flying-raven {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: clamp(60px, 6.2vw, 96px);
+  aspect-ratio: 1.48;
+  min-height: 44px;
+  pointer-events: auto;
+  padding: 0;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+
+.flying-raven.is-falling {
+  pointer-events: none;
+}
+
+.flying-raven canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+/* Sky particles: falling feathers & vanishing cloud wisps */
+.sky-effect {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.sky-effect.feather {
+  width: 9px;
+  height: 30px;
+  border-radius: 85% 5% 80% 10%;
+  background: linear-gradient(82deg, #1b1c1c 38%, #8e9089 48%, #2a2c2b 56%);
+  clip-path: polygon(
+    25% 100%,
+    31% 81%,
+    0 63%,
+    12% 60%,
+    0 45%,
+    24% 52%,
+    10% 32%,
+    100% 0,
+    84% 42%,
+    66% 63%,
+    50% 80%,
+    37% 84%
+  );
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+.sky-effect.cloud-wisp {
+  width: clamp(90px, 14vw, 220px);
+  aspect-ratio: 4 / 1.2;
+  background: url("/assets/scene/awan.webp") center / contain no-repeat;
+  filter: blur(4px) brightness(1.1);
+}
+
+.sky-effect.tower-spark {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff4cc;
+  box-shadow: 0 0 12px 2px rgba(255, 206, 108, 0.9);
+}
+
+/* =========================================================
+   CENTERPIECE: LARGE 3D BEVELED EXTRUDED LOGO (hhstack-style focal stage)
+   ========================================================= */
+.gate-centerpiece {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  padding-bottom: clamp(46px, 7vh, 78px);
+  padding-right: clamp(0px, 24vw, 340px);
+}
+
+.crest-stage {
+  position: relative;
+  width: clamp(235px, 31vmin, 360px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  outline: none;
+  transition: transform 0.35s ease;
+}
+
+.crest-halo {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(242, 226, 192, 0.14) 0%,
+    rgba(242, 226, 192, 0.04) 44%,
+    transparent 70%
+  );
+  opacity: 0.72;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.crest-stage:hover .crest-halo {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.crest-ticks,
+.crest-outer,
+.crest-inner {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.crest-ticks {
+  inset: 1.5%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(232, 226, 210, 0.42) 0deg 0.6deg,
+    transparent 0.6deg 6deg
+  );
+  mask: radial-gradient(closest-side, transparent 94.5%, #000 95.5%);
+  -webkit-mask: radial-gradient(closest-side, transparent 94.5%, #000 95.5%);
+  will-change: transform;
+}
+
+.crest-outer {
+  inset: 5%;
+  border: 1px solid rgba(238, 230, 212, 0.34);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.crest-inner {
+  inset: 9.5%;
+  border: 1px solid rgba(238, 230, 212, 0.18);
+  transition: border-color 0.35s ease;
+}
+
+.crest-stage:hover .crest-outer {
+  border-color: rgba(245, 222, 168, 0.62);
+  box-shadow:
+    0 0 34px rgba(245, 219, 160, 0.2),
+    inset 0 0 24px rgba(245, 219, 160, 0.1);
+}
+
+.crest-stage:hover .crest-inner {
+  border-color: rgba(245, 222, 168, 0.4);
+}
+
+.crest-star {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: rgba(240, 233, 216, 0.85);
+  clip-path: polygon(
+    50% 0,
+    61% 39%,
+    100% 50%,
+    61% 61%,
+    50% 100%,
+    39% 61%,
+    0 50%,
+    39% 39%
+  );
+  pointer-events: none;
+}
+
+.crest-star.north {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.crest-star.south {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.crest-star.west {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.crest-star.east {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* High-DPI WebGL 3D beveled extruded logo canvas */
+.logo3d-canvas {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  height: 78%;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.62));
+}
+
+.crest-caption {
+  margin-top: clamp(14px, 2.2vh, 22px);
+  text-align: center;
+  pointer-events: none;
+}
+
+.crest-caption h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(34px, 4.2vw, 66px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: rgba(248, 244, 236, 0.96);
+  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.65);
+}
+
+.crest-caption p {
+  margin-top: 8px;
+  font-family: var(--sans);
+  font-size: clamp(9px, 0.72vw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(214, 210, 198, 0.76);
+}
+
+.crest-caption p span {
+  color: var(--gold);
+  padding: 0 0.55em;
+}
+
+/* =========================================================
+   BOTTOM-CENTER EXPLORE CTA (exact hhstack.com .scene-cta feel)
+   ========================================================= */
+.gate-footer-bar {
+  position: fixed;
+  inset: auto 0 clamp(22px, 4vh, 42px) 0;
+  z-index: 35;
+  padding: 0 var(--edge);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  pointer-events: none;
+}
+
+.scene-hints {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(14, 15, 15, 0.42);
+  border: 1px solid rgba(242, 236, 224, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(226, 222, 212, 0.82);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.scene-hints.is-switching {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.scene-hints-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(217, 184, 120, 0.8);
+  flex: none;
+}
+
+.scene-cta {
+  justify-self: center;
+  pointer-events: auto;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: clamp(232px, 21vw, 286px);
+  height: 50px;
+  padding: 0 30px;
+  border-radius: 2px;
+  background: rgba(22, 23, 22, 0.48);
+  border: 1px solid rgba(244, 238, 226, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f6f2eb;
+  font-family: var(--serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+  text-transform: uppercase;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 0.75, 0.25, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease,
+    color 0.35s ease;
+}
+
+.scene-cta-text,
+.scene-cta-arrow {
+  position: relative;
+  z-index: 2;
+}
+
+.scene-cta-arrow {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-indent: 0;
+  transition: transform 0.3s ease;
+}
+
+/* Diagonal sheen sweep on hover (hhstack.com style) */
+.scene-cta::before {
+  content: "";
+  position: absolute;
+  inset: -40% -30%;
+  z-index: 1;
+  background: linear-gradient(
+    112deg,
+    transparent 36%,
+    rgba(255, 246, 222, 0.28) 50%,
+    transparent 64%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.75s cubic-bezier(0.22, 0.75, 0.25, 1);
+}
+
+/* Upward liquid-gold/obsidian fill sweep on click activation */
+.scene-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #c99d4e 0%, #8f6727 100%);
+  transform: translateY(102%);
+  transition: transform 0.48s cubic-bezier(0.22, 0.85, 0.25, 1);
+}
+
+.scene-cta:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 236, 194, 0.85);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.45),
+    0 0 28px rgba(242, 214, 152, 0.2);
+}
+
+.scene-cta:hover::before {
+  transform: translateX(120%);
+}
+
+.scene-cta:hover .scene-cta-arrow {
+  transform: translateX(4px);
+}
+
+.scene-cta.is-activated {
+  border-color: #f6dfa8;
+  color: #fffaf0;
+  box-shadow: 0 0 38px rgba(217, 168, 78, 0.45);
+}
+
+.scene-cta.is-activated::after {
+  transform: translateY(0%);
+}
+
+.gate-status-pill {
+  justify-self: end;
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(210, 206, 196, 0.62);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gate-status-pill b {
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+/* =========================================================
+   CINEMATIC PORTAL TRANSITION OVERLAY (/ -> /castle)
+   ========================================================= */
+.portal-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 64% 48%,
+    rgba(24, 21, 16, 0.92) 0%,
+    #070808 68%
+  );
+  display: grid;
+  place-items: center;
+  transition: opacity 0.62s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.portal-transition.is-active {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+.portal-seal-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transform: scale(0.88);
+  transition:
+    opacity 0.45s ease 0.12s,
+    transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 0.08s;
+}
+
+.portal-transition.is-active .portal-seal-wrap {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.portal-seal-wrap img {
+  width: 52px;
+  height: auto;
+  filter: drop-shadow(0 0 24px rgba(242, 212, 146, 0.45));
+}
+
+.portal-seal-wrap span {
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.45em;
+  text-indent: 0.45em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+/* Entering state zooms the camera toward the castle gate */
+.gateway.is-entering .hero-camera {
+  transform: scale(1.22);
+}
+
+.gateway.is-entering .gate-centerpiece,
+.gateway.is-entering .gate-header,
+.gateway.is-entering .scene-hints,
+.gateway.is-entering .gate-status-pill {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* =========================================================
+   RESPONSIVE ADJUSTMENTS (tablet & mobile portrait/landscape)
+   ========================================================= */
+@media (max-width: 960px) {
+  .gate-centerpiece {
+    padding-right: clamp(0px, 12vw, 120px);
+  }
+  .gate-status-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .gate-header {
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+  .gate-title {
+    font-size: 11px;
+    letter-spacing: 0.34em;
+    text-indent: 0.34em;
+  }
+  .gate-subtitle {
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+  }
+  .glass-pill {
+    padding: 7px 11px;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+  }
+  .landscape > picture > img {
+    object-position: 62% 18%;
+  }
+  .scene-shade {
+    background: linear-gradient(
+      0deg,
+      rgba(9, 10, 10, 0.94) 0%,
+      rgba(9, 10, 10, 0.72) 28%,
+      rgba(9, 10, 10, 0.22) 56%,
+      rgba(9, 10, 10, 0.56) 100%
+    );
+  }
+  .gate-centerpiece {
+    padding: 0 20px clamp(112px, 16svh, 155px);
+    justify-content: flex-end;
+  }
+  .crest-stage {
+    width: clamp(175px, 44vw, 230px);
+  }
+  .crest-caption h2 {
+    font-size: clamp(34px, 9.8vw, 52px);
+  }
+  .gate-footer-bar {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 12px;
+    bottom: max(18px, env(safe-area-inset-bottom));
+  }
+  .scene-hints {
+    order: 2;
+    font-size: 9px;
+    padding: 5px 12px;
+  }
+  .scene-cta {
+    order: 1;
+    width: min(86vw, 276px);
+    height: 46px;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    text-indent: 0.32em;
+  }
+  .flying-raven {
+    width: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .valley-mist,
+  .castle-plane.illuminated .tower-ambient-glow,
+  .castle-plane.illuminated .windows i {
+    animation: none !important;
+  }
+}

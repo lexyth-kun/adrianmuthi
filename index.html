@@ -1,154 +1,192 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adrian Ali Muthi - Interactive Resume RPG</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<!doctype html>
+<html lang="id" class="gate-lock">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0d0e0e" />
+    <title>Adrian Muthi — Visual Designer &amp; Creative Specialist</title>
+    <meta
+      name="description"
+      content="Masuki gerbang kastil visual Adrian Ali Muthi — Visual Designer & Creative Specialist. Jelajahi karya desain grafis, kampanye brand, dan pengalaman kreatif."
+    />
+    <meta
+      property="og:title"
+      content="Adrian Muthi — Visual Designer & Creative Specialist"
+    />
+    <meta
+      property="og:description"
+      content="Masuki gerbang kastil visual Adrian Ali Muthi. Jelajahi karya desain grafis, kampanye brand, dan pengalaman kreatif."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://adrianmuthi.my.id/assets/scene/gerbang.webp"
+    />
+    <link rel="icon" href="/assets/scene/favicon.png" />
+    <link rel="preload" as="image" href="/assets/scene/gerbang.webp" />
+    <link rel="preload" as="image" href="/assets/scene/adrian-mark.png" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/cursor.css" />
+    <link rel="stylesheet" href="/css/gate.css" />
+    <script defer src="/assets/vendor/gsap.min.js"></script>
+    <script defer src="/js/cursor.js"></script>
+    <script defer src="/js/sound.js"></script>
+    <script defer src="/js/logo3d.js"></script>
+    <script defer src="/js/gate.js"></script>
+  </head>
+  <body class="gate-page" data-sound-mode="gate" data-cursor-surface="dark">
+    <a class="skip" href="/castle">Masuk ke dalam kastil</a>
 
-    <div id="game-container">
-        <div id="scenes-wrapper">
-            <div class="scene active" id="scene-1">
-                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-1.mp4" type="video/mp4"></video>
-            </div>
-            
-            <div class="scene" id="scene-2">
-                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-2.mp4" type="video/mp4"></video>
-            </div>
-            
-            <div class="scene" id="scene-3">
-                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-3.mp4" type="video/mp4"></video>
-            </div>
-            
-            <div class="scene" id="scene-4" style="background-image: url('assets/bg-4.png');">
-                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-4.mp4" type="video/mp4"></video>
-                <div class="obstacle platform-style" data-height="290" data-requires-jump="true" style="left: 13vw; width: 19vw;"></div>
-                <div class="obstacle platform-style" data-height="75" data-requires-jump="true" style="left: 34.5vw; width: 11.5vw;"></div>
-                <div class="obstacle platform-style" data-height="145" data-requires-jump="true" style="left: 51.5vw; width: 19vw;"></div>
-                <div class="obstacle platform-style" data-height="290" data-requires-jump="true" style="left: 71.5vw; width: 24.5vw;"></div>
+    <header class="gate-header">
+      <div class="gate-header-left">
+        <a
+          class="glass-pill"
+          href="/profil.html"
+          data-cursor="cta"
+          aria-label="Lihat profil ringkas Adrian Muthi"
+        >
+          <span>Profil</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
 
-                <div class="door-trigger" data-target="scene-sekolah" data-spawn="100" style="left: 16vw; width: 12vw; bottom: 340px;"></div>
-                <div class="door-trigger" data-target="scene-universitas" data-spawn="100" style="left: 75.5vw; width: 15.5vw; bottom: 370px;"></div>
-            </div>
-            
-            <div class="scene" id="scene-5">
-                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-5.mp4" type="video/mp4"></video>
-                <div class="door-trigger" data-target="scene-cilpa" data-spawn="100" style="left: 63vw; width: 16vw; bottom: 85px;"></div>
-            </div>
-            
-            <div class="scene" id="scene-6">
-                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-6.mp4" type="video/mp4"></video>
-                <div class="door-trigger" data-target="scene-kun" data-spawn="100" style="left: 28vw; width: 14vw; bottom: 85px;"></div>
-            </div>
-            
-            <div class="scene" id="scene-7">
-                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-7.mp4" type="video/mp4"></video>
-                <div class="door-trigger" data-target="scene-amc" data-spawn="100" style="left: 38vw; width: 16vw; bottom: 85px;"></div>
-            </div>
-            
-            <div class="scene wide-scene" id="scene-8" style="width: 200vw;">
-                <video class="bg-video" autoplay loop muted playsinline><source src="assets/bg-8.mp4" type="video/mp4"></video>
+      <div class="gate-header-center">
+        <h1 class="gate-title">Adrian Muthi</h1>
+        <p class="gate-subtitle">Visual Designer &amp; Creative Specialist</p>
+      </div>
 
-                <!-- Invisible portfolio portal triggers. Visual portal/frame dibuat langsung di asset bg-8.mp4/png. -->
-                <div class="portfolio-door door-trigger" data-target="scene-port-lenos" data-spawn="12vw" data-zone-name="LENOS" style="left: 18.7vw; width: 9.5vw; bottom: 85px;"></div>
-                <div class="portfolio-door door-trigger" data-target="scene-port-aquanest" data-spawn="12vw" data-zone-name="AQUANEST" style="left: 37.3vw; width: 9.5vw; bottom: 85px;"></div>
-                <div class="portfolio-door door-trigger" data-target="scene-port-canio" data-spawn="12vw" data-zone-name="CANIO" style="left: 77.7vw; width: 9.5vw; bottom: 85px;"></div>
-                <div class="portfolio-door door-trigger" data-target="scene-port-property" data-spawn="12vw" data-zone-name="Property" style="left: 95.4vw; width: 9.5vw; bottom: 85px;"></div>
-                <div class="portfolio-door door-trigger" data-target="scene-port-batik" data-spawn="12vw" data-zone-name="Batik Putera Ningrat" style="left: 113.3vw; width: 9.5vw; bottom: 85px;"></div>
-                <div class="portfolio-door door-trigger" data-target="scene-port-dj" data-spawn="12vw" data-zone-name="DJ BoboBoyz" style="left: 153.0vw; width: 9.5vw; bottom: 85px;"></div>
-                <div class="portfolio-door door-trigger" data-target="scene-port-mandalia" data-spawn="12vw" data-zone-name="Mandalia" style="left: 169.5vw; width: 10.5vw; bottom: 85px;"></div>
-            </div>
-            
-            <div class="scene wide-scene portfolio-world portfolio-lenos" id="scene-port-lenos" style="width: 200vw; background-image: url('assets/bg-lenos.png');">
-                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="23.5vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
-            </div>
+      <div class="gate-header-right">
+        <button
+          type="button"
+          class="glass-pill sound-toggle"
+          data-sound-toggle
+          data-cursor="cta"
+          aria-pressed="false"
+          aria-label="Nyalakan atau matikan efek suara"
+        >
+          <span class="sound-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span>Sound <b data-sound-label>Off</b></span>
+        </button>
+      </div>
+    </header>
 
-            <div class="scene wide-scene portfolio-world portfolio-aquanest" id="scene-port-aquanest" style="width: 200vw; background-image: url('assets/bg-aquanest.png');">
-                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="42vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
-            </div>
+    <main class="gateway" id="gerbang" aria-label="Gerbang Kerajaan Adrian Muthi">
+      <!-- Parallax Gothic Castle Diorama -->
+      <div class="hero-camera">
+        <div class="landscape">
+          <picture>
+            <source
+              media="(max-width: 720px) and (orientation: portrait)"
+              srcset="/assets/scene/gerbang-mobile.webp"
+            />
+            <img
+              src="/assets/scene/gerbang.webp"
+              alt="Kastil monokrom Adrian Muthi di puncak tebing berkabut"
+              fetchpriority="high"
+              width="1672"
+              height="941"
+            />
+          </picture>
 
-            <div class="scene wide-scene portfolio-world portfolio-canio" id="scene-port-canio" style="width: 200vw; background-image: url('assets/bg-canio.png');">
-                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="82.5vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
+          <!-- Pixel-aligned castle towers & 14 toggleable Gothic windows -->
+          <div class="castle-plane">
+            <button
+              type="button"
+              class="tower-trigger"
+              data-cursor="interactive"
+              aria-pressed="false"
+              aria-label="Nyalakan atau matikan lampu menara kastil"
+            ></button>
+            <div class="tower-ambient-glow" aria-hidden="true"></div>
+            <div class="windows" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             </div>
+          </div>
+        </div>
+      </div>
 
-            <div class="scene wide-scene portfolio-world portfolio-property" id="scene-port-property" style="width: 200vw; background-image: url('assets/bg-property.png');">
-                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="100vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
-            </div>
+      <!-- Atmospheric Layers -->
+      <div class="scene-shade" aria-hidden="true"></div>
+      <div class="valley-mist" aria-hidden="true"></div>
+      <canvas class="air-canvas" aria-hidden="true"></canvas>
 
-            <div class="scene wide-scene portfolio-world portfolio-batik" id="scene-port-batik" style="width: 200vw; background-image: url('assets/bg-batik.png');">
-                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="118vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
-            </div>
+      <!-- Blowing Drifting Clouds (Click to Vanish) -->
+      <div class="cloud-layer" aria-label="Awan bertiup di langit kastil"></div>
 
-            <div class="scene wide-scene portfolio-world portfolio-dj" id="scene-port-dj" style="width: 200vw; background-image: url('assets/bg-dj.png');">
-                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="158vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
-            </div>
+      <!-- Falling Feathers, Mist Wisps & Sparks -->
+      <div class="sky-effects" aria-hidden="true"></div>
 
-            <div class="scene wide-scene portfolio-world portfolio-mandalia" id="scene-port-mandalia" style="width: 200vw; background-image: url('assets/bg-mandalia.png');">
-                <div class="portfolio-back-door door-trigger" data-target="scene-8" data-spawn="174vw" style="left: 5vw; width: 12vw; bottom: 85px;"></div>
-            </div>
-            
-            <div class="scene wide-scene" id="scene-sekolah" style="width: 300vw; background-image: url('assets/bg-sekolah.png');">
-                <div class="door-trigger" data-target="scene-4" data-spawn="20vw" style="left: 5vw; width: 10vw;"></div>
-                <div class="door-trigger" data-target="scene-4" data-spawn="20vw" style="left: 285vw; width: 10vw;"></div>
-            </div>
+      <!-- Flying Ravens (Click to Fall & Die) -->
+      <div class="sky-life" aria-label="Gagak berterbangan di atas kastil"></div>
 
-            <div class="scene wide-scene" id="scene-universitas" style="width: 200vw; background-image: url('assets/bg-universitas.png');">
-                <div class="door-trigger" data-target="scene-4" data-spawn="60vw" style="left: 5vw; width: 10vw;"></div>
-                <div class="door-trigger" data-target="scene-4" data-spawn="60vw" style="left: 185vw; width: 10vw;"></div>
-            </div>
+      <!-- Centerpiece: Large 3D Extruded Beveled Metallic Crest -->
+      <div class="gate-centerpiece">
+        <button
+          type="button"
+          class="crest-stage"
+          data-logo-stage
+          data-cursor="logo"
+          aria-label="Lambang 3D Adrian Muthi — gerakkan kursor untuk memantulkan cahaya"
+        >
+          <span class="crest-halo" aria-hidden="true"></span>
+          <span class="crest-ticks" aria-hidden="true"></span>
+          <span class="crest-outer" aria-hidden="true"></span>
+          <span class="crest-inner" aria-hidden="true"></span>
+          <b class="crest-star north" aria-hidden="true"></b>
+          <b class="crest-star south" aria-hidden="true"></b>
+          <b class="crest-star west" aria-hidden="true"></b>
+          <b class="crest-star east" aria-hidden="true"></b>
+          <canvas
+            class="logo3d-canvas"
+            data-logo3d
+            width="512"
+            height="512"
+            aria-hidden="true"
+          ></canvas>
+        </button>
 
-            <div class="scene wide-scene" id="scene-cilpa" style="width: 200vw; background-image: url('assets/bg-cilpa1.png');">
-                <div class="door-trigger" data-target="scene-5" data-spawn="50vw" style="left: 5vw; width: 10vw;"></div>
-                <div class="door-trigger" data-target="scene-5" data-spawn="50vw" style="left: 185vw; width: 10vw;"></div>
-            </div>
-            
-            <div class="scene wide-scene" id="scene-kun" style="width: 200vw; background-image: url('assets/bg-kun1.png');">
-                <div class="door-trigger" data-target="scene-6" data-spawn="50vw" style="left: 5vw; width: 10vw;"></div>
-                <div class="door-trigger" data-target="scene-6" data-spawn="50vw" style="left: 185vw; width: 10vw;"></div>
-            </div>
-            
-            <div class="scene wide-scene" id="scene-amc" style="width: 200vw; background-image: url('assets/bg-amc1.png');">
-                <div class="door-trigger" data-target="scene-7" data-spawn="50vw" style="left: 5vw; width: 10vw;"></div>
-                <div class="door-trigger" data-target="scene-7" data-spawn="50vw" style="left: 185vw; width: 10vw;"></div>
-            </div>
+        <div class="crest-caption">
+          <h2>Adrian <i>Muthi</i></h2>
+          <p>Desain Visual <span>✦</span> Kampanye <span>✦</span> Arah Kreatif</p>
+        </div>
+      </div>
+
+      <!-- Bottom Bar: Contextual Hint + Explore /castle CTA + Tower Status -->
+      <div class="gate-footer-bar">
+        <div class="scene-hints" data-scene-hint aria-live="polite">
+          <span class="scene-hints-dot" aria-hidden="true"></span>
+          <span data-hint-text>Sapukan kursor di atas lambang 3D</span>
         </div>
 
-        <div id="character" class="sprite-idle"></div>
+        <a
+          class="scene-cta"
+          href="/castle"
+          data-enter-castle
+          data-cursor="cta"
+          aria-label="Masuki halaman kastil untuk menjelajahi portofolio"
+        >
+          <span class="scene-cta-text">Enter The Castle</span>
+          <span class="scene-cta-arrow" aria-hidden="true">→</span>
+        </a>
 
-        <div id="mmo-ui" aria-hidden="false">
-            <div class="mmo-zone-title" id="mmo-zone-title">
-                <span id="mmo-zone-kicker">CURRENT MAP</span>
-                <strong id="mmo-zone-name">Cyber Dorm</strong>
-            </div>
+        <div class="gate-status-pill" data-tower-status aria-live="polite">
+          Menara <b>Padam</b>
         </div>
+      </div>
+    </main>
 
-        <div id="detail-hud" aria-hidden="true">
-            <div class="hud-frame">
-                <div class="hud-content">
-                    <div class="hud-kicker" id="hud-kicker">DETAIL</div>
-                    <h2 id="hud-title">Detail</h2>
-                    <p id="hud-desc"></p>
-                    <div id="hud-links" class="hud-links"></div>
-                    <div id="hud-stats" class="hud-stats"></div>
-                    <div id="hud-bars" class="hud-bars"></div>
-                    <div id="hud-icons" class="hud-icons"></div>
-                    <ul id="hud-list" class="hud-list"></ul>
-                    <div class="hud-footer"><span>ESC untuk tutup • ↓ / E untuk interaksi</span></div>
-                </div>
-            </div>
-        </div>
-
-        
-        <div id="transition-overlay" class="initial-loading">
-            <video class="portal-video" autoplay loop muted playsinline>
-                <source src="assets/loading.mp4" type="video/mp4">
-            </video>
-        </div>
+    <!-- Cinematic Portal Dive Overlay -->
+    <div class="portal-transition" aria-hidden="true">
+      <div class="portal-seal-wrap">
+        <img src="/assets/scene/adrian-mark.png" alt="" width="52" height="44" />
+        <span>Memasuki Kastil</span>
+      </div>
     </div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="script.js"></script>
-</body>
+  </body>
 </html>

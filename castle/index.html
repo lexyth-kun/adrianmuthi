@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="id" class="castle-html">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#070808" />
+    <title>Inside The Castle — Portofolio Adrian Muthi</title>
+    <meta
+      name="description"
+      content="Jelajahi lorong kastil Adrian Ali Muthi: nyalakan setiap lilin untuk menyingkap tujuh karya desain grafis, kampanye brand, video pendek, pengalaman, dan ajakan kolaborasi."
+    />
+    <meta
+      property="og:title"
+      content="Inside The Castle — Portofolio Adrian Muthi"
+    />
+    <meta
+      property="og:description"
+      content="Pengalaman portofolio interaktif scroll-driven di dalam kastil Adrian Ali Muthi."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://adrianmuthi.my.id/assets/scene/aula.webp"
+    />
+    <link rel="icon" href="/assets/scene/favicon.png" />
+    <link rel="preload" as="image" href="/assets/scene/pintu.webp" />
+    <link rel="preload" as="image" href="/assets/scene/aula.webp" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/cursor.css" />
+    <link rel="stylesheet" href="/css/castle.css" />
+    <script defer src="/assets/vendor/gsap.min.js"></script>
+    <script defer src="/assets/vendor/ScrollTrigger.min.js"></script>
+    <script defer src="/js/cursor.js"></script>
+    <script defer src="/js/sound.js"></script>
+    <script defer src="/js/castle.js"></script>
+  </head>
+  <body
+    id="atas"
+    class="castle-page"
+    data-sound-mode="castle"
+    data-cursor-surface="dark"
+  >
+    <div class="castle-entry-veil" aria-hidden="true"></div>
+    <a class="skip" href="#karya-lenos">Langsung ke koleksi karya</a>
+
+    <!-- Fixed Gothic Castle Corridor Backdrop -->
+    <div class="castle-backdrop" aria-hidden="true">
+      <div class="castle-corridor-img">
+        <picture>
+          <source
+            media="(max-width: 720px)"
+            srcset="/assets/scene/aula-mobile.webp"
+          />
+          <img
+            src="/assets/scene/aula.webp"
+            alt=""
+            width="1536"
+            height="1024"
+          />
+        </picture>
+      </div>
+      <div class="castle-corridor-vignette"></div>
+      <div class="castle-balustrade"></div>
+    </div>
+
+    <div class="lantern-cursor" aria-hidden="true"></div>
+    <canvas class="castle-embers" aria-hidden="true"></canvas>
+
+    <!-- Persistent Floating Castle Chrome -->
+    <header class="castle-hud">
+      <a
+        class="hud-brand"
+        href="/"
+        data-cursor="cta"
+        aria-label="Kembali ke gerbang kastil Adrian Muthi"
+      >
+        <img
+          src="/assets/scene/adrian-mark.png"
+          alt=""
+          width="24"
+          height="20"
+        />
+        <span class="hud-brand-text">
+          <strong>Adrian Muthi</strong>
+          <small>← Kembali ke Gerbang</small>
+        </span>
+      </a>
+
+      <div class="hud-right">
+        <div class="hud-chamber-tag" aria-live="polite">
+          <span class="hud-chamber-dot" aria-hidden="true"></span>
+          <span data-hud-chamber>Gerbang Aula</span>
+        </div>
+
+        <a
+          class="glass-pill hud-profile-pill"
+          href="/profil.html"
+          data-cursor="cta"
+        >
+          <span>Profil</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          class="hud-talk-btn"
+          href="#kolaborasi"
+          data-scroll-to="kolaborasi"
+          data-cursor="cta"
+        >
+          Kolaborasi
+        </a>
+
+        <button
+          type="button"
+          class="glass-pill sound-toggle"
+          data-sound-toggle
+          data-cursor="cta"
+          aria-pressed="false"
+          aria-label="Nyalakan atau matikan efek suara"
+        >
+          <span class="sound-bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+          <span><b data-sound-label>Off</b></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Right-Edge Gothic Chamber Progress Spine -->
+    <nav class="chamber-spine" aria-label="Navigasi ruang kastil">
+      <button
+        type="button"
+        class="spine-node is-active"
+        data-target="aula-masuk"
+        data-cursor="cta"
+        aria-label="Gerbang Aula"
+      >
+        <i></i><span>Gerbang Aula</span>
+      </button>
+      <button
+        type="button"
+        class="spine-node"
+        data-target="karya-lenos"
+        data-cursor="cta"
+        aria-label="Karya I: Lenos Skin"
+      >
+        <i></i><span>I · Lenos Skin</span>
+      </button>
+      <button
+        type="button"
+        class="spine-node"
+        data-target="karya-canio"
+        data-cursor="cta"
+        aria-label="Karya II: CANIO"
+      >
+        <i></i><span>II · CANIO</span>
+      </button>
+      <button
+        type="button"
+        class="spine-node"
+        data-target="karya-batik"
+        data-cursor="cta"
+        aria-label="Karya III: Batik Putera Ningrat"
+      >
+        <i></i><span>III · Batik Putera Ningrat</span>
+      </button>
+      <button
+        type="button"
+        class="spine-node"
+        data-target="karya-aquanest"
+        data-cursor="cta"
+        aria-label="Karya IV: AQUANEST"
+      >
+        <i></i><span>IV · AQUANEST</span>
+      </button>
+      <button
+        type="button"
+        class="spine-node"
+        data-target="karya-property"
+        data-cursor="cta"
+        aria-label="Karya V: Properti"
+      >
+        <i></i><span>V · Properti</span>
+      </button>
+      <button
+        type="button"
+        class="spine-node"
+        data-target="karya-dj"
+        data-cursor="cta"
+        aria-label="Karya VI: DJ BoboBoyz"
+      >
+        <i></i><span>VI · DJ BoboBoyz</span>
+      </button>
+      <button
+        type="button"
+        class="spine-node"
+        data-target="karya-mandalia"
+        data-cursor="cta"
+        aria-label="Karya VII: Mandalia"
+      >
+        <i></i><span>VII · Mandalia</span>
+      </button>
+      <button
+        type="button"
+        class="spine-node"
+        data-target="pengalaman"
+        data-cursor="cta"
+        aria-label="Pengalaman Kerja"
+      >
+        <i></i><span>Pengalaman</span>
+      </button>
+      <button
+        type="button"
+        class="spine-node"
+        data-target="kolaborasi"
+        data-cursor="cta"
+        aria-label="Kolaborasi dan Kontak"
+      >
+        <i></i><span>Kolaborasi</span>
+      </button>
+    </nav>
+
+    <main class="castle-main">
+      <!-- ===============================================================
+           ACT 0: GRAND GOTHIC DOORS OPENING INTO THE DARK HALL
+           =============================================================== -->
+      <section
+        class="castle-threshold"
+        id="aula-masuk"
+        aria-label="Pintu masuk aula kastil"
+      >
+        <div class="doors-portal" aria-hidden="true">
+          <div class="door-leaf door-left">
+            <img src="/assets/scene/pintu.webp" alt="" width="1536" height="1024" />
+          </div>
+          <div class="door-leaf door-right">
+            <img src="/assets/scene/pintu.webp" alt="" width="1536" height="1024" />
+          </div>
+        </div>
+        <div class="door-seam-glow" aria-hidden="true"></div>
+        <div class="threshold-veil" aria-hidden="true"></div>
+
+        <div class="threshold-copy">
+          <span class="eyeline gold">Adrian Muthi · Inside The Castle</span>
+          <h1>Di balik gerbang, <i>karya menyala.</i></h1>
+          <p>
+            Lorong ini menyimpan tujuh karya visual pilihan. Gulir perlahan ke
+            dalam gelapnya kastil — satu per satu lilin akan menyala dan
+            menyingkap setiap portofolio.
+          </p>
+          <div class="scroll-cue" aria-hidden="true">
+            <div class="scroll-cue-orb">
+              <div class="scroll-cue-line"></div>
+            </div>
+            <span>Gulir untuk membuka pintu</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CHAMBER I: LENOS SKIN
+           =============================================================== -->
+      <section
+        class="chamber chamber--left"
+        id="karya-lenos"
+        data-chamber-label="I / VII · Lenos Skin"
+        aria-labelledby="title-lenos"
+      >
+        <div class="chamber-darkness" aria-hidden="true"></div>
+        <div class="chamber-light-pool" aria-hidden="true"></div>
+        <div class="chamber-arch-frame" aria-hidden="true"></div>
+        <div class="chamber-numeral" aria-hidden="true">I</div>
+
+        <div class="chamber-inner">
+          <div class="candle-column" aria-hidden="true">
+            <div class="candle-rig">
+              <div class="candle-halo"></div>
+              <div class="candle-spark"></div>
+              <div class="candle-flame-wrap">
+                <div class="candle-flame-outer"></div>
+                <div class="candle-flame-inner"></div>
+              </div>
+              <svg class="candle-svg" viewBox="0 0 96 206" fill="none">
+                <path d="M48 6 L48 22" stroke="#1e1c1a" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M32 22 C32 18 64 18 64 22 L66 146 L30 146 Z" fill="url(#wax1)"/>
+                <path d="M35 22 C36 39 39 48 37 64 C35 72 32 69 32 58 L32 22 Z" fill="#eae1cf" opacity="0.88"/>
+                <path d="M56 23 C57 34 61 40 60 51 C59 56 56 54 55 46 L55 23 Z" fill="#dfd4bf" opacity="0.72"/>
+                <ellipse cx="48" cy="22" rx="16" ry="4.2" fill="#f3ead8"/>
+                <path d="M18 148 Q48 164 78 148 L72 158 Q48 170 24 158 Z" fill="#5e5446"/>
+                <path d="M16 146 Q48 158 80 146" stroke="#b99c6b" stroke-width="1.5"/>
+                <rect x="44" y="160" width="8" height="28" rx="3" fill="#3a352d"/>
+                <path d="M22 198 Q48 184 74 198 L78 204 L18 204 Z" fill="#2c2822" stroke="#7d6b4d" stroke-width="1"/>
+                <defs>
+                  <linearGradient id="wax1" x1="30" y1="22" x2="66" y2="146" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f0e7d4"/>
+                    <stop offset="42%" stop-color="#c9bea8"/>
+                    <stop offset="100%" stop-color="#6b6355"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="candle-label">Lilin I</span>
+          </div>
+
+          <div class="artwork-stage">
+            <div class="artwork-frame">
+              <div class="artwork-viewport">
+                <img
+                  src="/assets/work/lenos-1.webp"
+                  alt="Promosi perawatan wajah Lenos Skin dengan daftar harga"
+                  width="640"
+                  height="800"
+                  loading="eager"
+                />
+                <button
+                  type="button"
+                  class="artwork-zoom-btn"
+                  data-cursor="cta"
+                  aria-label="Perbesar karya Lenos Skin"
+                >
+                  ⤢
+                </button>
+              </div>
+            </div>
+            <div class="artwork-plates">
+              <div class="plate-thumbs">
+                <button
+                  type="button"
+                  class="plate-thumb is-active"
+                  data-cursor="cta"
+                  data-src="/assets/work/lenos-1.webp"
+                  data-caption="Promosi perawatan wajah dengan daftar harga"
+                  aria-label="Lihat gambar 1 Lenos Skin"
+                >
+                  <img src="/assets/work/lenos-1.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb"
+                  data-cursor="cta"
+                  data-src="/assets/work/lenos-2.webp"
+                  data-caption="Materi edukasi dan promosi laser wajah"
+                  aria-label="Lihat gambar 2 Lenos Skin"
+                >
+                  <img src="/assets/work/lenos-2.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb"
+                  data-cursor="cta"
+                  data-src="/assets/work/lenos-3.webp"
+                  data-caption="Visual perawatan kulit dengan potret dan detail layanan"
+                  aria-label="Lihat gambar 3 Lenos Skin"
+                >
+                  <img src="/assets/work/lenos-3.webp" alt="" loading="lazy" />
+                </button>
+              </div>
+              <span class="plate-caption">Promosi perawatan wajah dengan daftar harga</span>
+            </div>
+          </div>
+
+          <div class="chamber-meta">
+            <span class="eyeline gold">01 / Kecantikan · Desain Media Sosial</span>
+            <h2 id="title-lenos">Lenos <i>Skin</i></h2>
+            <p>
+              Palet putih bersih dan aksen emas menyatukan rangkaian promosi
+              perawatan kulit Lenos Skin. Judul treatment, potret model, dan
+              daftar harga ditata tegas agar penawaran langsung terbaca di feed.
+            </p>
+            <div class="chamber-tags">
+              <span>Social Media</span>
+              <span>Campaign Visual</span>
+              <span>Beauty Clinic</span>
+            </div>
+            <a class="chamber-link" href="/karya/lenos.html" data-cursor="cta">
+              <span>Buka Studi Kasus</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CHAMBER II: CANIO
+           =============================================================== -->
+      <section
+        class="chamber chamber--right"
+        id="karya-canio"
+        data-chamber-label="II / VII · CANIO"
+        aria-labelledby="title-canio"
+      >
+        <div class="chamber-darkness" aria-hidden="true"></div>
+        <div class="chamber-light-pool" aria-hidden="true"></div>
+        <div class="chamber-arch-frame" aria-hidden="true"></div>
+        <div class="chamber-numeral" aria-hidden="true">II</div>
+
+        <div class="chamber-inner">
+          <div class="candle-column" aria-hidden="true">
+            <div class="candle-rig">
+              <div class="candle-halo"></div>
+              <div class="candle-spark"></div>
+              <div class="candle-flame-wrap">
+                <div class="candle-flame-outer"></div>
+                <div class="candle-flame-inner"></div>
+              </div>
+              <svg class="candle-svg" viewBox="0 0 96 206" fill="none">
+                <path d="M48 6 L48 22" stroke="#1e1c1a" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M32 22 C32 18 64 18 64 22 L66 146 L30 146 Z" fill="url(#wax2)"/>
+                <path d="M58 22 C59 42 63 54 61 70 C59 76 55 72 55 60 L55 22 Z" fill="#ece2ce" opacity="0.86"/>
+                <path d="M36 24 C37 36 34 44 35 55 C36 59 40 57 40 48 L40 24 Z" fill="#dfd4bf" opacity="0.72"/>
+                <ellipse cx="48" cy="22" rx="16" ry="4.2" fill="#f3ead8"/>
+                <path d="M18 148 Q48 164 78 148 L72 158 Q48 170 24 158 Z" fill="#5e5446"/>
+                <path d="M16 146 Q48 158 80 146" stroke="#b99c6b" stroke-width="1.5"/>
+                <rect x="44" y="160" width="8" height="28" rx="3" fill="#3a352d"/>
+                <path d="M22 198 Q48 184 74 198 L78 204 L18 204 Z" fill="#2c2822" stroke="#7d6b4d" stroke-width="1"/>
+                <defs>
+                  <linearGradient id="wax2" x1="30" y1="22" x2="66" y2="146" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f0e7d4"/>
+                    <stop offset="42%" stop-color="#c9bea8"/>
+                    <stop offset="100%" stop-color="#6b6355"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="candle-label">Lilin II</span>
+          </div>
+
+          <div class="artwork-stage">
+            <div class="artwork-frame">
+              <div class="artwork-viewport">
+                <img
+                  src="/assets/work/canio-1.webp"
+                  alt="Katalog busana Aurelia Series CANIO"
+                  width="640"
+                  height="800"
+                  loading="lazy"
+                />
+                <button
+                  type="button"
+                  class="artwork-zoom-btn"
+                  data-cursor="cta"
+                  aria-label="Perbesar karya CANIO"
+                >
+                  ⤢
+                </button>
+              </div>
+            </div>
+            <div class="artwork-plates">
+              <div class="plate-thumbs">
+                <button
+                  type="button"
+                  class="plate-thumb is-active"
+                  data-cursor="cta"
+                  data-src="/assets/work/canio-1.webp"
+                  data-caption="Katalog busana Aurelia Series"
+                  aria-label="Lihat gambar 1 CANIO"
+                >
+                  <img src="/assets/work/canio-1.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb"
+                  data-cursor="cta"
+                  data-src="/assets/work/canio-2.webp"
+                  data-caption="Ragam warna dan detail celana kulot"
+                  aria-label="Lihat gambar 2 CANIO"
+                >
+                  <img src="/assets/work/canio-2.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb"
+                  data-cursor="cta"
+                  data-src="/assets/work/canio-3.webp"
+                  data-caption="Lima warna busana dalam satu komposisi"
+                  aria-label="Lihat gambar 3 CANIO"
+                >
+                  <img src="/assets/work/canio-3.webp" alt="" loading="lazy" />
+                </button>
+              </div>
+              <span class="plate-caption">Katalog busana Aurelia Series</span>
+            </div>
+          </div>
+
+          <div class="chamber-meta">
+            <span class="eyeline gold">02 / Fashion · Desain Media Sosial</span>
+            <h2 id="title-canio">CANIO <i>Aurelia</i></h2>
+            <p>
+              Rangkaian konten koleksi modest wear CANIO. Foto katalog bersih,
+              tata letak editorial, dan nuansa krem hangat memberi ruang penuh
+              bagi tekstur kain, siluet potongan, dan palet warna busana.
+            </p>
+            <div class="chamber-tags">
+              <span>Modest Wear</span>
+              <span>Editorial Feed</span>
+              <span>Catalog Design</span>
+            </div>
+            <a class="chamber-link" href="/karya/canio.html" data-cursor="cta">
+              <span>Buka Studi Kasus</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CHAMBER III: BATIK PUTERA NINGRAT (with playable reel!)
+           =============================================================== -->
+      <section
+        class="chamber chamber--left"
+        id="karya-batik"
+        data-chamber-label="III / VII · Batik Putera Ningrat"
+        aria-labelledby="title-batik"
+      >
+        <div class="chamber-darkness" aria-hidden="true"></div>
+        <div class="chamber-light-pool" aria-hidden="true"></div>
+        <div class="chamber-arch-frame" aria-hidden="true"></div>
+        <div class="chamber-numeral" aria-hidden="true">III</div>
+
+        <div class="chamber-inner">
+          <div class="candle-column" aria-hidden="true">
+            <div class="candle-rig">
+              <div class="candle-halo"></div>
+              <div class="candle-spark"></div>
+              <div class="candle-flame-wrap">
+                <div class="candle-flame-outer"></div>
+                <div class="candle-flame-inner"></div>
+              </div>
+              <svg class="candle-svg" viewBox="0 0 96 206" fill="none">
+                <path d="M48 6 L48 22" stroke="#1e1c1a" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M32 22 C32 18 64 18 64 22 L66 146 L30 146 Z" fill="url(#wax3)"/>
+                <path d="M42 23 C43 40 46 56 44 74 C42 80 39 76 39 62 L39 23 Z" fill="#efe6d3" opacity="0.85"/>
+                <ellipse cx="48" cy="22" rx="16" ry="4.2" fill="#f3ead8"/>
+                <path d="M18 148 Q48 164 78 148 L72 158 Q48 170 24 158 Z" fill="#5e5446"/>
+                <path d="M16 146 Q48 158 80 146" stroke="#b99c6b" stroke-width="1.5"/>
+                <rect x="44" y="160" width="8" height="28" rx="3" fill="#3a352d"/>
+                <path d="M22 198 Q48 184 74 198 L78 204 L18 204 Z" fill="#2c2822" stroke="#7d6b4d" stroke-width="1"/>
+                <defs>
+                  <linearGradient id="wax3" x1="30" y1="22" x2="66" y2="146" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f0e7d4"/>
+                    <stop offset="42%" stop-color="#c9bea8"/>
+                    <stop offset="100%" stop-color="#6b6355"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="candle-label">Lilin III</span>
+          </div>
+
+          <div class="artwork-stage">
+            <div class="artwork-frame">
+              <div class="artwork-viewport">
+                <img
+                  src="/assets/work/batik-1.webp"
+                  alt="Cuplikan model berbatik Batik Putera Ningrat"
+                  width="640"
+                  height="800"
+                  loading="lazy"
+                />
+                <video
+                  controls
+                  playsinline
+                  preload="none"
+                  poster="/assets/work/batik-2.webp"
+                  hidden
+                  aria-label="Reel busana Batik Putera Ningrat"
+                >
+                  <source src="/assets/work/batik-reel.mp4" type="video/mp4" />
+                </video>
+                <button
+                  type="button"
+                  class="artwork-zoom-btn"
+                  data-cursor="cta"
+                  aria-label="Perbesar karya Batik Putera Ningrat"
+                >
+                  ⤢
+                </button>
+              </div>
+            </div>
+            <div class="artwork-plates">
+              <div class="plate-thumbs">
+                <button
+                  type="button"
+                  class="plate-thumb is-active"
+                  data-cursor="cta"
+                  data-src="/assets/work/batik-1.webp"
+                  data-caption="Cuplikan model berbatik di interior kayu"
+                  aria-label="Lihat gambar 1 Batik Putera Ningrat"
+                >
+                  <img src="/assets/work/batik-1.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb is-video"
+                  data-cursor="cta"
+                  data-type="video"
+                  data-src="/assets/work/batik-reel.mp4"
+                  data-caption="Putar reel busana batik bernuansa emas"
+                  aria-label="Putar reel Batik Putera Ningrat"
+                >
+                  <img src="/assets/work/batik-2.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb"
+                  data-cursor="cta"
+                  data-src="/assets/work/batik-3.webp"
+                  data-caption="Detail motif batik dari reel koleksi"
+                  aria-label="Lihat gambar 3 Batik Putera Ningrat"
+                >
+                  <img src="/assets/work/batik-3.webp" alt="" loading="lazy" />
+                </button>
+              </div>
+              <span class="plate-caption">Klik ikon ▶ untuk memutar reel asli</span>
+            </div>
+          </div>
+
+          <div class="chamber-meta">
+            <span class="eyeline gold">03 / Fashion · Video Pendek &amp; Reel</span>
+            <h2 id="title-batik">Batik Putera <i>Ningrat</i></h2>
+            <p>
+              Reel fesyen yang menghidupkan motif batik tulis ketika dikenakan.
+              Potret bergerak, detail serat kain, dan pencahayaan ruang emas
+              membangun kesan elegan serta berwibawa.
+            </p>
+            <div class="chamber-tags">
+              <span>Short Film / Reel</span>
+              <span>Art Direction</span>
+              <span>Luxury Heritage</span>
+            </div>
+            <a class="chamber-link" href="/karya/batik.html" data-cursor="cta">
+              <span>Buka Studi Kasus</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CHAMBER IV: AQUANEST
+           =============================================================== -->
+      <section
+        class="chamber chamber--right"
+        id="karya-aquanest"
+        data-chamber-label="IV / VII · AQUANEST"
+        aria-labelledby="title-aquanest"
+      >
+        <div class="chamber-darkness" aria-hidden="true"></div>
+        <div class="chamber-light-pool" aria-hidden="true"></div>
+        <div class="chamber-arch-frame" aria-hidden="true"></div>
+        <div class="chamber-numeral" aria-hidden="true">IV</div>
+
+        <div class="chamber-inner">
+          <div class="candle-column" aria-hidden="true">
+            <div class="candle-rig">
+              <div class="candle-halo"></div>
+              <div class="candle-spark"></div>
+              <div class="candle-flame-wrap">
+                <div class="candle-flame-outer"></div>
+                <div class="candle-flame-inner"></div>
+              </div>
+              <svg class="candle-svg" viewBox="0 0 96 206" fill="none">
+                <path d="M48 6 L48 22" stroke="#1e1c1a" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M32 22 C32 18 64 18 64 22 L66 146 L30 146 Z" fill="url(#wax4)"/>
+                <path d="M34 22 C35 37 38 49 36 62 C34 68 31 64 31 54 L31 22 Z" fill="#efe6d3" opacity="0.86"/>
+                <path d="M58 24 C59 38 62 46 61 59 C59 64 56 61 56 50 L56 24 Z" fill="#dfd4bf" opacity="0.7"/>
+                <ellipse cx="48" cy="22" rx="16" ry="4.2" fill="#f3ead8"/>
+                <path d="M18 148 Q48 164 78 148 L72 158 Q48 170 24 158 Z" fill="#5e5446"/>
+                <path d="M16 146 Q48 158 80 146" stroke="#b99c6b" stroke-width="1.5"/>
+                <rect x="44" y="160" width="8" height="28" rx="3" fill="#3a352d"/>
+                <path d="M22 198 Q48 184 74 198 L78 204 L18 204 Z" fill="#2c2822" stroke="#7d6b4d" stroke-width="1"/>
+                <defs>
+                  <linearGradient id="wax4" x1="30" y1="22" x2="66" y2="146" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f0e7d4"/>
+                    <stop offset="42%" stop-color="#c9bea8"/>
+                    <stop offset="100%" stop-color="#6b6355"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="candle-label">Lilin IV</span>
+          </div>
+
+          <div class="artwork-stage">
+            <div class="artwork-frame">
+              <div class="artwork-viewport">
+                <img
+                  src="/assets/work/aquanest-1.webp"
+                  alt="Kemasan produk sarang burung walet AQUANEST"
+                  width="640"
+                  height="800"
+                  loading="lazy"
+                />
+                <button
+                  type="button"
+                  class="artwork-zoom-btn"
+                  data-cursor="cta"
+                  aria-label="Perbesar karya AQUANEST"
+                >
+                  ⤢
+                </button>
+              </div>
+            </div>
+            <div class="artwork-plates">
+              <div class="plate-thumbs">
+                <button
+                  type="button"
+                  class="plate-thumb is-active"
+                  data-cursor="cta"
+                  data-src="/assets/work/aquanest-1.webp"
+                  data-caption="Kemasan produk sarang burung walet"
+                  aria-label="Lihat gambar 1 AQUANEST"
+                >
+                  <img src="/assets/work/aquanest-1.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb"
+                  data-cursor="cta"
+                  data-src="/assets/work/aquanest-2.webp"
+                  data-caption="Tata letak tanya jawab tentang produk"
+                  aria-label="Lihat gambar 2 AQUANEST"
+                >
+                  <img src="/assets/work/aquanest-2.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb"
+                  data-cursor="cta"
+                  data-src="/assets/work/aquanest-3.webp"
+                  data-caption="Desain pengenalan produk AQUANEST"
+                  aria-label="Lihat gambar 3 AQUANEST"
+                >
+                  <img src="/assets/work/aquanest-3.webp" alt="" loading="lazy" />
+                </button>
+              </div>
+              <span class="plate-caption">Kemasan produk sarang burung walet</span>
+            </div>
+          </div>
+
+          <div class="chamber-meta">
+            <span class="eyeline gold">04 / Produk Konsumen · Desain Kampanye</span>
+            <h2 id="title-aquanest">AQUANEST</h2>
+            <p>
+              Seri konten produk minuman sarang burung walet AQUANEST. Palet
+              merah muda segar, komposisi botol yang menonjol, serta judul
+              interaktif merangkai keterlibatan dari satu unggahan ke berikutnya.
+            </p>
+            <div class="chamber-tags">
+              <span>FMCG Brand</span>
+              <span>Product Storytelling</span>
+              <span>Campaign Series</span>
+            </div>
+            <a
+              class="chamber-link"
+              href="/karya/aquanest.html"
+              data-cursor="cta"
+            >
+              <span>Buka Studi Kasus</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CHAMBER V: PROPERTI (PASADENA VILLAGE)
+           =============================================================== -->
+      <section
+        class="chamber chamber--left"
+        id="karya-property"
+        data-chamber-label="V / VII · Properti"
+        aria-labelledby="title-property"
+      >
+        <div class="chamber-darkness" aria-hidden="true"></div>
+        <div class="chamber-light-pool" aria-hidden="true"></div>
+        <div class="chamber-arch-frame" aria-hidden="true"></div>
+        <div class="chamber-numeral" aria-hidden="true">V</div>
+
+        <div class="chamber-inner">
+          <div class="candle-column" aria-hidden="true">
+            <div class="candle-rig">
+              <div class="candle-halo"></div>
+              <div class="candle-spark"></div>
+              <div class="candle-flame-wrap">
+                <div class="candle-flame-outer"></div>
+                <div class="candle-flame-inner"></div>
+              </div>
+              <svg class="candle-svg" viewBox="0 0 96 206" fill="none">
+                <path d="M48 6 L48 22" stroke="#1e1c1a" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M32 22 C32 18 64 18 64 22 L66 146 L30 146 Z" fill="url(#wax5)"/>
+                <path d="M46 22 C47 36 51 48 49 67 C47 73 44 69 44 57 L44 22 Z" fill="#efe6d3" opacity="0.86"/>
+                <ellipse cx="48" cy="22" rx="16" ry="4.2" fill="#f3ead8"/>
+                <path d="M18 148 Q48 164 78 148 L72 158 Q48 170 24 158 Z" fill="#5e5446"/>
+                <path d="M16 146 Q48 158 80 146" stroke="#b99c6b" stroke-width="1.5"/>
+                <rect x="44" y="160" width="8" height="28" rx="3" fill="#3a352d"/>
+                <path d="M22 198 Q48 184 74 198 L78 204 L18 204 Z" fill="#2c2822" stroke="#7d6b4d" stroke-width="1"/>
+                <defs>
+                  <linearGradient id="wax5" x1="30" y1="22" x2="66" y2="146" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f0e7d4"/>
+                    <stop offset="42%" stop-color="#c9bea8"/>
+                    <stop offset="100%" stop-color="#6b6355"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="candle-label">Lilin V</span>
+          </div>
+
+          <div class="artwork-stage">
+            <div class="artwork-frame">
+              <div class="artwork-viewport">
+                <img
+                  src="/assets/work/property-1.webp"
+                  alt="Materi promosi hunian Pasadena Village"
+                  width="640"
+                  height="800"
+                  loading="lazy"
+                />
+                <button
+                  type="button"
+                  class="artwork-zoom-btn"
+                  data-cursor="cta"
+                  aria-label="Perbesar karya Properti"
+                >
+                  ⤢
+                </button>
+              </div>
+            </div>
+            <div class="artwork-plates">
+              <div class="plate-thumbs">
+                <button
+                  type="button"
+                  class="plate-thumb is-active"
+                  data-cursor="cta"
+                  data-src="/assets/work/property-1.webp"
+                  data-caption="Materi promosi dengan fasad hunian"
+                  aria-label="Lihat gambar 1 Properti"
+                >
+                  <img src="/assets/work/property-1.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb"
+                  data-cursor="cta"
+                  data-src="/assets/work/property-2.webp"
+                  data-caption="Visual ruang keluarga untuk pemasaran"
+                  aria-label="Lihat gambar 2 Properti"
+                >
+                  <img src="/assets/work/property-2.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb"
+                  data-cursor="cta"
+                  data-src="/assets/work/property-3.webp"
+                  data-caption="Detail dapur dalam promosi hunian"
+                  aria-label="Lihat gambar 3 Properti"
+                >
+                  <img src="/assets/work/property-3.webp" alt="" loading="lazy" />
+                </button>
+              </div>
+              <span class="plate-caption">Materi promosi dengan fasad hunian</span>
+            </div>
+          </div>
+
+          <div class="chamber-meta">
+            <span class="eyeline gold">05 / Real Estat · Materi Promosi</span>
+            <h2 id="title-property">Properti <i>Hunian</i></h2>
+            <p>
+              Materi pemasaran residensial yang memadukan foto arsitektur fasad,
+              ruang keluarga, dan dapur dengan hirarki penawaran hangat —
+              menjadikan satu ruang utama sebagai pusat daya tarik tiap slide.
+            </p>
+            <div class="chamber-tags">
+              <span>Real Estate</span>
+              <span>Carousel Marketing</span>
+              <span>Warm Luxury</span>
+            </div>
+            <a
+              class="chamber-link"
+              href="/karya/property.html"
+              data-cursor="cta"
+            >
+              <span>Buka Studi Kasus</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CHAMBER VI: DJ BOBOBOYZ
+           =============================================================== -->
+      <section
+        class="chamber chamber--right"
+        id="karya-dj"
+        data-chamber-label="VI / VII · DJ BoboBoyz"
+        aria-labelledby="title-dj"
+      >
+        <div class="chamber-darkness" aria-hidden="true"></div>
+        <div class="chamber-light-pool" aria-hidden="true"></div>
+        <div class="chamber-arch-frame" aria-hidden="true"></div>
+        <div class="chamber-numeral" aria-hidden="true">VI</div>
+
+        <div class="chamber-inner">
+          <div class="candle-column" aria-hidden="true">
+            <div class="candle-rig">
+              <div class="candle-halo"></div>
+              <div class="candle-spark"></div>
+              <div class="candle-flame-wrap">
+                <div class="candle-flame-outer"></div>
+                <div class="candle-flame-inner"></div>
+              </div>
+              <svg class="candle-svg" viewBox="0 0 96 206" fill="none">
+                <path d="M48 6 L48 22" stroke="#1e1c1a" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M32 22 C32 18 64 18 64 22 L66 146 L30 146 Z" fill="url(#wax6)"/>
+                <path d="M55 22 C56 38 61 48 59 64 C57 70 53 66 53 54 L53 22 Z" fill="#efe6d3" opacity="0.86"/>
+                <ellipse cx="48" cy="22" rx="16" ry="4.2" fill="#f3ead8"/>
+                <path d="M18 148 Q48 164 78 148 L72 158 Q48 170 24 158 Z" fill="#5e5446"/>
+                <path d="M16 146 Q48 158 80 146" stroke="#b99c6b" stroke-width="1.5"/>
+                <rect x="44" y="160" width="8" height="28" rx="3" fill="#3a352d"/>
+                <path d="M22 198 Q48 184 74 198 L78 204 L18 204 Z" fill="#2c2822" stroke="#7d6b4d" stroke-width="1"/>
+                <defs>
+                  <linearGradient id="wax6" x1="30" y1="22" x2="66" y2="146" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f0e7d4"/>
+                    <stop offset="42%" stop-color="#c9bea8"/>
+                    <stop offset="100%" stop-color="#6b6355"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="candle-label">Lilin VI</span>
+          </div>
+
+          <div class="artwork-stage">
+            <div class="artwork-frame">
+              <div class="artwork-viewport artwork-viewport--wide">
+                <img
+                  src="/assets/work/dj-1.webp"
+                  alt="Banner panggung DJ BoboBoyz"
+                  width="960"
+                  height="400"
+                  loading="lazy"
+                />
+                <button
+                  type="button"
+                  class="artwork-zoom-btn"
+                  data-cursor="cta"
+                  aria-label="Perbesar karya DJ BoboBoyz"
+                >
+                  ⤢
+                </button>
+              </div>
+            </div>
+            <div class="artwork-plates">
+              <div class="plate-thumbs">
+                <button
+                  type="button"
+                  class="plate-thumb is-active"
+                  data-cursor="cta"
+                  data-src="/assets/work/dj-1.webp"
+                  data-caption="Banner penampil dengan tipografi metalik"
+                  aria-label="Lihat gambar 1 DJ BoboBoyz"
+                >
+                  <img src="/assets/work/dj-1.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb"
+                  data-cursor="cta"
+                  data-src="/assets/work/dj-2.webp"
+                  data-caption="Banner panggung House of Beats"
+                  aria-label="Lihat gambar 2 DJ BoboBoyz"
+                >
+                  <img src="/assets/work/dj-2.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb"
+                  data-cursor="cta"
+                  data-src="/assets/work/dj-3.webp"
+                  data-caption="Komposisi tipografi dan foto untuk panggung"
+                  aria-label="Lihat gambar 3 DJ BoboBoyz"
+                >
+                  <img src="/assets/work/dj-3.webp" alt="" loading="lazy" />
+                </button>
+              </div>
+              <span class="plate-caption">Banner penampil berformat lebar</span>
+            </div>
+          </div>
+
+          <div class="chamber-meta">
+            <span class="eyeline gold">06 / Musik · Visual Acara &amp; Panggung</span>
+            <h2 id="title-dj">DJ <i>BoboBoyz</i></h2>
+            <p>
+              Rangkaian visual panggung berformat lebar untuk pertunjukan live.
+              Komposisi foto penampil, tipografi chrome ekspresif, dan permainan
+              cahaya dinamis mengikuti dentuman energi panggung.
+            </p>
+            <div class="chamber-tags">
+              <span>Stage Visuals</span>
+              <span>Event Branding</span>
+              <span>Wide LED Banner</span>
+            </div>
+            <a class="chamber-link" href="/karya/dj.html" data-cursor="cta">
+              <span>Buka Studi Kasus</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           CHAMBER VII: MANDALIA
+           =============================================================== -->
+      <section
+        class="chamber chamber--left"
+        id="karya-mandalia"
+        data-chamber-label="VII / VII · Mandalia"
+        aria-labelledby="title-mandalia"
+      >
+        <div class="chamber-darkness" aria-hidden="true"></div>
+        <div class="chamber-light-pool" aria-hidden="true"></div>
+        <div class="chamber-arch-frame" aria-hidden="true"></div>
+        <div class="chamber-numeral" aria-hidden="true">VII</div>
+
+        <div class="chamber-inner">
+          <div class="candle-column" aria-hidden="true">
+            <div class="candle-rig">
+              <div class="candle-halo"></div>
+              <div class="candle-spark"></div>
+              <div class="candle-flame-wrap">
+                <div class="candle-flame-outer"></div>
+                <div class="candle-flame-inner"></div>
+              </div>
+              <svg class="candle-svg" viewBox="0 0 96 206" fill="none">
+                <path d="M48 6 L48 22" stroke="#1e1c1a" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M32 22 C32 18 64 18 64 22 L66 146 L30 146 Z" fill="url(#wax7)"/>
+                <path d="M36 22 C37 42 40 54 38 71 C36 77 32 72 32 59 L32 22 Z" fill="#efe6d3" opacity="0.86"/>
+                <ellipse cx="48" cy="22" rx="16" ry="4.2" fill="#f3ead8"/>
+                <path d="M18 148 Q48 164 78 148 L72 158 Q48 170 24 158 Z" fill="#5e5446"/>
+                <path d="M16 146 Q48 158 80 146" stroke="#b99c6b" stroke-width="1.5"/>
+                <rect x="44" y="160" width="8" height="28" rx="3" fill="#3a352d"/>
+                <path d="M22 198 Q48 184 74 198 L78 204 L18 204 Z" fill="#2c2822" stroke="#7d6b4d" stroke-width="1"/>
+                <defs>
+                  <linearGradient id="wax7" x1="30" y1="22" x2="66" y2="146" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f0e7d4"/>
+                    <stop offset="42%" stop-color="#c9bea8"/>
+                    <stop offset="100%" stop-color="#6b6355"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <span class="candle-label">Lilin VII</span>
+          </div>
+
+          <div class="artwork-stage">
+            <div class="artwork-frame">
+              <div class="artwork-viewport">
+                <img
+                  src="/assets/work/mandalia-1.webp"
+                  alt="Unggahan edukasi kesehatan Mandalia"
+                  width="640"
+                  height="800"
+                  loading="lazy"
+                />
+                <button
+                  type="button"
+                  class="artwork-zoom-btn"
+                  data-cursor="cta"
+                  aria-label="Perbesar karya Mandalia"
+                >
+                  ⤢
+                </button>
+              </div>
+            </div>
+            <div class="artwork-plates">
+              <div class="plate-thumbs">
+                <button
+                  type="button"
+                  class="plate-thumb is-active"
+                  data-cursor="cta"
+                  data-src="/assets/work/mandalia-1.webp"
+                  data-caption="Unggahan edukasi tentang gangguan pencernaan"
+                  aria-label="Lihat gambar 1 Mandalia"
+                >
+                  <img src="/assets/work/mandalia-1.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb"
+                  data-cursor="cta"
+                  data-src="/assets/work/mandalia-2.webp"
+                  data-caption="Kartu tanya jawab dengan ilustrasi anatomi"
+                  aria-label="Lihat gambar 2 Mandalia"
+                >
+                  <img src="/assets/work/mandalia-2.webp" alt="" loading="lazy" />
+                </button>
+                <button
+                  type="button"
+                  class="plate-thumb"
+                  data-cursor="cta"
+                  data-src="/assets/work/mandalia-3.webp"
+                  data-caption="Foto dan teks dalam edukasi kesehatan"
+                  aria-label="Lihat gambar 3 Mandalia"
+                >
+                  <img src="/assets/work/mandalia-3.webp" alt="" loading="lazy" />
+                </button>
+              </div>
+              <span class="plate-caption">Unggahan edukasi tentang kesehatan</span>
+            </div>
+          </div>
+
+          <div class="chamber-meta">
+            <span class="eyeline gold">07 / Kesehatan · Desain Media Sosial</span>
+            <h2 id="title-mandalia">Mandalia <i>Clinic</i></h2>
+            <p>
+              Seri konten edukasi medis Mandalia yang mengubah topik kesehatan
+              menjadi percakapan ramah. Judul lugas, potret ekspresif, dan warna
+              bumi menjaga identitas klinik tetap terpercaya di linimasa.
+            </p>
+            <div class="chamber-tags">
+              <span>Healthcare</span>
+              <span>Educational Carousel</span>
+              <span>Brand Consistency</span>
+            </div>
+            <a
+              class="chamber-link"
+              href="/karya/mandalia.html"
+              data-cursor="cta"
+            >
+              <span>Buka Studi Kasus</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           ACT 8: THE ARCHITECT'S STUDY (Pengalaman Kerja & Keahlian)
+           =============================================================== -->
+      <section
+        class="castle-study"
+        id="pengalaman"
+        aria-labelledby="study-title"
+      >
+        <div class="study-inner">
+          <div class="study-head">
+            <div>
+              <span class="eyeline gold">Ruang Arsitek · Profil Profesional</span>
+              <h2 id="study-title">Pengalaman <i>&amp; Peran.</i></h2>
+            </div>
+            <div class="study-actions">
+              <a class="glass-pill" href="/profil.html" data-cursor="cta">
+                <span>Profil Ringkas</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <a
+                class="glass-pill"
+                href="/assets/profil-adrian-muthi.pdf"
+                download
+                data-cursor="cta"
+              >
+                <span>Unduh PDF ↓</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="role-list">
+            <article class="role">
+              <p class="period">2025 — sekarang</p>
+              <div>
+                <h3>Creative</h3>
+                <p class="org">PT Kunproduction Digital Agency</p>
+              </div>
+              <p class="role-desc">
+                Merancang visual kampanye, desain media sosial, dan strategi
+                konten terpadu untuk 11 brand lintas industri.
+              </p>
+            </article>
+            <article class="role">
+              <p class="period">2024 — sekarang</p>
+              <div>
+                <h3>Chief Financial Officer</h3>
+                <p class="org">CILPA</p>
+              </div>
+              <p class="role-desc">
+                Mengelola arus kas, administrasi keuangan, dan laporan internal
+                untuk usaha yang dibangun bersama rekan kuliah.
+              </p>
+            </article>
+            <article class="role">
+              <p class="period">Usaha mandiri</p>
+              <div>
+                <h3>Founder &amp; CEO</h3>
+                <p class="org">Al Muthi Creative</p>
+              </div>
+              <p class="role-desc">
+                Membangun toko produk digital dengan katalog, otomasi pesanan,
+                pengelolaan stok, dan pembayaran QRIS.
+              </p>
+            </article>
+          </div>
+
+          <div class="study-extras">
+            <div class="study-tools">
+              <small>Keahlian &amp; Perangkat</small>
+              <p>
+                Desain grafis, visual kampanye, strategi konten, editing video,
+                dan pengembangan web — Photoshop, Illustrator, Figma, CapCut,
+                Canva.
+              </p>
+            </div>
+
+            <a
+              class="rpg-portal"
+              href="https://lexyth.my.id"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="cta"
+            >
+              <img
+                src="/assets/scene/karakter.webp"
+                alt=""
+                width="34"
+                height="54"
+                loading="lazy"
+              />
+              <span>
+                <small>Eksperimen Interaktif</small>
+                <strong>Jelajahi versi RPG saya ↗</strong>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===============================================================
+         ACT 9: GRAND FINALE FOOTER — KOLABORASI & JASA DESAIN
+         =============================================================== -->
+    <footer class="castle-finale" id="kolaborasi">
+      <div class="finale-content">
+        <img
+          class="finale-seal"
+          src="/assets/scene/adrian-mark.png"
+          alt=""
+          width="44"
+          height="37"
+        />
+        <span class="eyeline gold">Babak Berikutnya · Kolaborasi &amp; Jasa</span>
+        <h2>Mari bangun visual yang <i>tak terlupakan.</i></h2>
+        <p class="finale-lead">
+          Sedang mencari partner kreatif untuk kampanye brand, desain media
+          sosial, arahan visual, atau produksi konten pendek? Mari berdiskusi
+          dan wujudkan karya terbaik untuk bisnis Anda bersama Adrian Muthi.
+        </p>
+
+        <div class="finale-services" aria-label="Layanan yang tersedia">
+          <span>Desain Kampanye Brand</span>
+          <span>Konten Media Sosial</span>
+          <span>Art Direction</span>
+          <span>Video Pendek &amp; Reel</span>
+          <span>Pengalaman Web Kreatif</span>
+        </div>
+
+        <div class="finale-cta-row">
+          <a
+            class="finale-primary-btn"
+            href="mailto:business@adrianmuthi.my.id?subject=Kolaborasi%20%2F%20Permintaan%20Jasa%20Desain%20—%20Adrian%20Muthi"
+            data-cursor="cta"
+          >
+            <span>Mulai Kolaborasi</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <button
+            type="button"
+            class="finale-copy-btn"
+            data-copy-email
+            data-cursor="cta"
+          >
+            <span>Salin Email</span>
+          </button>
+        </div>
+
+        <a
+          class="finale-email-link"
+          href="mailto:business@adrianmuthi.my.id"
+          data-cursor="cta"
+        >
+          <span>business@adrianmuthi.my.id</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <!-- Interactive Stir-the-Embers Finale Canvas -->
+      <div class="finale-sandbox" data-cursor="interactive">
+        <span class="finale-sandbox-cue" aria-hidden="true"
+          >Gerakkan kursor untuk mengaduk bara</span
+        >
+        <canvas aria-hidden="true"></canvas>
+      </div>
+
+      <div class="finale-base">
+        <span>© Adrian Ali Muthi</span>
+        <nav aria-label="Tautan media sosial dan halaman">
+          <a
+            href="https://www.instagram.com/itsdrians"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="cta"
+          >
+            Instagram <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/adrian-muthi-601899377/"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="cta"
+          >
+            LinkedIn <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="/profil.html" data-cursor="cta">
+            Profil Ringkas <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="/" data-cursor="cta">← Gerbang Kastil</a>
+        </nav>
+        <a href="#atas" data-scroll-to="aula-masuk" data-cursor="cta"
+          >Kembali ke atas ↑</a
+        >
+      </div>
+    </footer>
+
+    <!-- Full-Res Artwork Lightbox Dialog -->
+    <dialog class="lightbox" aria-label="Tampilan karya diperbesar">
+      <button type="button" data-cursor="cta" aria-label="Tutup tampilan karya">
+        ×
+      </button>
+      <img alt="" />
+    </dialog>
+  </body>
+</html>
