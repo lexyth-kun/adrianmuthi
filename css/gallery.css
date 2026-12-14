@@ -1,0 +1,122 @@
+.gallery-tools { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; margin-bottom: 26px }
+.modes,.brands { display: flex; align-items: center; flex-wrap: wrap; gap: 6px }
+.modes { background: #e8ece9; padding: 4px; border-radius: 32px; gap: 1px }
+.gallery-tools button { min-height: 44px; padding: 0 17px; font-size: 14px; font-weight: 600; border-radius: 40px }
+.modes span { font-variant-numeric: tabular-nums }
+.brands button { padding: 0 15px; font-size: 13px; border: var(--line) }
+.gallery-tools button[aria-pressed=true] { background: var(--ink); color: white; box-shadow: 0 3px 8px #0d162019 }
+.tiles { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(12px,1.4vw,22px); align-items: center }
+.reels { grid-template-columns: repeat(4, minmax(0,1fr)) }
+.tile {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  border-radius: 16px;
+  width: 100%;
+  background: #edece8;
+  overflow: hidden;
+  box-shadow: 0 2px 8px #1d30350e;
+  scroll-margin-block: 12px;
+}
+.tile:focus-visible { outline-offset: 2px; z-index: 1 }
+.reels .tile { aspect-ratio: 9 / 16; background: #2c3333 }
+.tile img { width: 100%; transition: transform .6s var(--ease) }
+.tile.wide { grid-column: 1 / -1 }
+.reels img,.tile video { position: absolute; inset: 0; height: 100%; width: 100%; pointer-events: none }
+.tile video { object-fit: cover }
+.play-icon,.byline { position: absolute; z-index: 1; display: flex; align-items: center; background: #161a1dd9; color: white; border-radius: 30px; pointer-events: none }
+.play-icon { top: 12px; right: 12px; width: 34px; height: 34px; justify-content: center }
+.play-icon svg { fill: white; stroke: none; width: 18px }
+.byline { left: 12px; bottom: 12px; font-size: 12px; padding: 6px 12px; font-weight: 600; max-width: calc(100% - 20px) }
+.feeds .byline { display: none }
+.cohesion { display: grid; grid-template-columns: 1fr 1.7fr; gap: 36px; padding: 40px 0; border-top: var(--line) }
+.cohesion > * { min-width: 0 }
+.brand-intro h3 { margin-block: 12px 6px; font-size: clamp(36px,4vw,62px) }
+.brand-intro p + p { margin-block: 20px }
+.cohesion .tiles { gap: 5px }
+.cohesion .feeds .tile { aspect-ratio: 4 / 5; border-radius: 5px; box-shadow: none }
+.cohesion .feeds img { height: 100%; object-fit: cover }
+.cohesion .feeds .wide { grid-column: auto }
+.cohesion .wide img { object-fit: contain; background: #1c152a }
+.cohesion h4 { margin: 26px 0 12px }
+.cohesion .reels { display: flex; overflow-x: auto; padding: 6px; margin: -6px }
+.cohesion .reels .tile { width: 26%; flex: none; border-radius: 9px }
+.project-intro { display: grid; align-items: end; grid-template-columns: 1.1fr 1fr; gap: 44px; padding: 10px 0 40px; border-bottom: var(--line) }
+.project-intro h1 { margin: 10px 0; font-size: clamp(54px,6vw,88px) }
+.project-intro .scope { margin-top: 18px; font-size: 14px; font-weight: 600; color: var(--teal) }
+.work .reels { grid-template-columns: repeat(3,minmax(0,1fr)) }
+.next { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: var(--line); margin-top: 50px; padding-top: 32px }
+.next span:last-child { font: 500 clamp(28px,4vw,56px)/1 var(--serif); text-align: right }
+
+.viewer {
+  max-width: none;
+  max-height: none;
+  width: min(94vw,1120px);
+  height: min(94vh,1180px);
+  height: min(94dvh,1180px);
+  background: #fcfaf5;
+  border-radius: 26px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform: translateY(10px) scale(.98);
+}
+.viewer[open] { display: grid; grid-template-rows: auto minmax(200px,1fr) auto; transform: none }
+.viewer::backdrop { background: #0c151bd9; backdrop-filter: blur(16px) }
+.viewer[data-type=reel] { width: min(94vw,560px) }
+@starting-style {
+  .viewer[open] { transform: translateY(10px) scale(.98) }
+}
+.viewer-top,.viewer-foot,.pager { display: flex; align-items: center; justify-content: space-between; gap: 16px }
+.viewer-top { padding: 9px 16px 9px 24px }
+.viewer-top button { font-size: 23px }
+.media-stage { min-height: 0; background: #111619; display: grid; place-items: center; grid-template-rows: minmax(0,1fr) }
+.media-stage img,.media-stage video { width: 100%; height: 100%; object-fit: contain }
+.media-stage video { max-width: 100%; aspect-ratio: 9/16 }
+.media-stage video:focus-visible { outline-offset: -4px }
+.viewer-foot { padding: 18px 24px }
+.viewer-foot p { font-size: 14px; max-width: 70ch }
+.pager { flex: none; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; gap: 10px }
+.pager button { font-size: 20px }
+@media (hover:hover) {
+  .brands button:hover,.modes button:hover { box-shadow: inset 0 0 0 1px var(--gold) }
+  :root:not(.still) .reels .tile:hover img { transform: scale(1.035) }
+  .tile:has(video) .play-icon { opacity: 0 }
+}
+@media (max-width: 1000px) {
+  .reels { grid-template-columns: repeat(3, minmax(0,1fr)) }
+  .cohesion { grid-template-columns: 1fr 1.4fr }
+}
+@media (max-width: 760px) {
+  .project-intro,.cohesion { grid-template-columns: 1fr; gap: 24px }
+  .gallery-tools { gap: 12px; margin-bottom: 18px }
+  .gallery-tools button { font-size: 12px; padding-inline: 10px }
+  .brands { gap: 5px }
+  .cohesion { padding: 26px 0 }
+  .tiles { gap: 10px }
+  .tile { border-radius: 12px }
+  .byline { left: 7px; bottom: 8px; font-size: 11px; padding: 5px 9px; max-width: calc(100% - 14px) }
+  .play-icon { width: 29px; height: 29px; top: 8px; right: 8px }
+  .viewer { border-radius: 20px }
+  .viewer-top { padding: 8px 14px }
+  .viewer-foot { flex-direction: column; padding: 12px 16px; gap: 9px }
+  .viewer-foot p { font-size: 13px; text-align: center }
+  .pager { width: 100% }
+  .brand-intro p + p { margin-block: 14px }
+}
+@media (max-width: 580px) {
+  .modes { display: grid; grid-template-columns: .9fr 1.28fr 1.1fr; border-radius: 19px; width: 100% }
+  .modes button { font-size: 12px; padding: 4px; border-radius: 16px; line-height: 1.3; text-wrap: balance }
+  .brands { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); width: 100% }
+  .brands button { font-size: 12px; padding-inline: 3px; line-height: 1.2; border-radius: 17px; text-wrap: balance }
+  .collection .tiles:not(.cohesion .tiles) { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .cohesion .reels .tile { width: 32% }
+  .cohesion .play-icon { width: 23px; height: 23px }
+  .next { margin-top: 36px; padding-top: 24px }
+}
+@media (max-width: 374px) {
+  .brands { grid-template-columns: repeat(3,minmax(0,1fr)) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile img { transition: none }
+}

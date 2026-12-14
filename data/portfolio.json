@@ -1,0 +1,511 @@
+{
+  "_comment": "Tambahkan berkas ke assets/work atau assets/work/reels. Salin satu entri feeds, reels, atau brands dan ubah isinya. Tanpa page, halaman baru otomatis memakai /karya/?brand=slug. Panduan lengkap di README.md.",
+  "websites": [
+    {
+      "slug": "amc",
+      "name": "Al Muthi Creative",
+      "url": "https://amc.web.id",
+      "category": "Bisnis Sendiri",
+      "description": "Toko produk digital dengan pemesanan otomatis dan pembayaran lewat QRIS.",
+      "tags": [
+        "Pendiri",
+        "Toko digital",
+        "Otomasi QRIS"
+      ],
+      "embeddable": true,
+      "embedMode": "live",
+      "desktop": "/assets/previews/amc-desktop.webp",
+      "mobile": "/assets/previews/amc-mobile.webp"
+    },
+    {
+      "slug": "dkv",
+      "name": "Portal Materi DKV",
+      "url": "https://dkv.smkbinabangsa.biz.id",
+      "category": "EdTech / Guru DKV",
+      "description": "Siswa bisa mempelajari teknik penyuntingan audio dan video, lalu mengumpulkan tugas di satu tempat.",
+      "tags": [
+        "Guru DKV",
+        "Bahan ajar",
+        "Portal tugas"
+      ],
+      "embedMode": "preview-with-live-opt",
+      "desktop": "/assets/previews/dkv-desktop.webp",
+      "mobile": "/assets/previews/dkv-mobile.webp",
+      "scroll": {
+        "desktop": [
+          "/assets/previews/dkv-desktop-scroll.webp",
+          2700
+        ],
+        "mobile": [
+          "/assets/previews/dkv-mobile-scroll.webp",
+          2180
+        ]
+      }
+    },
+    {
+      "slug": "cilpa",
+      "name": "CILPA",
+      "url": "https://cilpa.biz.id",
+      "category": "Brand & Commerce",
+      "description": "Identitas studio dan katalog produk kreatif CILPA, dari foto produk hingga video promosi.",
+      "tags": [
+        "CFO",
+        "Identitas visual",
+        "Katalog"
+      ],
+      "embeddable": true,
+      "embedMode": "live",
+      "desktop": "/assets/previews/cilpa-desktop.webp",
+      "mobile": "/assets/previews/cilpa-mobile.webp"
+    },
+    {
+      "slug": "zaelzo",
+      "name": "Zaelzo",
+      "url": "https://zaelzo.biz.id",
+      "category": "Klien",
+      "description": "Katalog parfum bergaya editorial yang mengajak pengunjung mengenal bahan dan karakter tiap aroma.",
+      "tags": [
+        "E-commerce",
+        "Desain editorial"
+      ],
+      "embedMode": "preview-with-live-opt",
+      "desktop": "/assets/previews/zaelzo-desktop.webp",
+      "mobile": "/assets/previews/zaelzo-mobile.webp",
+      "scroll": {
+        "desktop": [
+          "/assets/previews/zaelzo-desktop-scroll.webp",
+          1800
+        ],
+        "mobile": [
+          "/assets/previews/zaelzo-mobile-scroll.webp",
+          1688
+        ]
+      }
+    },
+    {
+      "slug": "quiz",
+      "name": "RuangKuis SMK Bina Bangsa",
+      "url": "https://quiz.smkbinabangsa.biz.id",
+      "category": "EdTech",
+      "description": "Arena kuis interaktif untuk berbagai mata pelajaran. Siswa masuk dengan kode kelas dan bermain bersama secara langsung.",
+      "tags": [
+        "Guru DKV",
+        "Kuis kelas",
+        "Interaktif"
+      ],
+      "embedMode": "preview-with-live-opt",
+      "desktop": "/assets/previews/quiz-desktop.webp",
+      "mobile": "/assets/previews/quiz-mobile.webp",
+      "scroll": {
+        "desktop": [
+          "/assets/previews/quiz-desktop-scroll.webp",
+          1136
+        ],
+        "mobile": [
+          "/assets/previews/quiz-mobile-scroll.webp",
+          1766
+        ]
+      }
+    }
+  ],
+  "brands": [
+    {
+      "slug": "lenos",
+      "name": "Lenos Skin",
+      "handle": "lenosskin",
+      "category": "Klinik kecantikan",
+      "scope": "Arah visual, desain promosi dan Reels",
+      "description": "Putih dan emas menyatukan foto, daftar harga, dan informasi perawatan. Saya memberi ruang tersendiri untuk setiap penawaran agar mudah dibandingkan di layar ponsel.",
+      "page": "/karya/lenos.html",
+      "feeds": [
+        {
+          "src": "/assets/work/lenos-1.webp",
+          "width": 1062,
+          "height": 1336,
+          "note": "Harga promo Juli disusun sejajar dengan nama perawatan di sisi kiri potret."
+        },
+        {
+          "src": "/assets/work/lenos-2.webp",
+          "width": 1070,
+          "height": 1334,
+          "note": "Potret dan dua foto detail kulit mengapit judul tentang perawatan laser."
+        },
+        {
+          "src": "/assets/work/lenos-3.webp",
+          "width": 1062,
+          "height": 1336,
+          "note": "Judul, potret dan foto prosedur membagi informasi perawatan bekas jerawat menjadi tiga bagian."
+        },
+        {
+          "src": "/assets/work/lenos-4.webp",
+          "width": 718,
+          "height": 900,
+          "note": "Angka lima berukuran besar membuka seri tentang perawatan kulit."
+        },
+        {
+          "src": "/assets/work/lenos-5.webp",
+          "width": 725,
+          "height": 900,
+          "note": "Pita emas mengarahkan mata dari hadiah ke tiga langkah untuk ikut undian."
+        },
+        {
+          "src": "/assets/work/lenos-6.webp",
+          "width": 725,
+          "height": 900,
+          "note": "Bayangan dan pantulan emas menonjolkan kemasan di depan tipografi berulang."
+        }
+      ],
+      "reels": [
+        {
+          "src": "/assets/work/reels/lenos-reel-1.mp4",
+          "poster": "/assets/work/reels/lenos-reel-1.webp",
+          "note": "Ilustrasi jerawat sebagai tokoh utama membuka percakapan tentang masalah kulit."
+        },
+        {
+          "src": "/assets/work/reels/lenos-reel-2.mp4",
+          "poster": "/assets/work/reels/lenos-reel-2.webp",
+          "note": "Percakapan dua orang di ruang perawatan dibingkai dengan identitas putih dan emas klinik."
+        },
+        {
+          "src": "/assets/work/reels/lenos-reel-3.mp4",
+          "poster": "/assets/work/reels/lenos-reel-3.webp",
+          "note": "Ekspresi pembicara dan satu kata kunci di layar menjadi pembuka video tanya jawab."
+        }
+      ]
+    },
+    {
+      "slug": "canio",
+      "name": "CANIO",
+      "handle": "canio.official",
+      "category": "Busana muslim",
+      "scope": "Katalog koleksi, tata letak dan Reels",
+      "description": "Saya menyandingkan foto busana dengan contoh warna dan detail motif. Palet krem memberi ruang bagi bahan, potongan, dan gerak setiap koleksi.",
+      "page": "/karya/canio.html",
+      "feeds": [
+        {
+          "src": "/assets/work/canio-1.webp",
+          "width": 1070,
+          "height": 1330,
+          "note": "Lima pilihan warna Aurelia ditata berjajar pada satu gantungan."
+        },
+        {
+          "src": "/assets/work/canio-2.webp",
+          "width": 1068,
+          "height": 1340,
+          "note": "Foto lipatan kain dan potret model mempertemukan detail motif dengan tampilan saat dikenakan."
+        },
+        {
+          "src": "/assets/work/canio-3.webp",
+          "width": 1062,
+          "height": 1328,
+          "note": "Lima siluet sejajar memudahkan pembaca membandingkan warna seri Celestia."
+        },
+        {
+          "src": "/assets/work/canio-4.webp",
+          "width": 718,
+          "height": 900,
+          "note": "Potret utama dan contoh warna kecil mengenalkan seri Yorri."
+        },
+        {
+          "src": "/assets/work/canio-5.webp",
+          "width": 725,
+          "height": 900,
+          "note": "Potret dua model menjadi latar kutipan pelanggan CANIO."
+        },
+        {
+          "src": "/assets/work/canio-6.webp",
+          "width": 715,
+          "height": 900,
+          "note": "Foto utama dan empat tampilan kecil merangkum pilihan warna Yorri."
+        }
+      ],
+      "reels": [
+        {
+          "src": "/assets/work/reels/canio-reel-1.mp4",
+          "poster": "/assets/work/reels/canio-reel-1.webp",
+          "note": "Pengambilan gambar di taman memperlihatkan jatuhnya bahan saat model duduk dan berdiri."
+        },
+        {
+          "src": "/assets/work/reels/canio-reel-2.mp4",
+          "poster": "/assets/work/reels/canio-reel-2.webp",
+          "note": "Bingkai kamera dan suasana hitam putih memperkenalkan sesi foto di luar ruangan."
+        },
+        {
+          "src": "/assets/work/reels/canio-reel-3.mp4",
+          "poster": "/assets/work/reels/canio-reel-3.webp",
+          "note": "Tiga model berjalan bersama untuk memperlihatkan paduan warna busana sehari-hari."
+        }
+      ]
+    },
+    {
+      "slug": "batik",
+      "name": "Batik Putera Ningrat",
+      "handle": "batikputeraningrat",
+      "category": "Batik tulis",
+      "scope": "Arah visual, potret dan Reels fesyen",
+      "description": "Interior kayu dan cahaya hangat menjadi latar untuk motif batik tulis. Dalam video, saya mengikuti gerak pemakai agar potongan baju terlihat dari beberapa sisi.",
+      "page": "/karya/batik.html",
+      "feeds": [
+        {
+          "src": "/assets/work/batik-1.webp",
+          "width": 720,
+          "height": 1280,
+          "note": "Batik bernuansa gelap dipadukan dengan interior kayu dan cahaya dari jendela."
+        },
+        {
+          "src": "/assets/work/batik-2.webp",
+          "width": 720,
+          "height": 1280,
+          "note": "Cahaya kuning pada dinding mengimbangi warna merah kemeja batik."
+        },
+        {
+          "src": "/assets/work/batik-3.webp",
+          "width": 720,
+          "height": 1280,
+          "note": "Nama motif diletakkan di atas potret untuk menghubungkan kain dengan ceritanya."
+        }
+      ],
+      "reels": [
+        {
+          "src": "/assets/work/reels/batik-reel-1.mp4",
+          "poster": "/assets/work/reels/batik-reel-1.webp",
+          "note": "Bingkai vertikal mengikuti garis kemeja, dengan latar kayu yang mengulang warna kain."
+        },
+        {
+          "src": "/assets/work/reels/batik-reel-2.mp4",
+          "poster": "/assets/work/reels/batik-reel-2.webp",
+          "note": "Pembicara menghadap kamera dengan motif batik merah sebagai titik fokus."
+        },
+        {
+          "src": "/assets/work/reels/batik-reel-3.mp4",
+          "poster": "/assets/work/reels/batik-reel-3.webp",
+          "note": "Detail kemeja dan gerak model mengantar cerita dalam video Rupa Ningrat."
+        }
+      ]
+    },
+    {
+      "slug": "aquanest",
+      "name": "AQUANEST",
+      "handle": "aquanest.id",
+      "category": "Minuman sarang burung walet",
+      "scope": "Kampanye produk, desain feed dan Reels",
+      "description": "Merah muda, foto kemasan, dan judul berbentuk pertanyaan menghubungkan seri produk AQUANEST. Adegan keseharian memberi konteks untuk tiap unggahan.",
+      "page": "/karya/aquanest.html",
+      "feeds": [
+        {
+          "src": "/assets/work/aquanest-1.webp",
+          "width": 1120,
+          "height": 1400,
+          "note": "Tiga botol dan label varian disusun dalam satu bidang merah muda."
+        },
+        {
+          "src": "/assets/work/aquanest-2.webp",
+          "width": 1120,
+          "height": 1400,
+          "note": "Potret, cuplikan percakapan dan foto kemasan membentuk susunan kolase."
+        },
+        {
+          "src": "/assets/work/aquanest-3.webp",
+          "width": 1120,
+          "height": 1400,
+          "note": "Kemasan tampil di tengah sebagai jawaban visual atas pertanyaan pada judul."
+        },
+        {
+          "src": "/assets/work/aquanest-4.webp",
+          "width": 720,
+          "height": 900,
+          "note": "Foto anak dan buku menjadi fokus komposisi dengan judul rata kiri."
+        },
+        {
+          "src": "/assets/work/aquanest-5.webp",
+          "width": 720,
+          "height": 900,
+          "note": "Koper, paspor dan kemasan mengikat tema perjalanan."
+        },
+        {
+          "src": "/assets/work/aquanest-6.webp",
+          "width": 720,
+          "height": 900,
+          "note": "Foto ibu dan anak mengisi ruang utama pada materi bertema keluarga."
+        }
+      ],
+      "reels": [
+        {
+          "src": "/assets/work/reels/aquanest-reel-1.mp4",
+          "poster": "/assets/work/reels/aquanest-reel-1.webp",
+          "note": "Cahaya pagi dan warna pastel membawa nuansa kampanye produk ke adegan di kamar."
+        },
+        {
+          "src": "/assets/work/reels/aquanest-reel-2.mp4",
+          "poster": "/assets/work/reels/aquanest-reel-2.webp",
+          "note": "Potret pembicara di lokasi acara dipadukan dengan teks besar bernuansa merah muda."
+        }
+      ]
+    },
+    {
+      "slug": "property",
+      "name": "Properti",
+      "handle": "sil.properti",
+      "category": "Hunian dan real estat",
+      "scope": "Desain pemasaran, materi penawaran dan video tur",
+      "description": "Dari fasad hingga sudut ruang belajar, setiap visual menyoroti satu bagian hunian. Saya menyusun informasi penawaran di sekitar foto agar detail ruang tetap terlihat.",
+      "page": "/karya/property.html",
+      "feeds": [
+        {
+          "src": "/assets/work/property-1.webp",
+          "width": 1080,
+          "height": 1342,
+          "note": "Fasad Pasadena Village memenuhi bidang utama yang dibingkai aksen emas."
+        },
+        {
+          "src": "/assets/work/property-2.webp",
+          "width": 1076,
+          "height": 1334,
+          "note": "Bidang lengkung cokelat menaungi judul pada foto kamar tidur."
+        },
+        {
+          "src": "/assets/work/property-3.webp",
+          "width": 1072,
+          "height": 1334,
+          "note": "Sudut belajar menjadi fokus dengan penunjuk menuju meja kerja."
+        },
+        {
+          "src": "/assets/work/property-4.webp",
+          "width": 720,
+          "height": 900,
+          "note": "Bingkai pintu terbuka mengarahkan pandangan ke fasad Virena."
+        },
+        {
+          "src": "/assets/work/property-5.webp",
+          "width": 732,
+          "height": 900,
+          "note": "Foto bangunan sudut dan bidang merah menyatukan nama kawasan dan penawaran unit."
+        },
+        {
+          "src": "/assets/work/property-6.webp",
+          "width": 732,
+          "height": 900,
+          "note": "Huruf besar di belakang deretan fasad membedakan dua tipe unit Maggiore."
+        }
+      ],
+      "reels": [
+        {
+          "src": "/assets/work/reels/property-reel-1.mp4",
+          "poster": "/assets/work/reels/property-reel-1.webp",
+          "note": "Pemandu membuka tur dari luar bangunan agar penonton mengenali suasana kawasan."
+        },
+        {
+          "src": "/assets/work/reels/property-reel-2.mp4",
+          "poster": "/assets/work/reels/property-reel-2.webp",
+          "note": "Gerak kamera menyusuri interior Virena dengan penanda nama ruang di layar."
+        }
+      ]
+    },
+    {
+      "slug": "dj",
+      "name": "DJ BoboBoyz",
+      "handle": "djboboboyz",
+      "category": "Musik dan acara",
+      "scope": "Visual panggung, publikasi acara dan Reels",
+      "description": "Gambar panggung memakai bidang lebar. Potret penampil, huruf besar, dan cahaya ungu membuat susunan acara tetap terbaca dari jauh.",
+      "page": "/karya/dj.html",
+      "feeds": [
+        {
+          "src": "/assets/work/dj-1.webp",
+          "width": 1280,
+          "height": 533,
+          "note": "Potret para penampil berkumpul di tengah bidang ungu dengan nama acara di sisi kanan."
+        },
+        {
+          "src": "/assets/work/dj-2.webp",
+          "width": 1280,
+          "height": 533,
+          "note": "Tipografi neon membentang di belakang potret duo untuk House of Beats."
+        },
+        {
+          "src": "/assets/work/dj-3.webp",
+          "width": 1280,
+          "height": 533,
+          "note": "Tiga kelompok potret membagi ruang pada pengumuman kolaborasi panggung."
+        },
+        {
+          "src": "/assets/work/dj-4.webp",
+          "width": 1080,
+          "height": 450,
+          "note": "Huruf tinggi dan potret menyamping mengisi format lebar untuk acara di Bali."
+        }
+      ],
+      "reels": [
+        {
+          "src": "/assets/work/reels/dj-reel-1.mp4",
+          "poster": "/assets/work/reels/dj-reel-1.webp",
+          "note": "Cahaya ungu bergerak di sekitar logo sebagai pembuka video acara."
+        },
+        {
+          "src": "/assets/work/reels/dj-reel-3.mp4",
+          "poster": "/assets/work/reels/dj-reel-3.webp",
+          "note": "Potret duo dan judul acara menyusun poster pertunjukan dalam format bergerak."
+        }
+      ]
+    },
+    {
+      "slug": "mandalia",
+      "name": "Mandalia",
+      "handle": "mandalia.clinic",
+      "category": "Klinik kesehatan",
+      "scope": "Konten edukasi, desain seri dan Reels",
+      "description": "Saya mengubah pertanyaan pasien menjadi judul percakapan. Potret, panah, dan palet cokelat keemasan membantu pembaca mengikuti penjelasan dari satu gambar ke gambar berikutnya.",
+      "page": "/karya/mandalia.html",
+      "feeds": [
+        {
+          "src": "/assets/work/mandalia-1.webp",
+          "width": 1066,
+          "height": 1322,
+          "note": "Pertanyaan sehari-hari dan ekspresi model membuka seri edukasi klinik."
+        },
+        {
+          "src": "/assets/work/mandalia-2.webp",
+          "width": 1060,
+          "height": 1354,
+          "note": "Dua kolom gejala mengapit potret untuk memandu pembaca membandingkan informasi."
+        },
+        {
+          "src": "/assets/work/mandalia-3.webp",
+          "width": 1068,
+          "height": 1338,
+          "note": "Balon percakapan mengelilingi model pada pembuka seri tanya jawab."
+        },
+        {
+          "src": "/assets/work/mandalia-4.webp",
+          "width": 722,
+          "height": 900,
+          "note": "Tiga foto berurutan memperlihatkan alur layanan di klinik."
+        },
+        {
+          "src": "/assets/work/mandalia-5.webp",
+          "width": 724,
+          "height": 900,
+          "note": "Ilustrasi papan penunjuk membagi materi menjadi mitos dan fakta."
+        },
+        {
+          "src": "/assets/work/mandalia-6.webp",
+          "width": 725,
+          "height": 900,
+          "note": "Dua foto berdampingan menunjukkan perbedaan alat untuk tiap prosedur."
+        }
+      ],
+      "reels": [
+        {
+          "src": "/assets/work/reels/mandalia-reel-1.mp4",
+          "poster": "/assets/work/reels/mandalia-reel-1.webp",
+          "note": "Pembicara dan judul singkat menjadi pengantar seri mitos atau fakta."
+        },
+        {
+          "src": "/assets/work/reels/mandalia-reel-3.mp4",
+          "poster": "/assets/work/reels/mandalia-reel-3.webp",
+          "note": "Karakter animasi dan teks pendek memperagakan kebiasaan sehari-hari."
+        }
+      ]
+    }
+  ]
+}
