@@ -1,5 +1,5 @@
-import {about, brandURL, escapeText as esc, loadPortfolio} from "./portfolio.js?v=20261214-noir";
-import {gallery} from "./gallery.js?v=20261214-noir";
+import {about, brandURL, escapeText as esc, loadPortfolio} from "./portfolio.js?v=20261214-fold";
+import {gallery} from "./gallery.js?v=20261214-fold";
 
 const profile = document.querySelector("#profile");
 if (profile) profile.innerHTML = about(true);

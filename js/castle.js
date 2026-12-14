@@ -1,8 +1,9 @@
-import {about, loadPortfolio, number, socialLinks} from "./portfolio.js?v=20261214-noir";
-import {atmosphere} from "./atmosphere.js?v=20261214-noir";
-import {websiteBrowser} from "./web.js?v=20261214-noir";
-import {gallery} from "./gallery.js?v=20261214-noir";
-import {contact} from "./contact.js?v=20261214-noir";
+import {about, loadPortfolio, number, socialLinks} from "./portfolio.js?v=20261214-fold";
+import {atmosphere} from "./atmosphere.js?v=20261214-fold";
+import {websiteBrowser} from "./web.js?v=20261214-fold";
+import {gallery} from "./gallery.js?v=20261214-fold";
+import {contact} from "./contact.js?v=20261214-fold";
+import {finale} from "./finale.js?v=20261214-fold";
 
 const dialog = document.querySelector("#sheets");
 const mast = document.querySelector(".mast");
@@ -15,7 +16,8 @@ const back = document.querySelector("#return");
 const scroll = document.querySelector(".sheet-scroll");
 const sections = [...scroll.querySelectorAll("[data-sheet]")];
 const titles = ["Website <i>Live</i>", "Social Media <i>&amp; Reels</i>", "Tentang <i>&amp; Pengalaman</i>", "<i>Kolaborasi</i>"];
-const syncMotion = atmosphere(document.querySelector("#light"), document.querySelector("#motion"), dialog);
+const ending = finale({onDialog: () => syncMotion()});
+const syncMotion = atmosphere(document.querySelector("#light"), document.querySelector("#motion"), dialog, ending);
 let web, stopGallery, opener, current = -1;
 
 sections[2].innerHTML = about();

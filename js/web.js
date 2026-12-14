@@ -1,4 +1,4 @@
-import {escapeText as esc, number} from "./portfolio.js?v=20261214-noir";
+import {escapeText as esc, number} from "./portfolio.js?v=20261214-fold";
 
 export function websiteBrowser(root, sites) {
   const query = new URLSearchParams(location.search).get("site");

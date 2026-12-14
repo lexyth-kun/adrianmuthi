@@ -10,11 +10,11 @@
   <link rel="icon" href="/assets/scene/favicon.png">
   <link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="/assets/fonts/cormorant-garamond-latin-400-italic.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/interior.css?v=20261214-noir">
-  <link rel="stylesheet" href="/css/castle.css?v=20261214-noir">
-  <link rel="stylesheet" href="/css/gallery.css?v=20261214-noir">
-  <script src="/js/sound.js?v=20261214-noir" defer></script>
-  <script type="module" src="/js/castle.js?v=20261214-noir"></script>
+  <link rel="stylesheet" href="/css/interior.css?v=20261214-fold">
+  <link rel="stylesheet" href="/css/castle.css?v=20261214-fold">
+  <link rel="stylesheet" href="/css/gallery.css?v=20261214-fold">
+  <script src="/js/sound.js?v=20261214-fold" defer></script>
+  <script type="module" src="/js/castle.js?v=20261214-fold"></script>
 </head>
 <body data-sound-mode="castle">
   <a class="skip" href="#ruang">Langsung ke portofolio</a>
@@ -88,7 +88,32 @@
         </div>
       </a>
     </nav>
-    <a href="#title" class="pill glass return-top">Kembali ke atas ↑</a>
+    <section class="ending" aria-labelledby="ending-title">
+      <p class="edge-cue" aria-hidden="true">
+        <span class="ripple"></span>
+        <span class="cue-label"><span class="cue-pointer">Gulir terus</span><span class="cue-touch">Usap terus</span> · ada ruang berikutnya</span>
+      </p>
+      <div class="ending-pin">
+        <canvas class="ending-field" aria-hidden="true"></canvas>
+        <div class="ending-content">
+          <p class="eyebrow ornament" data-ending-avoid>Adrian Muthi <span>•</span> Bab Berikutnya</p>
+          <h2 id="ending-title" data-ending-avoid>Punya proyek atau ide<br><i>untuk diwujudkan?</i></h2>
+          <p class="ending-sub" data-ending-avoid>Mari bangun website interaktif, identitas visual, atau kampanye yang terasa berbeda dan benar-benar bekerja.</p>
+          <div class="actions ending-actions" data-ending-avoid>
+            <a class="pill dark" href="#kolaborasi">Mulai Kolaborasi →</a>
+            <a class="pill glass" href="#title">Kembali ke Atas ↑</a>
+          </div>
+        </div>
+        <div class="egg">
+          <button type="button" class="monogram-key" aria-describedby="egg-hint" aria-haspopup="dialog" aria-label="Lambang A: buka ruang cahaya">
+            <span class="orbit" aria-hidden="true"></span>
+            <svg class="hold" viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="54"/><circle class="fill" cx="60" cy="60" r="54"/></svg>
+            <img src="/assets/scene/adrian-mark.png" alt="" width="54" height="46" draggable="false" loading="lazy">
+          </button>
+          <p class="egg-hint" id="egg-hint"><span class="cue-pointer">Tekan &amp; tahan lambang A untuk membuka ruang cahaya</span><span class="cue-touch">Sentuh &amp; tahan lambang A</span></p>
+        </div>
+      </div>
+    </section>
   </main>
   <nav class="dock glass" aria-label="Tujuan">
     <span class="indicator" aria-hidden="true"></span>
@@ -143,6 +168,18 @@
         </section>
       </div>
     </div>
+  </dialog>
+  <dialog class="noir-sanctum" aria-labelledby="sanctum-name">
+    <canvas class="sanctum-canvas" aria-hidden="true"></canvas>
+    <header class="sanctum-head">
+      <div>
+        <p class="eyebrow">Ruang Cahaya <span>·</span> <span class="sanctum-count">01 / 03</span></p>
+        <h2 id="sanctum-name" aria-live="polite">Sinar Katedral</h2>
+      </div>
+      <button type="button" class="pill glass sanctum-close">✕ Tutup</button>
+    </header>
+    <p class="sanctum-hint" aria-hidden="true"><span class="cue-pointer">Gerakkan kursor untuk mengarahkan cahaya</span><span class="cue-touch">Geser jari untuk mengarahkan cahaya</span></p>
+    <button type="button" class="pill dark sanctum-next" autofocus>01 / 03 · Berikutnya ↻</button>
   </dialog>
   <noscript>Aktifkan JavaScript untuk membuka portofolio atau <a href="/profil.html">lihat profil Adrian</a>.</noscript>
 </body>

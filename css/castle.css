@@ -47,7 +47,7 @@
   opacity: 0;
 }
 .dock:has([aria-current]) .indicator { opacity: 1 }
-.overview { position: relative; padding-bottom: 148px; transition: opacity .28s }
+.overview { position: relative; transition: opacity .28s }
 body:has(#sheets[open]) .overview { opacity: 0 }
 .opening {
   min-height: clamp(570px, 74svh, 860px);
@@ -81,6 +81,9 @@ h1 i { letter-spacing: -.03em }
   width: min(85%, 1320px);
   margin: auto;
   scroll-margin-top: 40px;
+  /* ScreenBelt stage: js/atmosphere.js keeps the vanishing point on the viewport centre. */
+  perspective: 1100px;
+  transform-style: preserve-3d;
 }
 .portal {
   position: relative;
@@ -93,7 +96,23 @@ h1 i { letter-spacing: -.03em }
   backdrop-filter: blur(16px);
   transition: border-color .25s;
   scroll-margin-block: 110px;
+  transform-origin: 50% 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  opacity: var(--exit, 1);
 }
+/* Obsidian fog that settles on a card as it folds into the vault. */
+.portal::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(#07080a, rgba(7, 8, 10, 0.82) 70%, rgba(7, 8, 10, 0.6));
+  opacity: var(--cf, 0);
+}
+:root:not(.still) .portal { will-change: transform, opacity }
 .portal:nth-child(even) { top: clamp(110px, 17vh, 230px) }
 .portal::after {
   content: "↗";
@@ -214,7 +233,6 @@ h1 i { letter-spacing: -.03em }
   outline-offset: -1cqw;
 }
 .letter img { width: 7cqw; filter: sepia(1) brightness(.22) drop-shadow(0 1px 0 var(--gold-bright)) }
-.return-top { display: flex; width: max-content; margin: clamp(180px, 24vh, 300px) auto 0 }
 @media (hover:hover) {
   .portal:hover { border-color: rgba(217, 184, 120, 0.42) }
   .portal:hover .art::after { opacity: 1; transform: none }
@@ -409,14 +427,13 @@ input[type=text]:focus,textarea:focus { border-bottom-color: var(--gold) }
   .intro { font-size: 15px; max-width: 42ch }
   .descend { margin-top: 30px; gap: 17px }
   .descend .circle { width: 46px; height: 46px }
-  .corridor { grid-template-columns: minmax(0,1fr); max-width: 520px; gap: 36px; width: calc(100% - 36px) }
+  .corridor { grid-template-columns: minmax(0,1fr); max-width: 520px; gap: 36px; width: calc(100% - 36px); perspective: 780px }
   .portal:nth-child(even) { top: auto }
   .portal { border-radius: 24px; padding: 7px }
   .portal::after { bottom: 20px; right: 20px; width: 38px; height: 38px }
   .art { border-radius: 18px; aspect-ratio: 1.42 }
   .caption { padding: 17px 55px 19px 14px }
   .caption p { font-size: 14px }
-  .return-top { margin-top: 42px }
   #sheets .sf-sheet {
     top: calc(var(--top) + 58px);
     bottom: calc(var(--bottom) + 74px);
@@ -481,4 +498,260 @@ input[type=text]:focus,textarea:focus { border-bottom-color: var(--gold) }
 }
 @media (prefers-reduced-motion: reduce) {
   #sheets .sf-sheet, [data-sheet]:not([hidden]), .viewport.loading::after { animation: none; transition: none }
+}
+
+/* ── Finale: "Bab Berikutnya" ──────────────────────────────────────────────
+   Base rules are the calm layout (reduced motion, paused, or no script).
+   [data-motion] turns the section into a long pinned scroll stage. */
+.ending { position: relative; --cue: 0; --field: 1; --reveal: 1; --egg: 1; --lift: clamp(36px, 8vh, 84px) }
+.ending-pin {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(40px, 7vh, 72px);
+  min-height: 75svh;
+  margin-top: clamp(90px, 14vh, 170px);
+  padding: clamp(70px, 11vh, 120px) 18px calc(var(--bottom) + 104px);
+}
+.ending-pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(ellipse 72% 58% at 50% 46%, rgba(7, 8, 10, 0.18), rgba(7, 8, 10, 0.88) 80%),
+    linear-gradient(rgba(7, 8, 10, 0.2), rgba(7, 8, 10, 0.7));
+  -webkit-mask-image: linear-gradient(transparent, #000 24%);
+  mask-image: linear-gradient(transparent, #000 24%);
+  opacity: var(--field);
+}
+.ending-field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none }
+.ending-content { position: relative; max-width: 1000px; text-align: center; text-shadow: 0 8px 36px rgba(0, 0, 0, 0.75) }
+.ending h2 { font-size: clamp(46px, 6.1vw, 106px); line-height: 1.02; letter-spacing: -.038em; margin: 22px auto 24px }
+.ending-sub { max-width: 46ch; margin: auto; font-size: clamp(16px, 1.2vw, 19px); line-height: 1.65; color: #d8d3c9; text-wrap: balance }
+.ending-actions { justify-content: center; flex-wrap: wrap; margin-top: clamp(28px, 4.5vh, 42px) }
+.ending-actions .pill { min-height: 52px; padding-inline: 24px; font-size: 15px }
+.ending-actions .pill.dark { box-shadow: 0 10px 34px rgba(0, 0, 0, 0.6), 0 0 0 6px rgba(217, 184, 120, 0.08) }
+.cue-touch { display: none }
+@media (hover: none) {
+  .cue-pointer { display: none }
+  .cue-touch { display: inline }
+}
+
+/* Phase A: a ripple above the dock that says the hall keeps going. */
+.edge-cue { display: none }
+.ending[data-motion] .edge-cue {
+  position: fixed;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(var(--bottom) + 76px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  opacity: var(--cue);
+  transform: translate(-50%, calc((1 - var(--cue)) * 12px));
+}
+.ripple { position: relative; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 14px rgba(217, 184, 120, 0.7) }
+.ripple::before, .ripple::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid rgba(217, 184, 120, 0.7);
+  border-radius: 50%;
+  animation: ripple 2.4s var(--ease) infinite;
+}
+.ripple::after { animation-delay: 1.2s }
+@keyframes ripple { from { transform: scale(1); opacity: .9 } to { transform: scale(4.2); opacity: 0 } }
+.cue-label {
+  padding: 8px 15px;
+  border-radius: 99px;
+  border: var(--line-gold);
+  background: rgba(12, 13, 15, 0.8);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--ivory);
+  font: 600 10.5px/1.3 "DM Sans", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Phase B: the hall gives way; dock and utilities step aside. */
+.dock, .utilities { transition: opacity .45s var(--ease), transform .45s var(--ease) }
+body[data-ending=full]:not(:has(#sheets[open])) .dock { opacity: 0; transform: translate(-50%, 28px); pointer-events: none }
+body[data-ending=full]:not(:has(#sheets[open])) .mast .utilities:not(:hover, :focus-within) { opacity: .38; transform: translateY(-4px) }
+
+/* Phase C and the monogram: driven by --reveal and --egg. */
+.egg { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center }
+.monogram-key {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: var(--line-gold);
+  background: radial-gradient(circle at 50% 38%, rgba(217, 184, 120, 0.2), rgba(10, 11, 11, 0.92) 72%);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.75), inset 0 0 26px rgba(217, 184, 120, 0.1);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+.monogram-key img { width: 44px; height: auto; pointer-events: none; filter: sepia(1) brightness(.98) drop-shadow(0 0 10px rgba(217, 184, 120, 0.5)) }
+.monogram-key.holding { transform: scale(.95); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 46px rgba(255, 226, 168, 0.28), inset 0 0 30px rgba(217, 184, 120, 0.2) }
+.monogram-key .hold { position: absolute; inset: -10px; width: calc(100% + 20px); height: calc(100% + 20px); transform: rotate(-90deg); pointer-events: none }
+.hold circle { fill: none; stroke-width: 1.6 }
+.hold .track { stroke: rgba(217, 184, 120, 0.18) }
+.hold .fill { stroke: var(--gold-bright); stroke-dasharray: 339.29; stroke-dashoffset: 339.29; filter: drop-shadow(0 0 4px rgba(255, 226, 168, 0.8)) }
+.orbit {
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 184, 120, 0.36);
+  transform: rotate(-16deg) rotateX(72deg);
+  animation: orbit 16s linear infinite;
+  pointer-events: none;
+}
+.orbit::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 10px var(--gold-bright);
+}
+@keyframes orbit { to { transform: rotate(-16deg) rotateX(72deg) rotateZ(360deg) } }
+.still .orbit { animation: none }
+.egg-hint { max-width: 30ch; font: 600 10.5px/1.5 "DM Sans", sans-serif; letter-spacing: .15em; text-transform: uppercase; color: var(--sub) }
+@media (hover: hover) {
+  .monogram-key:hover { box-shadow: 0 16px 44px rgba(0, 0, 0, 0.75), 0 0 34px rgba(217, 184, 120, 0.2), inset 0 0 26px rgba(217, 184, 120, 0.16) }
+}
+
+.ending[data-motion] { height: 380vh }
+.ending[data-motion] .ending-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  padding: 0 18px;
+  display: grid;
+  place-items: center;
+}
+.ending[data-motion] .ending-pin::before { -webkit-mask-image: none; mask-image: none }
+.ending[data-motion] .ending-field { opacity: var(--field) }
+.ending[data-motion] .ending-content {
+  opacity: var(--reveal);
+  transform: translateY(calc((1 - var(--reveal)) * 34px - var(--egg) * var(--lift)));
+}
+.ending[data-motion]:not(.is-revealed) .ending-content { pointer-events: none }
+.ending[data-motion] .egg {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--bottom) + 6px);
+  width: min(92%, 420px);
+  opacity: var(--egg);
+  transform: translate(-50%, calc((1 - var(--egg)) * 26px));
+}
+.ending[data-motion]:not(.egg-ready) .egg { pointer-events: none }
+.ending[data-motion] .ending-content:focus-within, .ending[data-motion] .egg:focus-within { opacity: 1; pointer-events: auto }
+.ending[data-motion] .egg:focus-within { transform: translate(-50%, 0) }
+
+@media (max-width: 760px) {
+  .ending[data-motion] { height: 320vh }
+  .ending h2 { font-size: clamp(36px, 10.2vw, 56px); line-height: 1.04; margin: 18px auto }
+  .ending h2 i { white-space: nowrap }
+  .ending-sub { font-size: 15px; max-width: 34ch }
+  .ending-actions { flex-direction: column; align-items: stretch; width: min(100%, 300px); margin-inline: auto }
+  .ending-actions .pill { min-height: 50px }
+  .ending .ornament { font-size: 10px; letter-spacing: .13em; gap: 7px }
+  .ending .ornament::before, .ending .ornament::after { width: 22px }
+  .monogram-key { width: 84px; height: 84px }
+  .monogram-key img { width: 38px }
+  .egg { gap: 13px }
+  .egg-hint { font-size: 10px; letter-spacing: .13em }
+  .ending[data-motion] .edge-cue { bottom: calc(var(--bottom) + 72px) }
+}
+@media (max-height: 640px) {
+  .ending[data-motion] { --lift: 0px }
+  .ending[data-motion] .egg { flex-direction: row; text-align: left; gap: 18px }
+}
+
+/* ── Ruang Cahaya: the monogram's hidden room ────────────────────────────── */
+.noir-sanctum {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: #07080a;
+  opacity: 1;
+  transition: opacity .5s var(--ease), display .5s allow-discrete, overlay .5s allow-discrete;
+}
+.noir-sanctum:not([open]) { opacity: 0 }
+@starting-style { .noir-sanctum[open] { opacity: 0 } }
+.noir-sanctum::backdrop { background: #050607 }
+.sanctum-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair }
+.sanctum-head {
+  position: absolute;
+  top: var(--top);
+  left: var(--edge);
+  right: var(--edge);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+}
+.sanctum-head > * { pointer-events: auto }
+.sanctum-head h2 { margin-top: 10px; font-size: clamp(34px, 4.2vw, 66px) }
+.sanctum-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--bottom) + 72px);
+  text-align: center;
+  font: 600 10.5px/1.5 "DM Sans", sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(230, 226, 216, 0.6);
+  pointer-events: none;
+}
+.sanctum-next {
+  position: absolute;
+  left: 50%;
+  bottom: var(--bottom);
+  transform: translateX(-50%);
+  min-height: 50px;
+  padding-inline: 24px;
+  white-space: nowrap;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
+}
+.sanctum-close { min-height: 46px; flex: none }
+@media (max-width: 760px) {
+  .sanctum-head h2 { font-size: clamp(30px, 8.4vw, 40px) }
+  .sanctum-hint { font-size: 9.5px; letter-spacing: .12em }
+}
+@media (prefers-reduced-motion: reduce) {
+  .noir-sanctum { transition: none }
+  .ripple::before, .ripple::after { animation: none }
 }
