@@ -4,35 +4,45 @@ export function atmosphere(canvas, toggle, gallery) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const scene = document.querySelector(".architecture");
   const cards = [...document.querySelectorAll(".portal")];
+  // Each shaft starts along the upper right windows and falls toward the aisle.
+  const beams = [
+    {x: 0.92, slope: 0.86, width: 0.046, alpha: 0.045},
+    {x: 1.01, slope: 0.91, width: 0.072, alpha: 0.07},
+    {x: 1.13, slope: 0.96, width: 0.032, alpha: 0.055},
+    {x: 1.24, slope: 1.02, width: 0.086, alpha: 0.04}
+  ];
   const dust = Array.from({length: 94}, () => ({
     x: Math.random(), y: Math.random(), depth: Math.random(), phase: Math.random() * 6.28
   }));
   let paused = false;
-  let width, height, frame, scrollFrame, lastTime, time = 0;
+  let width, height, fade, frame, scrollFrame, lastTime, time = 0;
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
     ctx.save();
-    ctx.translate(width * 0.1, height * 0.06);
-    for (const slope of [0.35, 0.8, 1.15, 1.36, 1.7, 2.4]) {
+    for (const beam of beams) {
       ctx.save();
-      ctx.transform(1, 0, slope * width / height + 0.04 * Math.sin(time * 0.12 + slope), 1, 0, 0);
-      const spread = width * 0.056;
+      const slope = beam.slope + 0.012 * Math.sin(time * 0.12 + beam.x);
+      ctx.transform(1, 0, -slope * width / height, 1, width * beam.x, 0);
+      const spread = width * beam.width;
       const ray = ctx.createLinearGradient(-spread, 0, spread, 0);
-      ray.addColorStop(0, "rgba(255,247,220,0)");
-      ray.addColorStop(0.52, "rgba(255,255,235,0.16)");
-      ray.addColorStop(1, "rgba(255,250,230,0)");
+      ray.addColorStop(0, "rgba(224, 228, 235, 0)");
+      ray.addColorStop(0.52, `rgba(224, 228, 235, ${beam.alpha})`);
+      ray.addColorStop(1, "rgba(224, 228, 235, 0)");
       ctx.fillStyle = ray;
       ctx.fillRect(-spread, 0, spread * 2, height);
       ctx.restore();
     }
+    ctx.globalCompositeOperation = "destination-in";
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 0, width, height);
     ctx.restore();
     for (const p of dust) {
       const x = p.x * width + Math.cos(time * 0.21 + p.phase) * 20;
-      const y = height - (p.y * height + time * (3 + 8 * p.depth)) % height;
-      const radius = 0.65 + 1.75 * p.depth;
-      ctx.globalAlpha = 0.55 + 0.4 * Math.sin(time + p.phase);
-      ctx.fillStyle = p.depth < 0.3 ? "#d6af6b" : "#fff";
+      const y = height - (p.y * height + time * (2 + 5 * p.depth)) % height;
+      const radius = 0.45 + 1.1 * p.depth;
+      ctx.globalAlpha = 0.56 + 0.32 * Math.sin(time * 0.65 + p.phase);
+      ctx.fillStyle = p.depth < 0.14 ? "rgba(217, 184, 120, 0.64)" : "rgba(240, 236, 228, 0.42)";
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
       ctx.fill();
@@ -68,6 +78,10 @@ export function atmosphere(canvas, toggle, gallery) {
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    fade = ctx.createLinearGradient(0, 0, 0, height);
+    fade.addColorStop(0, "transparent");
+    fade.addColorStop(0.24, "black");
+    fade.addColorStop(0.82, "transparent");
     draw();
     perspective();
   }

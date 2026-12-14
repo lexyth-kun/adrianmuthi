@@ -34,6 +34,7 @@ const stack = [
 
 export function about(profile = false) {
   const path = profile ? "/castle" : "";
+  const heading = profile ? "h2" : "h4";
   return `<div class="spread about">
     <div>
       ${profile ? '<p class="eyebrow">Profil profesional</p><h1>Adrian Ali <i>Muthi.</i></h1>' :
@@ -50,11 +51,11 @@ export function about(profile = false) {
     <ol class="timeline">
       ${roles.map(([period, role, company, detail]) => `<li>
         <p class="eyebrow">${period}</p>
-        <h4>${role} <span>· ${company}</span></h4><p>${detail}</p>
+        <${heading}>${role} <span>· ${company}</span></${heading}><p>${detail}</p>
       </li>`).join("")}
     </ol>
   </div>
   <div class="stack">${stack.map(([group, list]) => `<div>
-    <h4 class="eyebrow">${group}</h4><p>${list}</p>
+    <${heading} class="eyebrow">${group}</${heading}><p>${list}</p>
   </div>`).join("")}</div>`;
 }

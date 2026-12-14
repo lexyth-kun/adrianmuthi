@@ -1,8 +1,8 @@
-import {about, loadPortfolio, number, socialLinks} from "./portfolio.js";
-import {atmosphere} from "./atmosphere.js";
-import {websiteBrowser} from "./web.js";
-import {gallery} from "./gallery.js";
-import {contact} from "./contact.js";
+import {about, loadPortfolio, number, socialLinks} from "./portfolio.js?v=20261214-noir";
+import {atmosphere} from "./atmosphere.js?v=20261214-noir";
+import {websiteBrowser} from "./web.js?v=20261214-noir";
+import {gallery} from "./gallery.js?v=20261214-noir";
+import {contact} from "./contact.js?v=20261214-noir";
 
 const dialog = document.querySelector("#sheets");
 const mast = document.querySelector(".mast");

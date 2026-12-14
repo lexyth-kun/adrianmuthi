@@ -1,4 +1,4 @@
-import {brandURL, escapeText as esc, number} from "./portfolio.js";
+import {brandURL, escapeText as esc, number} from "./portfolio.js?v=20261214-noir";
 
 const canHover = matchMedia("(hover: hover) and (pointer: fine)");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");

@@ -1,4 +1,4 @@
-import {escapeText as esc, number} from "./portfolio.js";
+import {escapeText as esc, number} from "./portfolio.js?v=20261214-noir";
 
 export function websiteBrowser(root, sites) {
   const query = new URLSearchParams(location.search).get("site");
@@ -73,6 +73,7 @@ export function websiteBrowser(root, sites) {
     stage.replaceChildren();
     stage.classList.remove("loading");
     stage.removeAttribute("tabindex");
+    stage.removeAttribute("role");
     stage.removeAttribute("aria-label");
   }
 
@@ -110,6 +111,7 @@ export function websiteBrowser(root, sites) {
       if (!live) img.src = src;
       if (h > height) {
         stage.tabIndex = 0;
+        stage.setAttribute("role", "group");
         stage.setAttribute("aria-label", "Gulir pratinjau " + site.name);
       }
       stage.append(img);
