@@ -108,7 +108,10 @@
     if (!toggleBtn) return;
     toggleBtn.setAttribute("aria-pressed", String(api.enabled));
     const label = toggleBtn.querySelector("[data-sound-label]");
-    if (label) label.textContent = api.enabled ? "On" : "Off";
+    if (label) {
+      label.textContent = api.enabled ? "On" : "Off";
+      toggleBtn.setAttribute("aria-label", "Sound " + label.textContent);
+    }
   }
 
   async function setEnabled(next) {

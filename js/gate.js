@@ -1,3 +1,6 @@
+import {pixelRatio} from "./motion.js?v=20261219";
+import {gateLoop, reduced} from "./gate-motion.js?v=20261219";
+
 /* Landing page (/) interactive Gothic kingdom diorama controller:
    - Strictly non-scrollable single-viewport experience (hhstack.com style)
    - Smooth mouse parallax + valley mist + drifting embers
@@ -9,37 +12,10 @@
   const gate = document.querySelector(".gateway");
   if (!gate) return;
 
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const rand = (min, max) => min + Math.random() * (max - min);
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
-  // Hard scroll lock on the landing page
-  window.scrollTo(0, 0);
-  window.addEventListener(
-    "wheel",
-    (e) => {
-      e.preventDefault();
-    },
-    { passive: false },
-  );
-  window.addEventListener(
-    "touchmove",
-    (e) => {
-      e.preventDefault();
-    },
-    { passive: false },
-  );
-  window.addEventListener("keydown", (e) => {
-    if (
-      ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Space", " "].includes(
-        e.key,
-      ) &&
-      !e.target.closest("a, button, input")
-    ) {
-      e.preventDefault();
-    }
-  });
-
+  // CSS keeps the diorama in one viewport without blocking pinch zoom.
   const landscape = gate.querySelector(".landscape");
   const photo = landscape.querySelector(".landscape-base img");
   const litLayer = landscape.querySelector(".landscape-lit");
@@ -51,7 +27,6 @@
   const cloudLayer = gate.querySelector(".cloud-layer");
   const skyLife = gate.querySelector(".sky-life");
   const skyEffects = gate.querySelector(".sky-effects");
-  const crestStage = gate.querySelector(".crest-stage");
   const crestTicks = gate.querySelector(".crest-ticks");
   const exploreCta = gate.querySelector("[data-enter-castle]");
   const portalOverlay = document.querySelector(".portal-transition");
@@ -100,7 +75,7 @@
   function initAir() {
     width = gate.clientWidth || window.innerWidth;
     height = gate.clientHeight || window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const dpr = Math.min(pixelRatio(width, height), 1.5);
     airCanvas.width = Math.round(width * dpr);
     airCanvas.height = Math.round(height * dpr);
     airCtx?.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -116,8 +91,7 @@
       warm: Math.random() > 0.55,
     }));
   }
-  new ResizeObserver(initAir).observe(gate);
-  initAir();
+
 
   window.addEventListener(
     "pointermove",
@@ -302,6 +276,7 @@
     btn.addEventListener("click", (e) => {
       if (cloud.vanished) return;
       cloud.vanished = true;
+      btn.disabled = true;
       cloud.respawnAt = performance.now() + rand(11000, 15500);
       btn.classList.add("is-vanished");
 
@@ -382,6 +357,7 @@
     const bird = {
       btn,
       ctx: c.getContext("2d"),
+      width: 0, height: 0,
       x: spec.x,
       y: spec.y,
       targetY: spec.y,
@@ -411,6 +387,7 @@
       if (bird.state !== "flying") return;
 
       // Transition to falling / dead!
+      btn.disabled = true;
       bird.state = "falling";
       bird.hoverSlow = false;
       bird.btn.classList.add("is-falling");
@@ -432,7 +409,14 @@
       );
 
       // Dramatic dark raven feather burst
-      const featherCount = reduced.matches ? 4 : 14;
+      if (reduced.matches) {
+        bird.state = "dead";
+        bird.respawnAt = performance.now() + 11000;
+        btn.style.opacity = "0";
+        markDiscovered("raven");
+        return;
+      }
+      const featherCount = 14;
       for (let f = 0; f < featherCount; f++) {
         spawnEffect(
           "feather",
@@ -571,6 +555,12 @@
     lastFrame = now;
 
     if (!document.hidden) {
+      if (reduced.matches) {
+        px = py = tx = ty = 0;
+        landscape.style.removeProperty("transform");
+        mist.style.removeProperty("transform");
+        crestTicks?.style.removeProperty("transform");
+      }
       // Smooth camera parallax
       const ease = reduced.matches ? 1 : 1 - Math.exp(-6.5 * dt);
       px += (tx - px) * ease;
@@ -608,8 +598,9 @@
       // Update blowing clouds
       for (const cl of clouds) {
         if (cl.vanished) {
-          if (now >= cl.respawnAt) {
+          if (!reduced.matches && now >= cl.respawnAt) {
             cl.vanished = false;
+            cl.btn.disabled = false;
             cl.x = -0.34;
             cl.btn.classList.remove("is-vanished");
             if (window.gsap) {
@@ -631,7 +622,7 @@
           }
           continue;
         }
-        if (!reduced.matches) {
+        if (!reduced.matches && cl.btn !== document.activeElement) {
           cl.x += cl.speed * dt;
           if (cl.x > 1.12) cl.x = -0.36;
         }
@@ -646,9 +637,10 @@
       // Update flying / falling / dead ravens
       for (const b of flock) {
         if (b.state === "dead") {
-          if (now >= b.respawnAt) {
+          if (!reduced.matches && now >= b.respawnAt) {
             // A distant new raven enters from the storm horizon
             b.state = "flying";
+            b.btn.disabled = false;
             b.dir = Math.random() > 0.5 ? 1 : -1;
             b.x = b.dir === 1 ? -0.06 : 1.06;
             b.y = rand(0.1, 0.3);
@@ -680,15 +672,15 @@
             continue;
           }
 
-          const rx = Math.round(b.x * width - b.btn.offsetWidth * 0.5);
-          const ry = Math.round(b.y * height - b.btn.offsetHeight * 0.5);
+          const rx = Math.round(b.x * width - b.width * 0.5);
+          const ry = Math.round(b.y * height - b.height * 0.5);
           b.btn.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
           drawRaven(b);
           continue;
         }
 
         // Normal flight
-        if (!reduced.matches) {
+        if (!reduced.matches && b.btn !== document.activeElement) {
           const speedMult = b.hoverSlow ? 0.35 : 1;
           b.phase += dt * (5.6 * (b.hoverSlow ? 0.65 : 1));
           b.x += dt * b.dir * b.speed * speedMult;
@@ -713,27 +705,55 @@
           ? 0
           : Math.sin(b.phase * 0.35) * 7 + Math.sin(b.phase) * 2;
         const rx = Math.round(
-          b.x * width - b.btn.offsetWidth * 0.5 - px * width * 0.01 * b.scale,
+          b.x * width - b.width * 0.5 - px * width * 0.01 * b.scale,
         );
         const ry = Math.round(b.y * height + lift - py * height * 0.008 * b.scale);
         b.btn.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
         drawRaven(b);
       }
     }
-
-    requestAnimationFrame(tick);
   }
 
-  requestAnimationFrame(tick);
+  function resizeScene() {
+    initAir();
+    for (const bird of flock) {
+      const canvas = bird.ctx?.canvas;
+      if (!canvas) continue;
+      bird.width = bird.btn.offsetWidth;
+      bird.height = bird.btn.offsetHeight;
+      const ratio = pixelRatio(bird.width, bird.height);
+      canvas.width = Math.round(bird.width * ratio);
+      canvas.height = Math.round(bird.height * ratio);
+      bird.ctx.setTransform(canvas.width / 180, 0, 0, canvas.height / 122, 0, 0);
+    }
+  }
+
+  resizeScene();
+  const redraw = gateLoop(gate, tick, visible => {
+    const idle = !visible || reduced.matches;
+    gate.classList.toggle("idle", idle);
+    window.gsap?.globalTimeline.paused(idle);
+    if (idle) skyEffects.replaceChildren();
+    if (reduced.matches) {
+      window.gsap?.killTweensOf(litLayer);
+      litLayer.style.removeProperty("opacity");
+      for (const cloud of clouds) {
+        window.gsap?.killTweensOf(cloud.btn);
+        cloud.btn.style.opacity = cloud.vanished ? "0" : String(cloud.baseAlpha);
+      }
+      if (hintText) hintText.textContent = "Jelajahi karya di dalam kastil";
+    }
+  }, matchMedia("(pointer: coarse)").matches ? 30 : 60);
+  new ResizeObserver(() => { resizeScene(); redraw(); }).observe(gate);
 
   /* =====================================================================
      8. CONTEXTUAL GUIDED HINTS (hhstack.com style)
      ===================================================================== */
   const hints = [
-    { id: "move", text: "Sapukan kursor di atas lambang 3D" },
-    { id: "raven", text: "Klik gagak terbang untuk menjatuhkannya" },
-    { id: "cloud", text: "Klik awan yang bertiup untuk melenyapkannya" },
-    { id: "tower", text: "Klik menara kastil untuk menyalakan lampu" },
+    { id: "move", text: "Sentuh lambang untuk melihat pantulan cahaya" },
+    { id: "raven", text: "Sentuh salah satu gagak yang terbang" },
+    { id: "cloud", text: "Sentuh awan untuk menyingkirkannya" },
+    { id: "tower", text: "Sentuh menara untuk menyalakan lampu" },
   ];
   const discovered = new Set();
   let hintIdx = 0;
@@ -751,7 +771,7 @@
 
   if (hintBox && hintText) {
     setInterval(() => {
-      if (discovered.size >= 3) return;
+      if (gate.classList.contains("idle") || discovered.size >= 3) return;
       const pool = hints.filter((h) => !discovered.has(h.id));
       if (!pool.length) return;
       hintIdx = (hintIdx + 1) % pool.length;
@@ -767,6 +787,12 @@
      9. CINEMATIC TRANSITION TO /castle (hhstack.com dive inspiration)
      ===================================================================== */
   if (exploreCta && portalOverlay) {
+    window.addEventListener("pageshow", () => {
+      exploreCta.classList.remove("is-activated");
+      gate.classList.remove("is-entering");
+      portalOverlay.classList.remove("is-active");
+      window.dispatchEvent(new CustomEvent("cursor-diving", {detail: false}));
+    });
     exploreCta.addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
         return;

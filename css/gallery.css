@@ -132,3 +132,5 @@
 @media (prefers-reduced-motion: reduce) {
   .tile img { transition: none }
 }
+.project-intro .pill { margin-top: 16px }
+.project-intro > *, .next > * { min-width: 0; overflow-wrap: anywhere }

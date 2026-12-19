@@ -1,3 +1,6 @@
+import {pixelRatio} from "./motion.js?v=20261219";
+import {gateLoop, reduced} from "./gate-motion.js?v=20261219";
+
 /* True 3D Beveled Extruded Metallic Logo Renderer for adrian-mark.png
    Computes a smooth chamfered bevel heightfield + normal map from the logo's alpha mask,
    then renders a 20-step 3D parallax extrusion + cursor-angle directional metallic light sweep
@@ -7,7 +10,6 @@
   const stage = document.querySelector("[data-logo-stage]");
   if (!canvas || !stage) return;
 
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const LOGO_SRC = "/assets/scene/adrian-mark.png";
 
   // Smooth spring-tracked cursor state
@@ -35,7 +37,9 @@
     return Math.max(lo, Math.min(hi, v));
   }
 
+  let active = false;
   function updateFromPointer(e) {
+    if (!active || reduced.matches) return;
     const rect = stage.getBoundingClientRect();
     const cx = rect.left + rect.width * 0.5;
     const cy = rect.top + rect.height * 0.5;
@@ -83,9 +87,9 @@
   }
 
   window.addEventListener("pointermove", updateFromPointer, { passive: true });
-  stage.addEventListener("pointerdown", (e) => {
-    updateFromPointer(e);
-    pulseTime = 0;
+  stage.addEventListener("click", (e) => {
+    if (e.detail) updateFromPointer(e);
+    if (!reduced.matches) pulseTime = 0;
     window.CastleAudio?.playLogoPulse();
     window.dispatchEvent(
       new CustomEvent("cursor-pulse", {
@@ -128,13 +132,11 @@
 
     const src = ctx.getImageData(0, 0, size, size).data;
     const n = size * size;
-    const alpha = new Float32Array(n);
     const dist = new Float32Array(n);
     const INF = 1e4;
 
     for (let i = 0; i < n; i++) {
       const a = src[i * 4 + 3] / 255;
-      alpha[i] = a;
       dist[i] = a > 0.35 ? INF : 0;
     }
 
@@ -236,23 +238,51 @@
         out[o] = Math.round((nx * 0.5 + 0.5) * 255);
         out[o + 1] = Math.round((ny * 0.5 + 0.5) * 255);
         out[o + 2] = Math.round(smoothH[i] * 255);
-        out[o + 3] = Math.round(alpha[i] * 255);
+        out[o + 3] = src[o + 3];
       }
     }
 
-    return { size, data: out, sourceCanvas: off };
+    return { size, data: out };
   }
 
-  function startWebGL(bevel) {
+  function run(draw, gl) {
+    function resize() {
+      const size = Math.max(canvas.clientWidth, canvas.clientHeight);
+      const side = Math.max(1, Math.round(size * pixelRatio(size, size, gl)));
+      if (canvas.width !== side || canvas.height !== side) {
+        canvas.width = side;
+        canvas.height = side;
+        gl?.viewport(0, 0, side, side);
+      }
+    }
+    resize();
+    const refresh = gateLoop(canvas, draw, visible => {
+      active = visible;
+      if (reduced.matches) {
+        tiltX = tiltY = targetTiltX = targetTiltY = 0;
+        targetLightX = 0.5;
+        targetLightY = 0.35;
+        targetSweepPos = 0.5;
+        pulseTime = -10;
+      }
+    }, gl && !matchMedia("(pointer: coarse)").matches ? 60 : 30);
+    new ResizeObserver(() => { resize(); refresh(); }).observe(canvas);
+  }
+
+  function startWebGL(img) {
     const gl =
       canvas.getContext("webgl", {
         alpha: true,
-        antialias: true,
+        antialias: false,
+        depth: false,
+        powerPreference: "low-power",
         premultipliedAlpha: true,
       }) ||
       canvas.getContext("experimental-webgl", {
         alpha: true,
-        antialias: true,
+        antialias: false,
+        depth: false,
+        powerPreference: "low-power",
         premultipliedAlpha: true,
       });
 
@@ -433,6 +463,7 @@
     gl.enableVertexAttribArray(aPos);
     gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
 
+    const bevel = buildBevelData(img);
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -463,20 +494,6 @@
     gl.uniform1i(uBevel, 0);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const side = Math.max(256, Math.round(Math.max(rect.width, rect.height) * dpr));
-      if (canvas.width !== side || canvas.height !== side) {
-        canvas.width = side;
-        canvas.height = side;
-      }
-      gl.viewport(0, 0, canvas.width, canvas.height);
-    }
-
-    new ResizeObserver(resize).observe(canvas);
-    resize();
 
     function render(now) {
       const dt = Math.min(0.05, Math.max(0.001, (now - prevFrameTime) / 1000));
@@ -513,27 +530,20 @@
       gl.uniform1f(uPulse, pulseTime);
 
       gl.drawArrays(gl.TRIANGLES, 0, 6);
-      requestAnimationFrame(render);
     }
 
-    requestAnimationFrame(render);
+    run(render, gl);
     return true;
   }
 
   // Fallback 2D Canvas 3D extruded bevel renderer if WebGL is disabled
   function startCanvas2D(img) {
     const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    function resize() {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const side = Math.max(256, Math.round(Math.max(rect.width, rect.height) * dpr));
-      canvas.width = side;
-      canvas.height = side;
+    if (!ctx) {
+      // A failed shader can leave the canvas bound to WebGL.
+      canvas.style.background = "center / 70% auto no-repeat url(" + LOGO_SRC + ")";
+      return;
     }
-    new ResizeObserver(resize).observe(canvas);
-    resize();
 
     function draw(now) {
       const dt = Math.min(0.05, (now - prevFrameTime) / 1000);
@@ -566,16 +576,14 @@
         ctx.restore();
       }
       ctx.drawImage(img, ox, oy, dw, dh);
-      requestAnimationFrame(draw);
     }
-    requestAnimationFrame(draw);
+    run(draw);
   }
 
   const img = new Image();
   img.decoding = "async";
   img.onload = () => {
-    const bevel = buildBevelData(img);
-    if (!startWebGL(bevel)) {
+    if (!startWebGL(img)) {
       startCanvas2D(img);
     }
   };

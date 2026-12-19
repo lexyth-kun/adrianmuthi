@@ -1,9 +1,9 @@
-import {about, loadPortfolio, number, socialLinks} from "./portfolio.js?v=20261214-fold";
-import {atmosphere} from "./atmosphere.js?v=20261214-fold";
-import {websiteBrowser} from "./web.js?v=20261214-fold";
-import {gallery} from "./gallery.js?v=20261214-fold";
-import {contact} from "./contact.js?v=20261214-fold";
-import {finale} from "./finale.js?v=20261214-fold";
+import {about, loadPortfolio, number, socialLinks} from "./portfolio.js?v=20261219";
+import {atmosphere} from "./atmosphere.js?v=20261219";
+import {websiteBrowser} from "./web.js?v=20261219";
+import {gallery} from "./gallery.js?v=20261219";
+import {contact} from "./contact.js?v=20261219";
+import {finale} from "./finale.js?v=20261219";
 
 const dialog = document.querySelector("#sheets");
 const mast = document.querySelector(".mast");
@@ -98,7 +98,17 @@ async function populate() {
   }
   const {websites, brands} = catalog;
   const count = brands.reduce((n, b) => n + b.reels.length, 0);
-  document.querySelector("#totals").textContent = `${count}+ video Reels untuk ${brands.length} klien.`;
+  document.querySelector("#totals").textContent = `${count} Reels untuk ${brands.length} klien.`;
+  const previews = document.querySelector("[data-sites]");
+  for (const [slug, device] of [["dkv", "desktop"], ["dj", "desktop"], ["amc", "mobile"]]) {
+    const site = websites.find(item => item.slug === slug);
+    if (!site) continue;
+    const img = device === "mobile" ? new Image(390, 844) : new Image(1440, 900);
+    img.loading = "lazy";
+    img.alt = "";
+    img.src = site[device];
+    previews.append(img);
+  }
   const campaign = document.querySelector("[data-campaign]");
   for (const slug of ["canio", "batik", "aquanest"]) {
     const item = brands.find(b => b.slug === slug)?.feeds[0];
@@ -109,7 +119,7 @@ async function populate() {
     img.src = item.src;
     campaign.append(img);
   }
-  web = websiteBrowser(sections[0], websites);
+  web = websiteBrowser(sections[0], websites, brands);
   stopGallery = gallery(sections[1], brands);
   if (current === 0) web.open();
 }

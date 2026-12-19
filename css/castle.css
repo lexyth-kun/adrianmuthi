@@ -394,9 +394,9 @@ input[type=text]:focus,textarea:focus { border-bottom-color: var(--gold) }
 .browser-foot { padding: 2px 20px; gap: 12px; font-size: 13px; font-weight: 600; flex-wrap: wrap }
 .status { margin-right: auto; gap: 10px; color: var(--gold) }
 .status:not(.is-live) { padding: 4px 10px; background: #1c1d20; border-radius: 22px }
-.full-link,.swap { display: inline-flex; align-items: center }
-.full-link[hidden],.swap[hidden] { display: none }
-.full-link:hover,.swap:hover { text-decoration: underline }
+.swap { display: inline-flex; align-items: center }
+.swap[hidden] { display: none }
+.swap:hover { text-decoration: underline }
 .projects { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px }
 .projects article { cursor: pointer; border-radius: 22px; border: var(--line); background: #141518; display: flex; flex-direction: column }
 .projects article.selected { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(217, 184, 120, 0.12) }
@@ -410,7 +410,6 @@ input[type=text]:focus,textarea:focus { border-bottom-color: var(--gold) }
 
 @media (max-width: 980px) {
   .corridor { width: 92% }
-  .devices small { display: none }
   .browser-bar { gap: 4px; padding: 8px }
   .browser-bar .pill { font-size: 13px; padding-inline: 12px }
   .devices button { padding: 0 10px }
@@ -448,8 +447,6 @@ input[type=text]:focus,textarea:focus { border-bottom-color: var(--gold) }
   .browser { border-radius: 17px }
   .browser-bar { display: grid; grid-template-columns: 1fr 44px auto; gap: 6px 3px }
   .devices { grid-row: 2; grid-column: 1 / -1; justify-content: center; gap: 5px }
-  .devices small { display: inline }
-  .devices button { padding: 0 15px }
   .address { gap: 6px; padding: 9px; font-size: 11px }
   .browser-bar .pill { font-size: 12px; padding-inline: 9px }
   .browser-bar .circle { width: 44px; height: 44px }
@@ -485,9 +482,6 @@ input[type=text]:focus,textarea:focus { border-bottom-color: var(--gold) }
   .sheet-head { gap: 5px; margin-inline: 10px }
   .sheet-head h2 { font-size: 23px }
   .sheet-scroll { padding-inline: 12px }
-  .browser-foot { flex-direction: column; align-items: center; padding-top: 9px }
-  .browser-foot .status { margin: auto }
-  .devices button { padding-inline: 9px }
 }
 @media (max-height: 530px) and (orientation:landscape) {
   :root { --top: 6px; --bottom: 6px }
@@ -584,7 +578,7 @@ input[type=text]:focus,textarea:focus { border-bottom-color: var(--gold) }
 /* Phase B: the hall gives way; dock and utilities step aside. */
 .dock, .utilities { transition: opacity .45s var(--ease), transform .45s var(--ease) }
 body[data-ending=full]:not(:has(#sheets[open])) .dock { opacity: 0; transform: translate(-50%, 28px); pointer-events: none }
-body[data-ending=full]:not(:has(#sheets[open])) .mast .utilities:not(:hover, :focus-within) { opacity: .38; transform: translateY(-4px) }
+body[data-ending=full]:not(:has(#sheets[open])) .mast .utilities:not(:hover, :focus-within) { opacity: .88; transform: translateY(-4px) }
 
 /* Phase C and the monogram: driven by --reveal and --egg. */
 .egg { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center }
@@ -733,7 +727,7 @@ body[data-ending=full]:not(:has(#sheets[open])) .mast .utilities:not(:hover, :fo
   font: 600 10.5px/1.5 "DM Sans", sans-serif;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: rgba(230, 226, 216, 0.6);
+  color: var(--ivory);
   pointer-events: none;
 }
 .sanctum-next {
@@ -755,3 +749,58 @@ body[data-ending=full]:not(:has(#sheets[open])) .mast .utilities:not(:hover, :fo
   .noir-sanctum { transition: none }
   .ripple::before, .ripple::after { animation: none }
 }
+
+/* Selected work. Keep the controls inside the preview on compact screens. */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.55fr);
+  align-items: center;
+  gap: 0 clamp(24px, 3vw, 48px);
+}
+.case-tools { display: flex; gap: 10px; align-items: center; justify-content: space-between }
+.case-tools button { font-size: 13px; color: var(--ivory); font-weight: 600 }
+.case-tools button:is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 4px }
+.case-head h3 { font-size: clamp(40px, 3.7vw, 60px); margin-block: 4px 20px }
+.case-copy p:not(.eyebrow) { max-width: 62ch; margin-bottom: 14px; line-height: 1.65; font-size: 15px }
+.case-copy .agency { color: var(--ivory); font-weight: 600 }
+.case-copy .tags { margin-top: 20px }
+.case-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 15px }
+.case-links a { display: inline-flex; align-items: center; color: var(--gold-bright); font-size: 14px; font-weight: 600 }
+.case-links a:hover { text-decoration: underline; text-underline-offset: 5px }
+.browser { min-width: 0 }
+.browser-foot { min-height: 48px }
+.devices small { display: none }
+.devices button { padding-inline: 9px }
+.browser-bar { padding-inline: 9px; gap: 5px }
+.browser-bar .pill { padding-inline: 13px }
+.address { padding-inline: 10px }
+.address.long .protocol { display: none }
+@media (min-width: 1060px) {
+  .browser { grid-column: 2; grid-row: 1 / span 2 }
+  .case-head { align-self: end }
+  .case-copy { align-self: start }
+  .viewport { width: calc(100% - 130px) }
+  [data-viewport=mobile] .viewport { width: min(260px, max(185px,(100cqh - 165px) * 390 / 844)) }
+}
+@media (max-width: 1059px) {
+  .feature { grid-template-columns: minmax(0,1fr); align-items: start }
+  .case-copy { margin-top: 24px }
+  .case-copy p:not(.eyebrow) { max-width: 70ch }
+  .case-head h3 { margin-block: 8px 14px }
+}
+@media (max-width: 760px) {
+  .case-head { margin-top: -10px }
+  .case-head h3 { font-size: clamp(35px,9vw,45px); margin-top: 0 }
+  .case-copy p:not(.eyebrow) { font-size: 14px }
+  .case-links { margin-top: 10px; column-gap: 15px }
+  .case-links a { font-size: 13px }
+  .browser-bar .pill { padding-inline: 8px }
+  .browser-foot { flex-direction: row; justify-content: space-between; padding: 2px 9px }
+  .browser-foot .status { margin: 0 }
+}
+
+/* Visible keyboard targets even when scrolling through the fold. */
+.portal:focus-visible { opacity: 1; transform: none !important; pointer-events: auto !important }
+.portal:focus-visible::before { opacity: 0 }
+body[data-ending=full]:not(:has(#sheets[open])) .dock:focus-within { opacity: 1; transform: translateX(-50%); pointer-events: auto }
+.still .sanctum-hint { display: none }

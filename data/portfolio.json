@@ -5,32 +5,82 @@
       "slug": "amc",
       "name": "Al Muthi Creative",
       "url": "https://amc.web.id",
-      "category": "Bisnis Sendiri",
-      "description": "Toko produk digital dengan pemesanan otomatis dan pembayaran lewat QRIS.",
+      "category": "Founder & Full-stack Developer",
+      "year": 2026,
+      "description": "Dari katalog ke pembayaran QRIS, saya merancang alur belanja produk digital di web dan lewat chat.",
       "tags": [
-        "Pendiri",
-        "Toko digital",
-        "Otomasi QRIS"
+        "Astro 5",
+        "WebGL Sky Ascent",
+        "Cloudflare Workers",
+        "D1"
       ],
-      "embeddable": true,
+      "caseStudy": [
+        "Pembeli sering mulai dari pertanyaan yang sama. Paket mana yang cocok, bagaimana cara membayarnya, dan apa yang dijamin? Di AMC, saya menghubungkan katalog, halaman order, dan ketentuan garansi.",
+        "Saya membangun AMC Pay untuk pembayaran QRIS dan merancang bot WhatsApp serta Telegram untuk melayani pesanan 24 jam. Untuk pengguna AI, saya juga membuat hub berisi prompt dan Agent Skill dalam format .md."
+      ],
       "embedMode": "live",
-      "desktop": "/assets/previews/amc-desktop.webp",
-      "mobile": "/assets/previews/amc-mobile.webp"
+      "desktop": "/assets/previews/amc-2026-desktop.webp",
+      "mobile": "/assets/previews/amc-2026-mobile.webp",
+      "links": [
+        {
+          "label": "Order",
+          "url": "https://order.amc.web.id"
+        },
+        {
+          "label": "Prompt & Skill",
+          "url": "https://amc.web.id/prompts/"
+        },
+        {
+          "label": "AMC Mail",
+          "url": "https://tempmail.amc.web.id"
+        },
+        {
+          "label": "Syarat & garansi",
+          "url": "https://snk.amc.web.id"
+        }
+      ],
+      "embeddable": true
+    },
+    {
+      "slug": "utuh",
+      "name": "AMC Finance / Utuh",
+      "url": "https://utuh.amc.web.id",
+      "category": "Web & Android",
+      "year": 2026,
+      "description": "Aplikasi pencatatan keuangan dengan tampilan ala mobile banking dan aplikasi pendamping Android, AMC Auto-Catat.",
+      "tags": [
+        "Cloudflare Pages",
+        "D1",
+        "Android APK",
+        "HMAC-SHA256"
+      ],
+      "caseStudy": [
+        "Mencatat mutasi satu per satu mudah terlewat. Saya menyatukan saldo, pemasukan, pengeluaran, dan riwayat transaksi di satu layar yang bisa dibaca dari ponsel.",
+        "AMC Auto-Catat mengenali pola notifikasi dari 12 bank dan dompet digital Indonesia. Aplikasi menyaring OTP dan PIN di perangkat, lalu menandatangani data transaksi dengan HMAC-SHA256. Pengguna bisa meninjau transaksi yang perlu konfirmasi."
+      ],
+      "embedMode": "preview-with-live-opt",
+      "desktop": "/assets/previews/utuh-2026-desktop.webp",
+      "mobile": "/assets/previews/utuh-2026-mobile.webp"
     },
     {
       "slug": "dkv",
-      "name": "Portal Materi DKV",
+      "name": "Portal Pembelajaran DKV",
       "url": "https://dkv.smkbinabangsa.biz.id",
-      "category": "EdTech / Guru DKV",
-      "description": "Siswa bisa mempelajari teknik penyuntingan audio dan video, lalu mengumpulkan tugas di satu tempat.",
+      "category": "Guru DKV & Web Developer",
+      "year": 2026,
+      "description": "Silabus dan materi interaktif untuk siswa kelas 10 dan 11 SMK Bina Bangsa.",
       "tags": [
-        "Guru DKV",
-        "Bahan ajar",
-        "Portal tugas"
+        "Smart WebGL",
+        "Desain interaksi",
+        "Pendidikan"
+      ],
+      "caseStudy": [
+        "Saat mengajar DKV, saya ingin siswa bisa membuka kembali materi sesuai kelas dan semester. Saya menyusun silabus dan bahan praktik dalam satu portal yang bisa mereka jelajahi dari ponsel.",
+        "Gerak dan kedalaman visualnya terinspirasi dari Lusion. Smart WebGL menyesuaikan resolusi dengan kemampuan perangkat dan menjeda render saat objek keluar dari layar."
       ],
       "embedMode": "preview-with-live-opt",
-      "desktop": "/assets/previews/dkv-desktop.webp",
-      "mobile": "/assets/previews/dkv-mobile.webp",
+      "desktop": "/assets/previews/dkv-2026-desktop.webp",
+      "mobile": "/assets/previews/dkv-2026-mobile.webp",
       "scroll": {
         "desktop": [
           "/assets/previews/dkv-desktop-scroll.webp",
@@ -41,6 +91,72 @@
           2180
         ]
       }
+    },
+    {
+      "slug": "lenos",
+      "name": "Lenos Skin Clinic",
+      "url": "https://lenosskin.biz.id",
+      "category": "Microsite klinik",
+      "year": 2026,
+      "description": "Pasien bisa melihat pilihan perawatan, mengenal suasana klinik, lalu membuat reservasi lewat WhatsApp.",
+      "tags": [
+        "Desain web",
+        "Perawatan kulit",
+        "Reservasi"
+      ],
+      "caseStudy": [
+        "Materi promosi klinik tersebar di beberapa unggahan. Saya menyusun layanan, informasi dokter, dan lokasi dalam satu alur menuju reservasi.",
+        "Saya mempertahankan warna putih dan emas dari materi kampanye. Di bagian Lenos Experience, pengunjung bisa melihat suasana klinik sebelum datang."
+      ],
+      "embedMode": "preview-with-live-opt",
+      "desktop": "/assets/previews/lenos-2026-desktop.webp",
+      "mobile": "/assets/previews/lenos-2026-mobile.webp",
+      "client": "PT. Kunproduction Digital Agency",
+      "brand": "lenos"
+    },
+    {
+      "slug": "canio",
+      "name": "Canio Boutique",
+      "url": "https://canio.biz.id",
+      "category": "Katalog grosir",
+      "year": 2026,
+      "description": "Katalog digital untuk membandingkan motif, warna, dan potongan busana sebelum menanyakan harga grosir.",
+      "tags": [
+        "Desain editorial",
+        "Lookbook",
+        "Katalog interaktif"
+      ],
+      "caseStudy": [
+        "Pembeli grosir perlu membedakan seri yang sekilas tampak serupa. Saya menempatkan busana di tengah layar dengan latar krem agar perbedaan motif dan warnanya mudah terlihat.",
+        "Pengunjung bisa menggeser koleksi atau langsung memilih nama seri. Tombol tanya harga mengikuti seri yang sedang dilihat."
+      ],
+      "embedMode": "preview-with-live-opt",
+      "desktop": "/assets/previews/canio-2026-desktop.webp",
+      "mobile": "/assets/previews/canio-2026-mobile.webp",
+      "client": "PT. Kunproduction Digital Agency",
+      "brand": "canio"
+    },
+    {
+      "slug": "dj",
+      "name": "DJ BoboBoyz",
+      "url": "https://boboboyz.biz.id",
+      "category": "Electronic Press Kit",
+      "year": 2026,
+      "description": "Foto panggung, showreel, dan informasi pemesanan untuk penyelenggara acara.",
+      "tags": [
+        "Electronic Press Kit",
+        "Galeri panggung",
+        "Booking"
+      ],
+      "caseStudy": [
+        "Penyelenggara acara perlu melihat seperti apa penampilan DJ di depan penonton. Saya menyusun press kit yang bisa dibagikan lewat satu tautan.",
+        "Saya memakai foto panggung asli dan showreel untuk menunjukkan suasana pertunjukan. Latar gelap menjaga kontras sorot lampu sekaligus membuat informasi booking mudah ditemukan."
+      ],
+      "embedMode": "preview-with-live-opt",
+      "desktop": "/assets/previews/dj-2026-desktop.webp",
+      "mobile": "/assets/previews/dj-2026-mobile.webp",
+      "client": "PT. Kunproduction Digital Agency",
+      "brand": "dj"
     },
     {
       "slug": "cilpa",

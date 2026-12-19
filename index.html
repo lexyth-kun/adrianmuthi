@@ -7,36 +7,30 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="theme-color" content="#0d0e0e" />
-    <title>Adrian Muthi — Visual Designer &amp; Creative Specialist</title>
-    <meta
-      name="description"
-      content="Masuki gerbang kastil visual Adrian Ali Muthi — Visual Designer & Creative Specialist. Jelajahi karya desain grafis, kampanye brand, dan pengalaman kreatif."
-    />
-    <meta
-      property="og:title"
-      content="Adrian Muthi — Visual Designer & Creative Specialist"
-    />
-    <meta
-      property="og:description"
-      content="Masuki gerbang kastil visual Adrian Ali Muthi. Jelajahi karya desain grafis, kampanye brand, dan pengalaman kreatif."
-    />
-    <meta property="og:type" content="website" />
-    <meta
-      property="og:image"
-      content="https://adrianmuthi.my.id/assets/scene/gerbang.webp"
-    />
+    <title>Adrian Ali Muthi | Web Developer &amp; Desainer</title>
+    <meta name="description" content="Portofolio 2026 Adrian Ali Muthi, Web Developer, Vibe Coder, desainer, founder Al Muthi Creative (AMC), dan guru DKV di SMK Bina Bangsa.">
+    <link rel="canonical" href="https://adrianmuthi.my.id/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:site_name" content="Adrian Ali Muthi">
+    <meta property="og:title" content="Adrian Ali Muthi | Web Developer &amp; Desainer">
+    <meta property="og:description" content="Portofolio 2026 Adrian Ali Muthi, Web Developer, Vibe Coder, desainer, founder Al Muthi Creative (AMC), dan guru DKV di SMK Bina Bangsa.">
+    <meta property="og:url" content="https://adrianmuthi.my.id/">
+    <meta property="og:image" content="https://adrianmuthi.my.id/assets/scene/gerbang.webp">
+    <meta property="og:image:alt" content="Gerbang kastil di puncak tebing berkabut">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "url": "https://adrianmuthi.my.id/", "name": "Adrian Ali Muthi | Web Developer & Desainer", "author": {"@type": "Person", "@id": "https://adrianmuthi.my.id/#adrian", "name": "Adrian Ali Muthi", "url": "https://adrianmuthi.my.id/profil", "jobTitle": ["Web Developer", "Vibe Coder", "Desainer", "Founder Al Muthi Creative", "Guru DKV SMK Bina Bangsa"]}}</script>
     <link rel="icon" href="/assets/scene/favicon.png" />
-    <link rel="preload" as="image" href="/assets/scene/gerbang.webp" />
-    <link rel="preload" as="image" href="/assets/scene/gerbang-lit.webp" />
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" crossorigin>
     <link rel="preload" as="image" href="/assets/scene/adrian-mark.png" />
-    <link rel="stylesheet" href="/css/base.css" />
-    <link rel="stylesheet" href="/css/cursor.css" />
-    <link rel="stylesheet" href="/css/gate.css" />
-    <script defer src="/assets/vendor/gsap.min.js"></script>
-    <script defer src="/js/cursor.js"></script>
-    <script defer src="/js/sound.js"></script>
-    <script defer src="/js/logo3d.js"></script>
-    <script defer src="/js/gate.js"></script>
+    <link rel="stylesheet" href="/css/base.css?v=20261219" />
+    <link rel="stylesheet" href="/css/cursor.css?v=20261219" />
+    <link rel="stylesheet" href="/css/gate.css?v=20261219" />
+    <script defer src="/assets/vendor/gsap.min.js?v=20261219"></script>
+    <script type="module" src="/js/cursor.js?v=20261219"></script>
+    <script defer src="/js/sound.js?v=20261219"></script>
+    <script type="module" src="/js/logo3d.js?v=20261219"></script>
+    <script type="module" src="/js/gate.js?v=20261219"></script>
   </head>
   <body class="gate-page" data-sound-mode="gate" data-cursor-surface="dark">
     <a class="skip" href="/castle">Masuk ke dalam kastil</a>
@@ -56,17 +50,20 @@
 
       <div class="gate-header-center">
         <h1 class="gate-title">Adrian Muthi</h1>
-        <p class="gate-subtitle">Visual Designer &amp; Creative Specialist</p>
+        <p class="gate-subtitle">Web Developer &amp; Desainer</p>
       </div>
 
       <div class="gate-header-right">
+        <button type="button" class="glass-pill gate-motion" aria-label="Jeda animasi" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/><path d="M7 4l13 8-13 8z"/></svg>
+        </button>
         <button
           type="button"
           class="glass-pill sound-toggle"
           data-sound-toggle
           data-cursor="cta"
           aria-pressed="false"
-          aria-label="Nyalakan atau matikan efek suara"
+          aria-label="Sound Off"
         >
           <span class="sound-bars" aria-hidden="true">
             <i></i><i></i><i></i><i></i>
@@ -139,13 +136,13 @@
       <canvas class="air-canvas" aria-hidden="true"></canvas>
 
       <!-- Blowing Drifting Clouds (Click to Vanish) -->
-      <div class="cloud-layer" aria-label="Awan bertiup di langit kastil"></div>
+      <div class="cloud-layer" role="group" aria-label="Awan di langit kastil"></div>
 
       <!-- Falling Feathers, Mist Wisps & Sparks -->
       <div class="sky-effects" aria-hidden="true"></div>
 
       <!-- Flying Ravens (Click to Fall & Die) -->
-      <div class="sky-life" aria-label="Gagak berterbangan di atas kastil"></div>
+      <div class="sky-life" role="group" aria-label="Gagak di atas kastil"></div>
 
       <!-- Centerpiece: Large 3D Extruded Beveled Metallic Crest -->
       <div class="gate-centerpiece">
@@ -174,16 +171,16 @@
         </button>
 
         <div class="crest-caption">
-          <h2>Adrian <i>Muthi</i></h2>
-          <p>Desain Visual <span>✦</span> Kampanye <span>✦</span> Arah Kreatif</p>
+          <h2>Adrian Ali <i>Muthi</i></h2>
+          <p>Vibe Coder <span>✦</span> Founder AMC <span>✦</span> Guru DKV</p>
         </div>
       </div>
 
       <!-- Bottom Bar: Contextual Hint + Explore /castle CTA + Tower Status -->
       <div class="gate-footer-bar">
-        <div class="scene-hints" data-scene-hint aria-live="polite">
+        <div class="scene-hints" data-scene-hint>
           <span class="scene-hints-dot" aria-hidden="true"></span>
-          <span data-hint-text>Sapukan kursor di atas lambang 3D</span>
+          <span data-hint-text>Sentuh lambang untuk melihat pantulan cahaya</span>
         </div>
 
         <a
@@ -191,9 +188,9 @@
           href="/castle"
           data-enter-castle
           data-cursor="cta"
-          aria-label="Masuki halaman kastil untuk menjelajahi portofolio"
+          aria-label="Masuk ke Kastil untuk menjelajahi portofolio"
         >
-          <span class="scene-cta-text">Enter The Castle</span>
+          <span class="scene-cta-text">Masuk ke Kastil</span>
           <span class="scene-cta-arrow" aria-hidden="true">→</span>
         </a>
 

@@ -1,10 +1,11 @@
+import {reduced} from "./gate-motion.js?v=20261219";
+
 /* hhstack.com-inspired trailing ring cursor with exponential damping,
    velocity-direction stretch & squash, contextual states, and click shockwave. */
 (() => {
   const coarse = window.matchMedia("(hover: none), (pointer: coarse)");
   if (coarse.matches) return;
 
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   const root = document.createElement("div");
   root.className = "hero-cursor";
@@ -138,7 +139,7 @@
     ring.style.transform = `rotate(${deg.toFixed(2)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
 
     if (
-      visible &&
+      visible && !reduced.matches &&
       (Math.abs(targetX - x) > 0.08 ||
         Math.abs(targetY - y) > 0.08 ||
         Math.abs(desiredScale - scale) > 0.002 ||
@@ -148,7 +149,16 @@
     }
   }
 
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) return;
+    cancelAnimationFrame(rafId);
+    rafId = 0;
+    visible = false;
+    root.classList.remove("is-visible");
+  });
+
   function wake() {
+    if (document.hidden || reduced.matches) return;
     if (!rafId) {
       lastTime = performance.now();
       rafId = requestAnimationFrame(tick);

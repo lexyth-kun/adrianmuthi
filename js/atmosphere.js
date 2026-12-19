@@ -1,3 +1,4 @@
+import {pixelRatio, watchVisibility} from "./motion.js?v=20261219";
 // Draw the light in a single pass. Only scroll input moves the architecture.
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const smooth = (v, a, b) => {
@@ -52,7 +53,7 @@ export function atmosphere(canvas, toggle, gallery, ending) {
   const dust = Array.from({length: 94}, () => ({
     x: Math.random(), y: Math.random(), depth: Math.random(), phase: Math.random() * 6.28
   }));
-  let paused = false, stopped = true;
+  let paused = false, stopped = true, visible = false, active = false;
   let width, height, fade, frame, scrollFrame, lastTime, time = 0;
   let layout = [], corridorTop = 0;
   const written = cards.map(() => ({}));
@@ -108,7 +109,7 @@ export function atmosphere(canvas, toggle, gallery, ending) {
 
   function perspective() {
     scrollFrame = 0;
-    if (stopped || gallery.open) return;
+    if (!active) return;
     // Read and compute everything first…
     const y = scrollY;
     const poses = layout.map(({top, h}) => beltPose(top - y, h, height));
@@ -116,7 +117,9 @@ export function atmosphere(canvas, toggle, gallery, ending) {
     const scale = 1 + Math.min(y / (height * 2), 1) * 0.09 + 0.13 * smooth(progress, 0.18, 0.86);
     // …then write, skipping values that did not change.
     scene.style.transform = `scale(${scale.toFixed(4)})`;
-    corridor.style.perspectiveOrigin = `50% ${Math.round(y - corridorTop + height * 0.5)}px`;
+    if (progress === 0) {
+      corridor.style.perspectiveOrigin = `50% ${Math.round(y - corridorTop + height * 0.5)}px`;
+    }
     poses.forEach((pose, i) => {
       const card = cards[i], last = written[i];
       const transform = `translate3d(0, ${pose.y.toFixed(2)}px, ${pose.z.toFixed(2)}px) rotateX(${pose.rx.toFixed(3)}deg)`;
@@ -130,18 +133,18 @@ export function atmosphere(canvas, toggle, gallery, ending) {
   }
 
   function resize() {
-    const ratio = Math.min(devicePixelRatio || 1, 2);
     width = innerWidth;
     height = innerHeight;
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
+    const ratio = pixelRatio(width, height);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     fade = ctx.createLinearGradient(0, 0, 0, height);
     fade.addColorStop(0, "transparent");
     fade.addColorStop(0.24, "black");
     fade.addColorStop(0.82, "transparent");
     measure();
-    draw();
+    if (visible) draw();
     perspective();
   }
 
@@ -156,6 +159,8 @@ export function atmosphere(canvas, toggle, gallery, ending) {
 
   function sync() {
     cancelAnimationFrame(frame);
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = 0;
     const still = paused || reduce.matches;
     const changed = still !== stopped;
     stopped = still;
@@ -163,11 +168,13 @@ export function atmosphere(canvas, toggle, gallery, ending) {
     toggle.setAttribute("aria-label", reduce.matches ? "Animasi dijeda sesuai pengaturan perangkat" :
       paused ? "Putar animasi" : "Jeda animasi");
     toggle.disabled = reduce.matches;
+    active = visible && !still && !gallery.open && !document.querySelector("dialog[open]");
     ending?.sync(still);
     if (changed) measure();
     if (still) {
       rest();
-    } else if (!gallery.open && !document.hidden && !document.querySelector("dialog[open]")) {
+      if (visible) draw();
+    } else if (active) {
       lastTime = performance.now();
       perspective();
       frame = requestAnimationFrame(animate);
@@ -176,10 +183,10 @@ export function atmosphere(canvas, toggle, gallery, ending) {
 
   toggle.addEventListener("click", () => { paused = !paused; sync(); });
   reduce.addEventListener("change", sync);
-  document.addEventListener("visibilitychange", sync);
+  watchVisibility(canvas, value => { visible = value; sync(); });
   window.addEventListener("resize", resize);
   window.addEventListener("scroll", () => {
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(perspective);
+    if (active && !scrollFrame) scrollFrame = requestAnimationFrame(perspective);
   }, {passive: true});
   // Fonts and lazy images can change card heights after the first measure.
   new ResizeObserver(() => { measure(); perspective(); }).observe(document.querySelector(".overview"));

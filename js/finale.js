@@ -1,7 +1,8 @@
+import {pixelRatio, watchVisibility} from "./motion.js?v=20261219";
 // The closing stage after the four cards: an edge cue, a moonlit arch of
 // faceted light that parts around the pointer and the copy, the "next chapter"
 // call to action, and a held monogram that opens a small room of light.
-import {pageTop} from "./atmosphere.js?v=20261214-fold";
+import {pageTop} from "./atmosphere.js?v=20261219";
 
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const smooth = (v, a, b) => {
@@ -73,6 +74,7 @@ function particleField(canvas) {
   const sprites = [glowSprite(GOLD), glowSprite(EMBER), glowSprite(MOON)];
   const colors = [GOLD, EMBER, MOON];
   let W = 1, H = 1, parts = [], outer, inner, time = 0;
+  let rings = [];
   const view = {assemble: 1, reveal: 1, shift: 0, rects: [], offset: 0};
 
   function seed() {
@@ -98,6 +100,7 @@ function particleField(canvas) {
         color: tone < 0.48 ? 0 : tone < 0.7 ? 1 : 2
       };
     });
+    rings = [1, 2].map(ring => parts.filter(p => p.ring === ring));
     settle();
   }
 
@@ -167,7 +170,7 @@ function particleField(canvas) {
       // Tracery: join neighbours along each ring so the arch stretches like thread.
       ctx.lineWidth = 0.8;
       for (const ring of [1, 2]) {
-        const list = parts.filter(p => p.ring === ring).sort((p, q) => p.order - q.order);
+        const list = rings[ring - 1];
         ctx.strokeStyle = `rgba(${ring === 1 ? GOLD : MOON}, ${(ring === 1 ? 0.2 : 0.11) * a ** 4})`;
         ctx.beginPath();
         list.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y));
@@ -200,7 +203,8 @@ function particleField(canvas) {
     view,
     resize(w, h) {
       if (!w || !h) return;
-      const ratio = Math.min(devicePixelRatio || 1, w < 700 ? 1.75 : 2);
+      const ratio = pixelRatio(w, h);
+      if (parts.length && w === W && h === H && canvas.width === Math.round(w * ratio)) return;
       const reseed = Math.abs(w - W) > 1 || Math.abs(h - H) > 120 || !parts.length;
       W = w; H = h;
       canvas.width = Math.round(w * ratio);
@@ -214,7 +218,7 @@ function particleField(canvas) {
 }
 
 // Press and hold for ~0.8s; keyboard activation opens straight away.
-function holdKey(key, open) {
+function holdKey(key, open, isStill) {
   const fill = key.querySelector(".fill");
   const length = 2 * Math.PI * 54;
   let value = 0, holding = false, start = 0, raf = 0;
@@ -238,7 +242,7 @@ function holdKey(key, open) {
     raf = value > 0 || holding ? requestAnimationFrame(tick) : 0;
   }
   key.addEventListener("pointerdown", e => {
-    if (e.button) return;
+    if (e.button || isStill()) return;
     holding = true;
     start = performance.now() - value * 800;
     key.classList.add("holding");
@@ -252,7 +256,15 @@ function holdKey(key, open) {
       if (!raf && value > 0) raf = requestAnimationFrame(tick);
     });
   }
-  key.addEventListener("click", e => { if (e.detail === 0) open(); });
+  key.addEventListener("click", e => { if (e.detail === 0 || isStill()) open(); });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) return;
+    cancelAnimationFrame(raf);
+    raf = value = 0;
+    holding = false;
+    key.classList.remove("holding");
+    paint();
+  });
   key.addEventListener("contextmenu", e => e.preventDefault());
   paint();
 }
@@ -269,11 +281,11 @@ function sanctumRoom(dialog, isStill, onChange) {
   const pointer = trackPointer(dialog);
   const hand = {x: 0, y: 0};
   let W = 1, H = 1, mode = 0, frame = 0, last = 0, time = 0;
-  let motes = [], shards = [];
+  let motes = [], shards = [], visible = false;
 
   function size() {
     W = innerWidth; H = innerHeight;
-    const ratio = Math.min(devicePixelRatio || 1, W < 700 ? 1.75 : 2);
+    const ratio = pixelRatio(W, H);
     canvas.width = Math.round(W * ratio);
     canvas.height = Math.round(H * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -484,12 +496,14 @@ function sanctumRoom(dialog, isStill, onChange) {
     next.textContent = `${n} / 03 · Berikutnya ↻`;
   }
 
-  // In still mode the room is a still image that follows the hand on demand.
-  dialog.addEventListener("pointermove", e => {
-    if (!dialog.open || !isStill()) return;
-    hand.x = e.clientX; hand.y = e.clientY;
-    render();
-  });
+  function sync() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (!dialog.open || !visible || isStill()) return;
+    last = performance.now();
+    frame = requestAnimationFrame(loop);
+  }
+  watchVisibility(canvas, value => { visible = value; sync(); });
   next.addEventListener("click", () => {
     mode = (mode + 1) % MODES.length;
     label();
@@ -504,19 +518,16 @@ function sanctumRoom(dialog, isStill, onChange) {
   });
   window.addEventListener("resize", () => { if (dialog.open) { size(); render(); } });
 
-  return function open() {
+  function open() {
     if (dialog.open) return;
     size();
     label();
     dialog.showModal();
     onChange();
     render();
-    if (!isStill()) {
-      last = performance.now();
-      frame = requestAnimationFrame(loop);
-    }
     window.CastleAudio?.playClick();
-  };
+  }
+  return {open, sync};
 }
 
 export function finale({onDialog = () => {}} = {}) {
@@ -534,8 +545,11 @@ export function finale({onDialog = () => {}} = {}) {
   let top = 0, span = 1, H = innerHeight, lift = 0, base = [], pinTop = 0;
   const written = {};
 
-  const openRoom = sanctumRoom(sanctum, () => still, () => { sync(still); onDialog(); });
-  holdKey(key, openRoom);
+  const room = sanctumRoom(sanctum, () => still, onDialog);
+  holdKey(key, room.open, () => still);
+  const hint = section.querySelector("#egg-hint");
+  const holdHint = hint.innerHTML;
+  let fieldWidth = 0, fieldHeight = 0;
 
   function write(name, value) {
     if (written[name] === value) return;
@@ -558,7 +572,9 @@ export function finale({onDialog = () => {}} = {}) {
       return {x, y, w: el.offsetWidth, h: el.offsetHeight};
     });
     field.view.rects = base;
-    field.resize(pin.clientWidth, pin.clientHeight);
+    fieldWidth = pin.clientWidth;
+    fieldHeight = pin.clientHeight;
+    if (visible) field.resize(fieldWidth, fieldHeight);
   }
 
   // Called from the shared scroll frame. No layout reads, only writes.
@@ -597,6 +613,10 @@ export function finale({onDialog = () => {}} = {}) {
 
   function sync(isStill) {
     still = isStill;
+    room.sync();
+    if (visible) field.resize(fieldWidth, fieldHeight);
+    if (still) hint.textContent = "Tekan lambang A untuk membuka ruang cahaya";
+    else if (!hint.firstElementChild) hint.innerHTML = holdHint;
     section.toggleAttribute("data-motion", !still);
     if (still) {
       for (const name of ["--cue", "--field", "--reveal", "--egg"]) section.style.removeProperty(name);
@@ -615,16 +635,16 @@ export function finale({onDialog = () => {}} = {}) {
       cancelAnimationFrame(frame);
       frame = 0;
     }
-    if (still) {
+    if (still && visible) {
       field.settle();
       field.draw();
     }
   }
 
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  watchVisibility(canvas, value => {
+    visible = value;
     sync(still);
-  }).observe(section);
+  });
 
   return {measure, update, sync};
 }

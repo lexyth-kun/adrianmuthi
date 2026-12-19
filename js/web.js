@@ -1,42 +1,50 @@
-import {escapeText as esc, number} from "./portfolio.js?v=20261214-fold";
+import {brandURL, escapeText as esc, number} from "./portfolio.js?v=20261219";
 
-export function websiteBrowser(root, sites) {
-  const query = new URLSearchParams(location.search).get("site");
-  let selected = sites.find(site => site.slug === query) || sites[0];
+export function websiteBrowser(root, sites, brands) {
+  let selected = sites[0];
   let viewport = matchMedia("(max-width: 640px)").matches ? "mobile" : "desktop";
-  let preferImage = false;
+  let preferImage = true;
   let timeout, snapshot;
   const scroller = root.parentElement;
 
   root.innerHTML = `
-    <div class="browser" tabindex="-1" role="region" aria-label="Pratinjau website">
-      <div class="browser-bar">
-        <span class="address" aria-live="polite"></span>
-        <div class="devices" role="group" aria-label="Ukuran layar">
-          <button data-size="desktop" title="Desktop 1440px">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>Desktop <small>1440px</small>
-          </button>
-          <button data-size="mobile" title="Mobile 390px">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg>Mobile <small>390px</small>
-          </button>
+    <div class="feature" tabindex="-1" role="region" aria-labelledby="case-name">
+      <div class="case-head">
+        <div class="case-tools">
+          <p class="eyebrow"></p>
+          <button type="button" aria-controls="all-sites">Semua proyek ↓</button>
         </div>
-        <button class="circle reload" aria-label="Muat Ulang" title="Muat Ulang">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 7m1-13v6h-6"/></svg>
-        </button>
-        <a class="pill dark visit" target="_blank" rel="noopener noreferrer">Buka Live ↗</a>
+        <h3 id="case-name" aria-live="polite"></h3>
       </div>
-      <div class="theater">
-        <button class="circle glass" data-step="-1" aria-label="Website sebelumnya">←</button>
-        <div class="viewport"></div>
-        <button class="circle glass" data-step="1" aria-label="Website berikutnya">→</button>
+      <div class="browser">
+        <div class="browser-bar">
+          <span class="address" aria-live="polite"></span>
+          <div class="devices" role="group" aria-label="Ukuran layar">
+            <button data-size="desktop" title="Desktop 1440px">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>Desktop <small>1440px</small>
+            </button>
+            <button data-size="mobile" title="Mobile 390px">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg>Mobile <small>390px</small>
+            </button>
+          </div>
+          <button class="circle reload" aria-label="Muat Ulang" title="Muat Ulang">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 7m1-13v6h-6"/></svg>
+          </button>
+          <a class="pill dark visit" target="_blank" rel="noopener noreferrer">Buka Live ↗</a>
+        </div>
+        <div class="theater">
+          <button class="circle glass" data-step="-1" aria-label="Website sebelumnya">←</button>
+          <div class="viewport"></div>
+          <button class="circle glass" data-step="1" aria-label="Website berikutnya">→</button>
+        </div>
+        <div class="browser-foot">
+          <span class="status" role="status"></span>
+          <button class="swap"></button>
+        </div>
       </div>
-      <div class="browser-foot">
-        <span class="status" role="status"></span>
-        <button class="swap"></button>
-        <a target="_blank" rel="noopener noreferrer" class="full-link">Buka Website Live ↗</a>
-      </div>
+      <div class="case-copy"></div>
     </div>
-    <div class="list-head"><h3>Semua <i>website</i></h3><span class="eyebrow">01 / ${number(sites.length)}</span></div>
+    <div class="list-head" id="all-sites" tabindex="-1"><h3>Semua <i>website</i></h3><span class="eyebrow">01 / ${number(sites.length)}</span></div>
     <div class="projects">
       ${sites.map((site, i) => `<article data-site="${site.slug}">
         <img src="${site.desktop}" loading="lazy" alt="Halaman depan ${esc(site.name)}" width="1440" height="900">
@@ -46,7 +54,7 @@ export function websiteBrowser(root, sites) {
           <p>${esc(site.description)}</p>
           <ul class="tags">${site.tags.map(tag => `<li>${esc(tag)}</li>`).join("")}</ul>
           <div class="actions">
-            <button class="pill dark select-site" aria-label="Lihat Portofolio ${esc(site.name)}">Lihat Portofolio</button>
+            <button class="pill dark select-site" aria-label="Lihat ${site.caseStudy ? "studi kasus" : "pratinjau"} ${esc(site.name)}">Lihat ${site.caseStudy ? "studi kasus" : "pratinjau"}</button>
             <a class="pill" href="${site.url}" target="_blank" rel="noopener noreferrer" aria-label="Buka Live ${esc(site.name)}">Buka Live ↗</a>
           </div>
         </div>
@@ -58,7 +66,27 @@ export function websiteBrowser(root, sites) {
   const stage = find(".viewport");
   const status = find(".status");
   const swap = find(".swap");
-  const liveLink = find(".full-link");
+  const feature = find(".feature");
+  const copy = find(".case-copy");
+
+  function showCase(site) {
+    const brand = brands.find(b => b.slug === site.brand);
+    const links = (site.links || []).map(link =>
+      `<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.label)} ↗</a>`);
+    if (brand) links.push(`<a href="${esc(brandURL(brand))}">Lihat karya visual ↗</a>`);
+    find(".case-tools p").textContent = site.caseStudy ? "Studi kasus · " + site.year : site.category;
+    find("#case-name").textContent = site.name;
+    copy.innerHTML = `
+      ${site.client ? `<p class="agency">${esc(site.client)}</p>` : ""}
+      ${(site.caseStudy || [site.description]).map(text => `<p>${esc(text)}</p>`).join("")}
+      <ul class="tags">${site.tags.map(tag => `<li>${esc(tag)}</li>`).join("")}</ul>
+      ${links.length ? `<div class="case-links">${links.join("")}</div>` : ""}`;
+  }
+  find(".case-tools button").addEventListener("click", () => {
+    const list = find("#all-sites");
+    list.focus({preventScroll: true});
+    list.scrollIntoView({block: "start"});
+  });
   const switches = [...root.querySelectorAll("[data-size]")];
   const cards = [...root.querySelectorAll("[data-site]")];
 
@@ -80,6 +108,10 @@ export function websiteBrowser(root, sites) {
   function display() {
     clear();
     const site = selected;
+    if (copy.dataset.slug !== site.slug) {
+      copy.dataset.slug = site.slug;
+      showCase(site);
+    }
     const live = site.embedMode === "live";
     const showImage = !live || preferImage || !navigator.onLine;
     const desktop = viewport === "desktop";
@@ -91,13 +123,13 @@ export function websiteBrowser(root, sites) {
     address.title = site.url;
     address.innerHTML = `<span><span class="protocol">${protocol}//</span>${esc(host)}</span>`;
     address.classList.toggle("long", host.length > 20);
-    find(".visit").href = liveLink.href = site.url;
+    find(".visit").href = site.url;
     switches.forEach(button => button.setAttribute("aria-pressed", button.dataset.size === viewport));
     cards.forEach(card => card.classList.toggle("selected", card.dataset.site === site.slug));
     find(".list-head span").textContent = number(sites.indexOf(site) + 1) + " / " + number(sites.length);
     swap.hidden = !live;
-    swap.textContent = showImage ? "Coba versi live" : "Lihat gambar";
-    liveLink.hidden = live && !showImage;
+    swap.textContent = showImage ? "Muat versi live" : "Lihat gambar";
+
     status.classList.toggle("is-live", !showImage);
     // Keep just the selected live viewport ready if the connection drops.
     if (live && snapshot?.getAttribute("src") !== site[viewport]) {
@@ -105,18 +137,31 @@ export function websiteBrowser(root, sites) {
       snapshot.src = site[viewport];
     }
     if (showImage) {
-      const [src, h] = (!live && site.scroll?.[viewport]) || [site[viewport], height];
+      const [scrollSrc, scrollHeight] = (!live && site.scroll?.[viewport]) || [];
+      const hasMore = scrollSrc && scrollHeight > height;
+      const src = hasMore && !site.caseStudy ? scrollSrc : site[viewport];
+      const h = src === scrollSrc ? scrollHeight : height;
       const img = live ? snapshot : new Image(width, h);
       img.alt = `Pratinjau halaman ${site.name} (${viewport})`;
       if (!live) img.src = src;
-      if (h > height) {
+      if (hasMore) {
         stage.tabIndex = 0;
         stage.setAttribute("role", "group");
         stage.setAttribute("aria-label", "Gulir pratinjau " + site.name);
       }
       stage.append(img);
+      // Keep the current case study cover and only show the continuation below it.
+      if (hasMore && site.caseStudy) {
+        const rest = new Image(width, scrollHeight - height);
+        rest.alt = "";
+        rest.style.aspectRatio = width + " / " + (scrollHeight - height);
+        rest.style.objectFit = "cover";
+        rest.style.objectPosition = "bottom";
+        rest.src = scrollSrc;
+        stage.append(rest);
+      }
       stage.scrollTop = 0;
-      status.textContent = "Pratinjau Halaman Asli";
+      status.textContent = "Pratinjau";
       return;
     }
 
@@ -148,6 +193,15 @@ export function websiteBrowser(root, sites) {
     }, 15000);
   }
 
+  function select(site) {
+    selected = site;
+    preferImage = true;
+    const url = new URL(location.href);
+    url.searchParams.set("site", site.slug);
+    history.replaceState(history.state, "", url);
+    display();
+  }
+
   for (const control of switches) {
     control.addEventListener("click", () => {
       if (control.dataset.size === viewport) return;
@@ -159,27 +213,31 @@ export function websiteBrowser(root, sites) {
     preferImage = Boolean(stage.querySelector("iframe"));
     display();
   });
-  find(".reload").addEventListener("click", () => { preferImage = false; display(); });
+  find(".reload").addEventListener("click", display);
   window.addEventListener("offline", () => {
     if (stage.querySelector("iframe")) display();
   });
   for (const button of root.querySelectorAll("[data-step]")) {
     button.addEventListener("click", () => {
       const index = sites.indexOf(selected) + Number(button.dataset.step);
-      selected = sites[(index + sites.length) % sites.length];
-      preferImage = false;
-      display();
+      select(sites[(index + sites.length) % sites.length]);
     });
   }
   cards.forEach((card, index) => {
     card.addEventListener("click", event => {
       if (event.target.closest("a")) return;
-      selected = sites[index];
-      preferImage = false;
-      display();
-      browser.focus({preventScroll: true});
+      select(sites[index]);
+      feature.focus({preventScroll: true});
       scroller.scrollTo({top: 0, behavior: document.documentElement.classList.contains("still") ? "instant" : "smooth"});
     });
   });
-  return {open: display, close: clear};
+  return {
+    open() {
+      const slug = new URLSearchParams(location.search).get("site");
+      selected = sites.find(site => site.slug === slug) || selected;
+      preferImage = true;
+      display();
+    },
+    close: clear
+  };
 }
